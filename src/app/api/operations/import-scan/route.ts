@@ -21,14 +21,15 @@ import { sanitizeSnapshot, type AccountSnapshot } from '@/lib/accountSnapshot';
 
 export const maxDuration = 60;
 
-const MODELS = ['gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+// 2026-11-30 实测：单张 iPhone 照片走 gemini-3.6-flash 要 ~57 秒，
+// 客户端 55 秒就断开，1 张图也超时——不是用户网络慢，是大模型慢。
+// 改轻模型先行：截图分类+OCR 用 flash-lite 足够，快得多；3.6 只当兜底。
+const MODELS = ['gemini-3.5-flash-lite', 'gemini-3.6-flash'];
 const MAX_IMAGES = 4;
 
 const RETRYABLE = /503|429|500|UNAVAILABLE|RESOURCE_EXHAUSTED|DEADLINE_EXCEEDED/i;
 // Gemini 结构化输出校验偶发失败（"The string did not match the expected pattern"），换模型重试
 const SCHEMA_ERR = /expected pattern|did not match/i;
-
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 interface Op {
   date: string;
@@ -111,40 +112,39 @@ async function scanImage(
   snapshot: SnapshotOut | null;
   model: string;
 }> {
+  // 每模型只试 1 次：模型切换本身就是重试。再在同一模型上重试只会
+  // 把总耗时推过客户端 55 秒与函数 60 秒上限，越重试越超时。
   let lastErr = '';
   for (const model of MODELS) {
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      try {
-        const response = await ai.models.generateContent({
-          model,
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                { inlineData: { data: img.data, mimeType: img.mimeType || 'image/jpeg' } },
-                { text: PROMPT },
-              ],
-            },
-          ],
-          config: { responseMimeType: 'application/json' },
-        });
-        const j = extractJson(response.text || '');
-        if (!j) throw new Error('empty_or_unparseable');
-        const kind = KINDS.has(String(j.kind)) ? String(j.kind) : j.operations?.length ? 'history' : 'other';
-        const broker = String(j.broker || '').slice(0, 40);
-        const guidance = String(j.guidance || '').slice(0, 500) || (kind === 'history' ? '' : GENERIC_GUIDANCE);
-        const ops = kind === 'history' ? sanitizeOps(j.operations) : [];
-        // 余额页：清洗成快照；认不出有效数字时 snapshot 为 null（前端按指引处理）
-        const snapshot = kind === 'balance' ? sanitizeSnapshot(j.snapshot ?? j) : null;
-        return { kind, broker, guidance, ops, snapshot, model };
-      } catch (e) {
-        lastErr = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 200) : String(e).slice(0, 200);
-        if (/404/.test(lastErr)) break; // 模型名不存在，换下一个
-        if (!RETRYABLE.test(lastErr) && !SCHEMA_ERR.test(lastErr) && lastErr !== 'Error: empty_or_unparseable')
-          throw new Error(lastErr);
-        if (lastErr === 'Error: empty_or_unparseable' && attempt === 2) break; // 空回包不值得换模型重试太多次
-        await sleep(2000 * attempt);
-      }
+    try {
+      const response = await ai.models.generateContent({
+        model,
+        contents: [
+          {
+            role: 'user',
+            parts: [
+              { inlineData: { data: img.data, mimeType: img.mimeType || 'image/jpeg' } },
+              { text: PROMPT },
+            ],
+          },
+        ],
+        config: { responseMimeType: 'application/json' },
+      });
+      const j = extractJson(response.text || '');
+      if (!j) throw new Error('empty_or_unparseable');
+      const kind = KINDS.has(String(j.kind)) ? String(j.kind) : j.operations?.length ? 'history' : 'other';
+      const broker = String(j.broker || '').slice(0, 40);
+      const guidance = String(j.guidance || '').slice(0, 500) || (kind === 'history' ? '' : GENERIC_GUIDANCE);
+      const ops = kind === 'history' ? sanitizeOps(j.operations) : [];
+      // 余额页：清洗成快照；认不出有效数字时 snapshot 为 null（前端按指引处理）
+      const snapshot = kind === 'balance' ? sanitizeSnapshot(j.snapshot ?? j) : null;
+      return { kind, broker, guidance, ops, snapshot, model };
+    } catch (e) {
+      lastErr = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 200) : String(e).slice(0, 200);
+      if (/404/.test(lastErr)) continue; // 模型名不存在，换下一个
+      if (!RETRYABLE.test(lastErr) && !SCHEMA_ERR.test(lastErr) && lastErr !== 'Error: empty_or_unparseable')
+        throw new Error(lastErr);
+      // 可重试的错（503/429/空回包/结构化输出校验失败）直接换下一个模型，不原地重试
     }
   }
   throw new Error(lastErr || 'unknown');

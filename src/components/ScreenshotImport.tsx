@@ -75,7 +75,7 @@ function bookCashNow(): number | null {
   return Math.round((a.capital - cost + (a.realized ?? 0) + adjustmentsTotal(a)) * 100) / 100;
 }
 
-const CHUNK = 4;
+const CHUNK = 2; // 每批最多 2 张：轻模型单张约十几秒，2 张能塞进 55 秒；4 张必超时
 const REQUEST_TIMEOUT_MS = 55000;
 
 /**
@@ -86,7 +86,8 @@ const REQUEST_TIMEOUT_MS = 55000;
  */
 function friendlyError(e: unknown): string {
   if (e instanceof DOMException && e.name === 'AbortError') {
-    return '识别超时了：试试一次少选几张图片，或等网络好一点再试。';
+    // 超时是识别服务响应慢，不是用户网速问题——别再让用户怪自己的网络
+    return '识别超时了：识别服务响应慢，请重试一次；如果反复出现，试试一次只选 1 张。';
   }
   if (e instanceof Error) {
     const m = e.message || '';

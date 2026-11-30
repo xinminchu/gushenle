@@ -81,6 +81,8 @@ const SECTOR_MAP: Record<string, string> = {
   TSLA: '汽车科技',
   COIN: '加密概念',
   MSTR: '加密概念',
+  // 2026-11-19 上市的新股，全市场库（2026-09-24 版）与精选池里都没有，先手写补上
+  ANT: '科技', // Anthropic，AI 软件公司
   // 用户自选扩充时可继续加
 };
 
