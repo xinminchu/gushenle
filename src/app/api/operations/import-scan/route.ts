@@ -112,39 +112,50 @@ async function scanImage(
   snapshot: SnapshotOut | null;
   model: string;
 }> {
-  // 每模型只试 1 次：模型切换本身就是重试。再在同一模型上重试只会
-  // 把总耗时推过客户端 55 秒与函数 60 秒上限，越重试越超时。
+  // 重试预算：轻模型快（几秒到十几秒），可重试的错值得原地重试 1 次；
+  // 兜底大模型慢（~50 秒），已耗时超 30 秒就别再调它，否则整批会被
+  // 客户端 55 秒掐断、连已识别的都丢了。2026-11-30 实证：第 2 批一张图
+  // 两模型各 1 次都失败后被跳过，轻模型多一次机会本可救回来。
+  const startedAt = Date.now();
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
   let lastErr = '';
-  for (const model of MODELS) {
-    try {
-      const response = await ai.models.generateContent({
-        model,
-        contents: [
-          {
-            role: 'user',
-            parts: [
-              { inlineData: { data: img.data, mimeType: img.mimeType || 'image/jpeg' } },
-              { text: PROMPT },
-            ],
-          },
-        ],
-        config: { responseMimeType: 'application/json' },
-      });
-      const j = extractJson(response.text || '');
-      if (!j) throw new Error('empty_or_unparseable');
-      const kind = KINDS.has(String(j.kind)) ? String(j.kind) : j.operations?.length ? 'history' : 'other';
-      const broker = String(j.broker || '').slice(0, 40);
-      const guidance = String(j.guidance || '').slice(0, 500) || (kind === 'history' ? '' : GENERIC_GUIDANCE);
-      const ops = kind === 'history' ? sanitizeOps(j.operations) : [];
-      // 余额页：清洗成快照；认不出有效数字时 snapshot 为 null（前端按指引处理）
-      const snapshot = kind === 'balance' ? sanitizeSnapshot(j.snapshot ?? j) : null;
-      return { kind, broker, guidance, ops, snapshot, model };
-    } catch (e) {
-      lastErr = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 200) : String(e).slice(0, 200);
-      if (/404/.test(lastErr)) continue; // 模型名不存在，换下一个
-      if (!RETRYABLE.test(lastErr) && !SCHEMA_ERR.test(lastErr) && lastErr !== 'Error: empty_or_unparseable')
-        throw new Error(lastErr);
-      // 可重试的错（503/429/空回包/结构化输出校验失败）直接换下一个模型，不原地重试
+  for (let m = 0; m < MODELS.length; m++) {
+    const model = MODELS[m];
+    if (m > 0 && Date.now() - startedAt > 30000) break; // 兜底模型没时间了，直接认失败
+    const attempts = m === 0 ? 2 : 1;
+    for (let attempt = 1; attempt <= attempts; attempt++) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents: [
+            {
+              role: 'user',
+              parts: [
+                { inlineData: { data: img.data, mimeType: img.mimeType || 'image/jpeg' } },
+                { text: PROMPT },
+              ],
+            },
+          ],
+          config: { responseMimeType: 'application/json' },
+        });
+        const j = extractJson(response.text || '');
+        if (!j) throw new Error('empty_or_unparseable');
+        const kind = KINDS.has(String(j.kind)) ? String(j.kind) : j.operations?.length ? 'history' : 'other';
+        const broker = String(j.broker || '').slice(0, 40);
+        const guidance = String(j.guidance || '').slice(0, 500) || (kind === 'history' ? '' : GENERIC_GUIDANCE);
+        const ops = kind === 'history' ? sanitizeOps(j.operations) : [];
+        // 余额页：清洗成快照；认不出有效数字时 snapshot 为 null（前端按指引处理）
+        const snapshot = kind === 'balance' ? sanitizeSnapshot(j.snapshot ?? j) : null;
+        return { kind, broker, guidance, ops, snapshot, model };
+      } catch (e) {
+        lastErr = e instanceof Error ? `${e.name}: ${e.message}`.slice(0, 200) : String(e).slice(0, 200);
+        if (/404/.test(lastErr)) break; // 模型名不存在，换下一个
+        if (!RETRYABLE.test(lastErr) && !SCHEMA_ERR.test(lastErr) && lastErr !== 'Error: empty_or_unparseable')
+          throw new Error(lastErr);
+        // 可重试的错（503/429/空回包/结构化输出校验失败）：轻模型原地重试 1 次，
+        // 用完再换下一个模型
+        if (attempt < attempts) await sleep(1500);
+      }
     }
   }
   throw new Error(lastErr || 'unknown');

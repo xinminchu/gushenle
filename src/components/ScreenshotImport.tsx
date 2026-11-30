@@ -233,6 +233,7 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
       const all: ScannedOp[] = [];
       const allSnaps: ScannedSnapshot[] = [];
       const failedBatches: number[] = [];
+      const failedItems: string[] = [];
       const allNotices: string[] = [];
       for (let i = 0; i < compressed.length; i += CHUNK) {
         const chunk = compressed.slice(i, i + CHUNK);
@@ -317,7 +318,13 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
         for (const n of j.notices || []) {
           if (typeof n === 'string' && n && !allNotices.includes(n)) allNotices.push(n);
         }
-        if (j.failed && j.failed.length > 0) failedBatches.push(i / CHUNK + 1);
+        // 服务端 failed 里是批内 1 起的图序号：报出"第几批第几张"，用户才知道重导哪张
+        if (j.failed && j.failed.length > 0) {
+          failedBatches.push(i / CHUNK + 1);
+          for (const f of j.failed) {
+            if (typeof f === 'number') failedItems.push(`第${i / CHUNK + 1}批第${f}张`);
+          }
+        }
       }
       setNotices(allNotices);
       if (all.length === 0 && allSnaps.length === 0) {
@@ -331,11 +338,13 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
         );
       }
       if (failedBatches.length > 0) {
+        // 只说"第几批"没用：用户不知道重导哪张。点名到张，并说明那张上的交易没进来。
+        const which = failedItems.length > 0 ? failedItems.join('、') : `第 ${failedBatches.join('、')} 批`;
         setError(
           tx(
             lang,
-            `Batch ${failedBatches.join(',')} partially failed — some images skipped`,
-            `第 ${failedBatches.join('、')} 批部分失败，有图片被跳过`,
+            `${which} failed to scan and was skipped — its trades did not import. Please re-select that screenshot and import again.`,
+            `${which}识别失败，已跳过——这张上的交易没导进来，请重新选这张截图再导一次。`,
           ),
         );
       }
@@ -404,10 +413,16 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
 
   const confirmImport = () => {
     // 按日期从旧到新同步：同一只股票先买后卖，卖出才不会因持仓不足失败。
+    // 同日也必须先买后卖——只按日期排时同日顺序是识别顺序，卖出可能排在
+    // 买入前面（2026-11-30 实证：SNDK 同日卖出先跑，持仓里还没它，同步失败）。
     // 未同步的重复记录（dupUnsynced）只补同步、不重复记账。
     const picked = ops
       .filter((o) => o.checked && (!o.dup || o.dupUnsynced))
-      .sort((a, b) => a.date.localeCompare(b.date));
+      .sort(
+        (a, b) =>
+          a.date.localeCompare(b.date) ||
+          (a.action === b.action ? 0 : a.action === 'buy' ? -1 : 1),
+      );
     const synced: string[] = [];
     const resynced: string[] = [];
     const failed: string[] = [];
