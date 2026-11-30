@@ -2432,6 +2432,7 @@ const BATCH_2026_11_29: SymbolViewGroup[] = [
 
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
   { date: '2026-11-29', groups: BATCH_2026_11_29 },
+  { date: '2026-11-28', groups: BATCH_2026_11_28 },
   { date: '2026-11-27', groups: BATCH_2026_11_27 },
   { date: '2026-11-26', groups: BATCH_2026_11_26 },
   { date: '2026-11-25', groups: BATCH_2026_11_25 },
