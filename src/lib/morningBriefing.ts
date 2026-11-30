@@ -1533,6 +1533,63 @@ const BATCH_2026_11_23: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_11_30: MorningBriefing = {
+  date: '2026-11-30',
+  overnight: [
+    {
+      text: '美股上周五收高：纳指涨 2.31%、标普 500 涨 1.60%、道指涨 1.18%，标普全周涨 5.6%（4 月以来最佳一周）；进入 11 月最后一个交易日，纳指本月跌 5%、标普跌近 4%、道指跌约 2%。',
+      source: 'Investopedia / TradingView',
+      url: 'https://www.investopedia.com/stock-market-today-dow-jones-s-and-p-500-nasdaq-11302026-12288712',
+    },
+    {
+      text: '存储股领涨：美光盘前涨约 5%，SK 海力士把每日回购翻倍至 70 万股、首尔股价涨 11.4%、美股盘前涨 6%，SanDisk 盘前涨约 7%（KB 证券预计明年 AI 相关存储需求约占全球 DRAM 产能三分之一）。',
+      source: 'Investopedia / TradingView',
+      url: 'https://www.tradingview.com/news/stocktwits:9b90988ad094b:0-nasdaq-futures-rise-as-tech-stocks-extend-gains-nvda-skhy-mrvl-sndk-in-focus/',
+    },
+    {
+      text: '据《华尔街日报》周日报道，特斯拉与 SpaceX 正商谈全股票合并、可能在年底前宣布；特斯拉盘前涨近 3%，SpaceX 盘前跌约 2%。',
+      source: 'Investopedia（转引《华尔街日报》）',
+      url: 'https://www.investopedia.com/5-things-to-know-stock-market-november-30-2026-12279377',
+    },
+    {
+      text: '英伟达 GTC 大会今明两天在华盛顿举行；黄仁勋本周将就对华芯片出口管制出席国会听证。',
+      source: 'TradingView / Investopedia',
+      url: 'https://www.tradingview.com/news/tradingview:cb459cbf4094b:0-es-s-p-500-futures-rise-after-5-6-weekly-rally-as-ai-stocks-regain-ground/',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前走高（美东约 08:47 快照）：标普 500 期货涨 0.33%、纳指 100 期货涨 0.71%、道指期货涨 0.11%。',
+      source: 'Yahoo Finance（期货盘前快照）',
+    },
+    {
+      text: '持仓股盘前全线上涨（站内 Nasdaq 管线，美东约 08:43 快照；涨跌幅较 11-25 收盘，因周五日线尚未发布）：ANT 涨 16.92% 至 96.80 美元，MU 涨 11.84% 至 672.42 美元，IREN 涨 5.91% 至 13.61 美元，NBIS 涨 5.25% 至 89.45 美元，QQQ 涨 3.15% 至 653.88 美元，SPCX 涨 2.31% 至 130.38 美元，GOOGL 涨 2.06% 至 278.72 美元，BTDR 涨 1.97% 至 3.11 美元。',
+      source: '站内 /api/rhythm（盘前快照）',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日美国无重磅宏观数据：芝加哥 PMI 11 月（09:45 ET，前值 55.3）与达拉斯联储制造业指数 11 月（10:30 ET，前值 13.4）将公布；持仓股今日无财报；本周看点：周二 ISM 制造业 PMI 与 JOLTS 职位空缺，周五 11 月非农就业报告，下一次 FOMC 会议 12 月 9 日。',
+      source: 'Morningstar / Dow Jones 经济日历；站内 /api/earnings',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 上一交易日（11-25）收 28.29（口径：Cboe），较 11-24 的 26.36 上涨 7.32%；站内口径仍为 11-25（周五 VIX 日线尚未发布）；Cboe VIX 期货盘前跌约 9.5%。',
+      source: 'Cboe / Barron’s 盘前板',
+      url: 'https://www.barrons.com/articles/s-p-500-futures-rise-in-premarket-trading-dolby-laboratories-applied-indl-techs-lead-000144e8',
+    },
+    {
+      text: 'QQQ 上一交易日（2026-11-25）收 633.93 美元（-0.65%）；仍低于 50 日线（707.05 美元）与 200 日线（683.50 美元），已连续 20 个交易日低于 50 日线、连续 9 个交易日低于 200 日线；周五日线尚未发布，11-25 为最近已发布日线。',
+      source: 'Nasdaq 日线逐日复算 / 站内 /api/rhythm',
+    },
+    {
+      text: '恐惧贪婪指数 30，恐惧（11 月 30 日，站内口径）。',
+      source: '站内 /api/macro',
+    },
+  ],
+};
+
 const BATCH_2026_11_27: MorningBriefing = {
   date: '2026-11-27',
   overnight: [
@@ -1745,6 +1802,7 @@ const BATCH_2026_11_24: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_11_30,
   BATCH_2026_11_27,
   BATCH_2026_11_26,
   BATCH_2026_11_25,
