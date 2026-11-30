@@ -22,6 +22,63 @@ export interface PiisWeek {
 
 export const PIIS_WEEKS: PiisWeek[] = [
   {
+    id: '2026-11-30',
+    rangeZh: '11/23–11/30',
+    rangeEn: '11/23–11/30',
+    formulaZh: 'AI 需求兑现的速度 ＞ 资本成本 + 融资风险 + 估值要求',
+    formulaEn: 'The speed at which AI demand pays off > cost of capital + financing risk + valuation demands',
+    points: [
+      {
+        tag: '宏观',
+        tagEn: 'Macro',
+        zh: '标普 500 全周 +5.60% 收 7,297.49 点（4 月以来最佳一周），纳指 +6.68% 收 24,129.50 点，道指 +5.46% 收 50,774.94 点（2022 年 10 月以来最佳一周），罗素 2000 +6.53% 收 2,750.30 点；周一在英伟达复任 CEO 的消息下大涨（标普 +4.73%、纳指 +6.51%，均为 4 月以来最佳单日），周二周三回吐、周四感恩节休市、周五半日 +1.60%；标普仍较 10 月 6 日纪录高点低 6.7%。',
+        en: 'The S&P 500 gained 5.60% to 7,297.49 — its best week since April 2025 — with the Nasdaq up 6.68% to 24,129.50, the Dow 5.46% to 50,774.94 (best since October 2022) and the Russell 2000 6.53% to 2,750.30; Monday surged on Nvidia\'s CEO reinstatement (S&P +4.73%, Nasdaq +6.51%, both best days since April), Tuesday and Wednesday gave some back, markets closed Thursday for Thanksgiving, and Friday\'s half session added 1.60%; the S&P still sits 6.7% below its October 6 record.',
+      },
+      {
+        tag: '利率',
+        tagEn: 'Rates',
+        zh: '10 年期美债收益率 4.92%→4.94%（+2bp，周内高点就是周五收盘；周三曾跌到 4.85%、盘中约 4.81% 的十周低点，周五股权反弹 +9bp 抹去避险买盘）；12 月 8–9 日加息 25bp 的概率约 98%（11 月 20 日为 96.9%），1 月再加 25bp 的概率约 64–65%（一周前约 51%）；推手是周三的 Q3 GDP 二估 4.3%（初值 3.4%）与 10 月 PCE 同比 3.8%、核心 3.3%（2023 年 11 月以来最高）。',
+        en: 'The 10-year Treasury yield edged from 4.92% to 4.94% (+2bp, with Friday\'s close the week\'s high after a dip to 4.85% — about 4.81% intraday, a 10-week low — on Wednesday, then +9bp Friday as the equity rally unwound safe-haven buying); odds of a 25bp hike on December 8–9 stand near 98% (96.9% on November 20), and of another 25bp in January at 64–65% (about 51% a week earlier); the driver was Wednesday\'s data — Q3 GDP revised up to 4.3% from 3.4% and October PCE at 3.8% YoY with core at 3.3%, its highest since November 2023.',
+      },
+      {
+        tag: '大盘',
+        tagEn: 'Market',
+        zh: 'VIX 由 35.89 跌至 23.81（−34%，2021 年 12 月以来最大单周跌幅），周五单日 −15.8%，为 11 月 16 日以来最低收盘；期限结构不再倒挂（VIX 23.81 对三个月 23.82）。',
+        en: 'The VIX fell from 35.89 to 23.81 (−34%, its steepest weekly drop since December 2021), down 15.8% on Friday alone to its lowest close since November 16, and the curve stopped being inverted (VIX 23.81 against 23.82 for the three-month measure).',
+      },
+      {
+        tag: '轮动',
+        tagEn: 'Rotation',
+        zh: 'EPFR 口径（截至 11 月 25 日当周）：全球股票基金净流入 $630 亿、美股 +$234 亿、中国 ETF +$283 亿（占新兴市场股票基金流入的 77%）；科技领涨反弹（XLK +7.5%、半导体 ETF SMH +10.0%），周五 11 个板块全涨。',
+        en: 'EPFR counted $63.0B into global equity funds in the week to November 25 — $23.4B into US equities and $28.3B into Chinese ETFs, 77% of emerging-market equity inflows — while tech led the rebound (XLK +7.5%, semiconductor ETF SMH +10.0%) and all eleven sectors rose on Friday.',
+      },
+      {
+        tag: 'AI 硬件',
+        tagEn: 'AI HW',
+        zh: '费半 +9.25% 收 9,186.71 点（Nasdaq 官方序列，周五单日 +4.69%）；英伟达全周 +19.9% 收 $150.49——周一董事会全票复任黄仁勋为 CEO 后单日 +31.48% 至 $165.05（2003 年以来最佳单日、单日市值增加约 $9,520 亿）；戴尔营收 +103% 至 $549 亿、调整后每股收益 $9.45（预期 $6.60）、AI 服务器在手订单 $1,323 亿、全年营收指引上调至 $2,020 亿，但股价周三仍随大盘回落；惠普企业财报超预期（每股收益 $1.43、营收 $145 亿、+50%）却因毛利率环比下滑 220bp、周二跌 16.3%。',
+        en: 'The SOX rose 9.25% to 9,186.71 (Nasdaq official series; +4.69% on Friday alone); Nvidia gained 19.9% on the week to $150.49 after Monday\'s 31.48% jump to $165.05 — its best day since 2003, adding about $952B of market value — when the board unanimously reinstated Jensen Huang as CEO; Dell grew revenue 103% to $54.9B with adjusted EPS of $9.45 vs $6.60 expected, a $132.3B AI server backlog and a raised full-year revenue guide to $202B, yet the shares still fell on Wednesday; HPE beat (EPS $1.43, revenue $14.5B, +50%) but dropped 16.3% on Tuesday after gross margin fell 220bp from the prior quarter.',
+      },
+      {
+        tag: 'AI 金融',
+        tagEn: 'AI Finance',
+        zh: '内存涨价两面开花：边缘 AI 芯片商 Ambarella 把四季度指引砍到 $7000–7500 万（预期 $1.12 亿），归因于内存涨价与供应短缺；同一紧缺推高存储股，周五 Sandisk +15.96%、美光 +7.6%；Anthropic 周五 +10.98%；CrowdStrike 财报双超（每股收益 $0.34、营收 $16 亿）周一仍跌 8.9%。',
+        en: 'Memory inflation cut both ways: edge-AI chipmaker Ambarella cut its Q4 guide to $70–75M (vs $112M expected), blaming rising memory prices and supply shortages, while the same tightness lifted storage names — Sandisk +15.96% and Micron +7.6% on Friday; Anthropic rose 10.98% on Friday, and CrowdStrike fell 8.9% on Monday despite beating on both lines (EPS $0.34, revenue $1.6B).',
+      },
+      {
+        tag: '消费',
+        tagEn: 'Consumer',
+        zh: '10 月个人收入 +0.7%、支出 +0.3%（实际几乎零增长）、储蓄率 4.1%；世界大型企业联合会消费者信心 +11.4 至 103.3（2025 年 1 月以来最高）；10 月新屋销售 +14.2% 至 70.1 万套；亚马逊周五 +3.96%，机构称黑色星期五线上需求强劲。',
+        en: 'October personal income rose 0.7% and spending 0.3% (near-zero in real terms), with the saving rate at 4.1%; the Conference Board\'s consumer confidence index jumped 11.4 points to 103.3, its highest since January 2025; October new-home sales rose 14.2% to a 701,000 annual rate; Amazon gained 3.96% on Friday on strong Black Friday online demand.',
+      },
+      {
+        tag: '能源',
+        tagEn: 'Energy',
+        zh: 'WTI 1 月合约收 $83.08（全周 −0.40%，连续第四周下跌）、布伦特 1 月合约 $95.44（+3.10%，11 月首次周涨），驱动是霍尔木兹海峡油轮遇袭与沙特能源设施遇袭重燃中东供应担忧；OPEC+ 周日开会定 2027 年产量。',
+        en: 'WTI\'s January contract settled at $83.08 (−0.40% on the week, a fourth straight weekly loss) while January Brent settled at $95.44 (+3.10%, its first weekly gain in November), as attacks on tankers in the Strait of Hormuz and on Saudi energy facilities revived Middle East supply fears; OPEC+ meets Sunday to set 2027 output.',
+      },
+    ],
+  },
+  {
     id: '2026-11-23',
     rangeZh: '11/16–11/23',
     rangeEn: '11/16–11/23',

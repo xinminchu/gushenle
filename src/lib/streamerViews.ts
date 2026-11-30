@@ -2383,8 +2383,55 @@ const BATCH_2026_11_24: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 11/29 批：水位线 2026-11-28；今日 2 条超水位线新内容，2 个观点入库 ----------------
+   感恩节周末、美股休市，周六各源大多停更：Kova Substack 最新仍为 11/26（A&F 与
+   CRWD/Zscaler 均已入 11-26 批）；阳光最新 11-27 晚（已入 11-28 批丢弃）；
+   视野/NaNa/TALK君/MoL/Kova YT 均无超水位线新内容。
+   1 条丢弃：老王 11-29 短视频「搶反彈不敢砍？多做多錯！」——台股大盘口号式短片，
+   简介只有播客链接与免责声明，无标的级观点与期限，无法构成完整观点。 */
+const BATCH_2026_11_29: SymbolViewGroup[] = [
+  {
+    symbol: 'CRWD',
+    label: '网络安全',
+    views: [
+      {
+        id: 'crwd-selina-1',
+        blogger: 'Selina聊美股',
+        stance: 'bullish',
+        horizon: 'long',
+        kind: 'view',
+        headline: '长期仍看好：内生基本面扎实，端网一体是明确趋势',
+        reason:
+          '她拆解三季报：营收 15.83 亿美元、同比增 28%，ARR 62.6 亿美元连续五个季度加速，自由现金流利润率冲到 30%，全年新增 ARR 指引上调至 44%—45%；她认为端点加网络的一体化是 AI 安全的明确方向。',
+        caveat:
+          '收购要到 2028 财年下半年才交割，整合周期约两年；每年 10 亿美元交叉销售与 5 亿美元成本协同能否兑现未知，需跟踪内生增长与协同落地进度。据视频简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '11/28',
+        clip: '15:10—片尾 长期还能看好吗',
+        note: '原片：https://www.youtube.com/watch?v=xYm1t4FSaco',
+      },
+      {
+        id: 'crwd-selina-2',
+        blogger: 'Selina聊美股',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '短期下跌是情绪宣泄，不是基本面恶化',
+        reason:
+          '财报发布当天股价一度跌 12%、市值单日蒸发上百亿美元，她把这轮砸盘归因于市场对 439 亿美元收购的顾虑：28% 增速的公司去买 20% 增速的资产、溢价约 34% 且股权摊薄，协同兑现难度大、整合周期长。',
+        caveat:
+          '她把短期交易拆成看情绪释放：方向要等内生基本盘是否被破坏、整合能否落地来定；这不是抄底信号。据视频简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '11/28',
+        clip: '10:35—15:10 市场砸盘的三层顾虑',
+        note: '原片：https://www.youtube.com/watch?v=xYm1t4FSaco',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
-  { date: '2026-11-28', groups: BATCH_2026_11_28 },
+  { date: '2026-11-29', groups: BATCH_2026_11_29 },
   { date: '2026-11-27', groups: BATCH_2026_11_27 },
   { date: '2026-11-26', groups: BATCH_2026_11_26 },
   { date: '2026-11-25', groups: BATCH_2026_11_25 },
