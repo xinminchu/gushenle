@@ -1533,6 +1533,64 @@ const BATCH_2026_11_23: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_01: MorningBriefing = {
+  date: '2026-12-01',
+  overnight: [
+    {
+      text: '美股周一（11-30）收高：道指涨 0.10% 报 50,823.73 点，标普 500 涨 0.65% 报 7,344.73 点，纳指涨 1.45% 报 24,479.21 点；上周道指涨 5.7%（2022 年 10 月以来最佳一周）、标普涨 5.7%、纳指涨 6.7%，但 11 月全月标普跌 3.1%（连续第三个月下跌）、纳指跌 3.8%。',
+      source: 'Kalkine / HeyGoTrade',
+      url: 'https://kalkine.com/news/premium/week-ahead-november-30-to-december-4-november-jobs-report-jensen-huangs-senate-testimony-marvell-and-salesforce-earnings-test-the-rebound',
+    },
+    {
+      text: '英伟达盘前涨超 4%：据 Semafor 报道，特朗普总统提出政府入股这家芯片巨头的可能性；黄仁勋今日出席众议院闭门听证，周四在参议院银行委员会公开作证，主题为保护美国 AI 优势与出口管制监督。',
+      source: 'Barchart（转引 Semafor）',
+      url: 'https://www.barchart.com/story/news/9072911/u-s-futures-climb-as-ai-rebound-continues-jolts-report-and-marvell-earnings-on-tap',
+    },
+    {
+      text: 'Marvell 盘后公布 2027 财年第三季度财报（指引收入约 31.5 亿美元、非 GAAP 每股收益约 1.10 美元），盘前涨超 3%；Okta 同日盘后公布财报。',
+      source: 'Barchart / HeyGoTrade',
+      url: 'https://www.heygotrade.com/en/news/jensen-huang-testimony-and-marvell-earnings-tonight/',
+    },
+    {
+      text: 'Rubrik 盘前跌近 19%：尽管第三季度业绩超预期（调整后每股收益 0.27 美元、高于预期的 0.08 美元，收入 4.615 亿美元）。',
+      source: 'TradingView（转引 Stocktwits）',
+      url: 'https://www.tradingview.com/news/stocktwits:ad48c64a0094b:0-stock-futures-tick-higher-after-november-s-choppy-ai-trade-nvda-mrvl-rbrk-nlst-in-focus/',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前走高（美东约 08:30 快照）：道指期货涨 0.2%、标普 500 期货涨 0.61%、纳指 100 期货涨 0.92%。',
+      source: 'IBD / Barchart（盘前快照）',
+    },
+    {
+      text: '持仓股盘前多数上涨（Nasdaq 盘前快照，美东约 08:31；涨跌幅较 11-30 收盘）：BTDR 涨 5.92% 至 3.76 美元，IREN 涨 4.24% 至 15.52 美元，NBIS 涨 3.19% 至 98.37 美元，MU 涨 2.11% 至 705.00 美元，SNDK 涨 0.68% 至 90.44 美元，QQQ 涨 0.63% 至 662.29 美元，GOOGL 跌 0.06% 至 294.99 美元，ANT 跌 2.16% 至 104.15 美元。',
+      source: 'Nasdaq 盘前快照',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日 10:00 ET：10 月 JOLTS 职位空缺与 11 月 ISM 制造业 PMI（预期 55.2，前值 55.5）公布；盘后 Marvell、Okta 公布财报；持仓股今日无财报；本周看点：周五 11 月非农就业报告，下周 12 月 8-9 日 FOMC 会议。',
+      source: 'Schwab / BLS 经济日历；站内 /api/earnings',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 上一交易日（11-30）收 21.96（口径：Cboe），较 11-27 的 23.81 下跌 7.77%。',
+      source: 'Cboe / YCharts / Portfolio Terminal',
+      url: 'https://ycharts.com/indicators/vix_volatility_index',
+    },
+    {
+      text: 'QQQ 上一交易日（2026-11-30）收 658.15 美元（+1.10%）；仍低于 50 日线（704.47 美元）与 200 日线（683.98 美元），已连续 22 个交易日低于 50 日线、连续 11 个交易日低于 200 日线。',
+      source: 'Nasdaq 日线逐日复算',
+    },
+    {
+      text: '恐惧贪婪指数 29，恐惧（11 月 30 日，CNN 口径；较一周前上升 14 点）。',
+      source: 'CNN / WhenDoMarketsOpen',
+      url: 'https://www.whendomarketsopen.com/fear-and-greed-index/',
+    },
+  ],
+};
+
 const BATCH_2026_11_30: MorningBriefing = {
   date: '2026-11-30',
   overnight: [
@@ -1802,6 +1860,7 @@ const BATCH_2026_11_24: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_01,
   BATCH_2026_11_30,
   BATCH_2026_11_27,
   BATCH_2026_11_26,
