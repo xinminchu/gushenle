@@ -427,6 +427,9 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
     const synced: string[] = [];
     const resynced: string[] = [];
     const failed: string[] = [];
+    // 卖出扑空先挂起：截图里卖出日期可能比对应买入早，整批跑完（买入都建仓了）
+    // 再重试，自动对上，不用人工去记忆页逐条点同步（2026-12-02 Sam 定）。
+    const pending: Array<{ op: ScannedOp; opId: string; resync: boolean }> = [];
     for (const o of picked) {
       if (o.dup && o.dupUnsynced && o.dupOpId) {
         const r = applyOperationToPositions({
@@ -440,11 +443,11 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
           markSynced(o.dupOpId);
           resynced.push(r.msg);
         } else {
-          failed.push(r.msg);
+          pending.push({ op: o, opId: o.dupOpId, resync: true });
         }
         continue;
       }
-      const { syncMsg, syncOk } = saveOperationAndSync({
+      const { rec, syncMsg, syncOk } = saveOperationAndSync({
         symbol: o.symbol,
         action: o.action,
         price: o.price,
@@ -453,7 +456,49 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
         source: 'import',
         thesis: tx(lang, 'Imported from brokerage screenshot', '券商截图导入'),
       });
-      if (syncMsg) (syncOk ? synced : failed).push(syncMsg);
+      if (syncMsg && syncOk) synced.push(syncMsg);
+      else if (syncMsg) pending.push({ op: o, opId: rec.id, resync: false });
+    }
+    // 重试轮：一整轮毫无进展就停；最后一轮仍不在持仓的卖出按无需同步收尾
+    let queue = pending;
+    while (queue.length > 0) {
+      const before = synced.length + resynced.length;
+      const next: typeof queue = [];
+      for (const item of queue) {
+        const r = applyOperationToPositions({
+          symbol: item.op.symbol,
+          action: item.op.action,
+          price: item.op.price,
+          qty: item.op.qty,
+          date: item.op.date,
+        });
+        if (r.ok) {
+          markSynced(item.opId);
+          (item.resync ? resynced : synced).push(r.msg);
+        } else {
+          next.push(item);
+        }
+      }
+      queue = next;
+      if (synced.length + resynced.length === before) break;
+    }
+    for (const item of queue) {
+      const r = applyOperationToPositions(
+        {
+          symbol: item.op.symbol,
+          action: item.op.action,
+          price: item.op.price,
+          qty: item.op.qty,
+          date: item.op.date,
+        },
+        { allowAbsentSell: true },
+      );
+      if (r.ok) {
+        markSynced(item.opId);
+        (item.resync ? resynced : synced).push(r.msg);
+      } else {
+        failed.push(r.msg);
+      }
     }
     markLastImport();
     setLastImport(Date.now());

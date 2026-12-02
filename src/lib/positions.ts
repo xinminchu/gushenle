@@ -176,7 +176,10 @@ export interface SyncInput {
  * 买入：加权平均成本；卖出：扣减股数，清零则移除。
  * 返回 { ok, msg }，msg 为大白话结果。
  */
-export function applyOperationToPositions(input: SyncInput): { ok: boolean; msg: string } {
+export function applyOperationToPositions(
+  input: SyncInput,
+  opts?: { allowAbsentSell?: boolean },
+): { ok: boolean; msg: string } {
   const positions = loadPositions();
   const sym = input.symbol.toUpperCase();
   const idx = positions.findIndex((p) => p.symbol === sym);
@@ -196,11 +199,17 @@ export function applyOperationToPositions(input: SyncInput): { ok: boolean; msg:
   }
 
   // sell
-  // 2026-12-02 Sam 定：卖出同步不再卡人工。持仓里没有这只（多半是先前已清仓、
-  // 或买入不在本批截图里），卖出后的状态本来就是 0，按已同步处理、不再报失败；
+  // 2026-12-02 Sam 定：卖出同步不再卡人工。但「不在持仓里」不能直接当成功——
+  // 截图导入时卖出日期可能比买入早（结算日/识别顺序），卖出先跑会扑空，
+  // 随后买入建仓就成了幽灵持仓（SKHY/ORCL/GLW/COHR 实证）。
+  // 正确做法：先报失败挂起，整批跑完后重试（导入/重放都有重试轮）；
+  // 重试后仍不在持仓，才按无需同步处理（allowAbsentSell）。
   // 卖出股数超出持仓时按持仓股数清仓，超出部分忽略并在结果里注明。
   if (idx < 0) {
-    return { ok: true, msg: `${sym} 不在持仓里，这笔卖出无需同步（持仓已是 0）` };
+    if (opts?.allowAbsentSell) {
+      return { ok: true, msg: `${sym} 不在持仓里，这笔卖出无需同步（持仓已是 0）` };
+    }
+    return { ok: false, msg: `${sym} 不在持仓里，没法减` };
   }
   const p = positions[idx];
   const sellQty = Math.min(input.qty, p.shares);
