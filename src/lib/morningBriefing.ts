@@ -1858,8 +1858,65 @@ const BATCH_2026_11_24: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_02: MorningBriefing = {
+  date: '2026-12-02',
+  overnight: [
+    {
+      text: '美股周二（12-01）收高：道指涨 0.22% 报 50,935.33 点，标普 500 涨 0.81% 报 7,404.20 点，纳指涨 1.31% 报 24,800.05 点，芯片股领涨。',
+      source: 'eOption / StockMarketWatch 收盘复盘',
+      url: 'https://www.eoption.com/market-review-december-01-2026/',
+    },
+    {
+      text: '沃伦·巴菲特周二逝世，享年 96 岁；伯克希尔哈撒韦盘前跌约 1%。',
+      source: 'Investopedia / Morningstar（Dow Jones）',
+      url: 'https://www.investopedia.com/5-things-to-know-stock-market-december-02-2026-12291484',
+    },
+    {
+      text: 'Marvell 周二盘后公布财报，收入符合预期、利润超预期并上调 2028 财年收入指引，盘前跌约 7%，市场关注其待完成的 Lumentum 收购。',
+      source: 'Reuters / Investopedia',
+      url: 'https://947thebeast.com/2026/12/02/nasdaq-futures-slip-as-ai-rebound-loses-momentum/',
+    },
+    {
+      text: '英伟达盘前跌约 1.7%（此前三个交易日累计涨约 5%）：黄仁勋周二出席众议院闭门听证，总法律顾问今日继续作证，黄仁勋周四在参议院银行委员会公开作证。',
+      source: 'Reuters / Investopedia',
+    },
+    {
+      text: '油价继续走高：霍尔木兹海峡航运遇袭推升供应担忧，Brent 盘前涨约 1.3% 至约 96 美元，WTI 涨约 1.5% 至约 87.7 美元。',
+      source: 'Investopedia / Morningstar（Dow Jones）',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前涨跌不一（美东 07:13 快照）：道指期货涨 0.42%，标普 500 期货跌 0.04%，纳指 100 期货跌 0.71%。',
+      source: 'Reuters（盘前快照）',
+    },
+    {
+      text: 'AI 与芯片股盘前普遍走弱：新云厂商 CoreWeave、Nebius、IREN 跌 3.5%–4.4%，MU、AMD、SNDK 亦走低，半导体 ETF 跌 2.9%，ANT 盘前下跌。',
+      source: 'Reuters / Investopedia',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日盘前公布 ADP 私人就业数据，EIA 公布每周石油库存；盘后 Salesforce、Snowflake 公布财报；持仓股今日无财报；本周看点：周五 11 月非农就业报告，下周 12 月 8-9 日 FOMC 会议，市场已完全计入加息 25 个基点，50 个基点概率升至 10%。',
+      source: 'Morningstar（Dow Jones）/ Reuters',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 上一交易日（12-01）收 19.26（口径：Cboe），较 11-30 的 21.96 下跌 12.30%，回到 20 以下。',
+      source: 'Cboe 日线历史',
+      url: 'https://wallstreetconservative.com/article/vix-explained',
+    },
+    {
+      text: 'QQQ 上一交易日（2026-12-01）收 670.01 美元（+1.80%）；仍低于 50 日线（703.04 美元）与 200 日线（684.32 美元），已连续 23 个交易日低于 50 日线、连续 12 个交易日低于 200 日线。',
+      source: '站内生产 API / Nasdaq 日线逐日复算',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_02,
   BATCH_2026_12_01,
   BATCH_2026_11_30,
   BATCH_2026_11_27,
