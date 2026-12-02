@@ -196,6 +196,7 @@ Output JSON only, no other text:
 If the balances page shows no readable figures: {"kind":"balance","broker":"...","date":null,"snapshot":null}.
 
 STEP 3 — If kind IS "history", extract EVERY Buy/Sell transaction row. Layouts differ by broker — adapt, but every row has the same ingredients:
+- ORDER IS CRITICAL: output operations in the EXACT top-to-bottom order they appear on the screenshot (history lists are newest first). Never re-sort, never group by ticker or date. The sequence itself is data — same-day trades can only be ordered by their position on screen.
 - date: the section header date above the row, as YYYY-MM-DD ("September 29, 2026" → "2026-09-29")
 - symbol: ticker, uppercase (SPCX, RKLB, INTC)
 - action: "buy" or "sell" (lowercase)

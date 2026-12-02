@@ -36,6 +36,8 @@ interface ScannedOp {
   dupUnsynced?: boolean;
   /** 已存在时对应操作记录的 id（补同步用） */
   dupOpId?: string;
+  /** 识别顺序（截图自上而下，最新在最上面）：同日交易的先后只靠它 */
+  seq: number;
 }
 
 type Phase = 'idle' | 'working' | 'preview' | 'snapshot-preview' | 'done';
@@ -208,8 +210,8 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
       }
       seenOps.push(o);
     }
-    // 按日期倒序
-    list.sort((a, b) => b.date.localeCompare(a.date));
+    // 预览按截图原序（最新在最上面）：日期倒序，同日按识别顺序
+    list.sort((a, b) => b.date.localeCompare(a.date) || a.seq - b.seq);
     setOps(list);
     setPhase('preview');
   };
@@ -299,7 +301,7 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
           throw new Error(j.message || tx(lang, 'Recognition failed', '识别失败'));
         }
         for (const o of j.operations || []) {
-          all.push({ ...o, checked: true, dup: false });
+          all.push({ ...o, checked: true, dup: false, seq: all.length });
         }
         for (const s of j.snapshots || []) {
           allSnaps.push({
@@ -413,23 +415,24 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
   };
 
   const confirmImport = () => {
-    // 按日期从旧到新同步：同一只股票先买后卖，卖出才不会因持仓不足失败。
-    // 同日也必须先买后卖——只按日期排时同日顺序是识别顺序，卖出可能排在
-    // 买入前面（2026-11-30 实证：SNDK 同日卖出先跑，持仓里还没它，同步失败）。
+    // 按真实先后同步：截图自上而下是最新→最旧，识别顺序 seq 就是时间顺序的
+    // 倒序；同日多笔只有 seq 能分先后，只按日期排会把同日买卖顺序弄乱
+    // （2026-12-02 Sam 指出这是明显 bug：SKHY/ORCL/GLW/COHR 卖出扑空、
+    // 买入随后建仓成幽灵持仓）。先判整批方向：首尾日期倒序（常态）就按
+    // seq 倒序走；若用户选图顺序使日期正序，则按 seq 正序走。
     // 未同步的重复记录（dupUnsynced）只补同步、不重复记账。
-    const picked = ops
-      .filter((o) => o.checked && (!o.dup || o.dupUnsynced))
-      .sort(
-        (a, b) =>
-          a.date.localeCompare(b.date) ||
-          (a.action === b.action ? 0 : a.action === 'buy' ? -1 : 1),
-      );
+    const checkedOps = ops.filter((o) => o.checked && (!o.dup || o.dupUnsynced));
+    const bySeq = [...checkedOps].sort((a, b) => a.seq - b.seq);
+    const newestFirst =
+      bySeq.length < 2 || bySeq[0].date >= bySeq[bySeq.length - 1].date;
+    const picked = newestFirst ? [...bySeq].reverse() : bySeq;
     const synced: string[] = [];
     const resynced: string[] = [];
     const failed: string[] = [];
     // 卖出扑空先挂起：截图里卖出日期可能比对应买入早，整批跑完（买入都建仓了）
     // 再重试，自动对上，不用人工去记忆页逐条点同步（2026-12-02 Sam 定）。
     const pending: Array<{ op: ScannedOp; opId: string; resync: boolean }> = [];
+    const savedOrder: Array<{ id: string; date: string; seq: number }> = [];
     for (const o of picked) {
       if (o.dup && o.dupUnsynced && o.dupOpId) {
         const r = applyOperationToPositions({
@@ -456,6 +459,7 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
         source: 'import',
         thesis: tx(lang, 'Imported from brokerage screenshot', '券商截图导入'),
       });
+      savedOrder.push({ id: rec.id, date: o.date, seq: savedOrder.length });
       if (syncMsg && syncOk) synced.push(syncMsg);
       else if (syncMsg) pending.push({ op: o, opId: rec.id, resync: false });
     }
@@ -499,6 +503,22 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
       } else {
         failed.push(r.msg);
       }
+    }
+    // 把真实先后写进记录的 createdAt（日期 + 本批序号毫秒偏移），
+    // 以后全量重放按 (date, createdAt) 走，同日顺序不丢。
+    try {
+      const raw = window.localStorage.getItem('gushenle_operations_v1');
+      const list = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(list) && savedOrder.length > 0) {
+        const byId = new Map(savedOrder.map((x) => [x.id, x]));
+        for (const r of list as Array<{ id?: unknown; createdAt?: number }>) {
+          const x = r && typeof r.id === 'string' ? byId.get(r.id) : undefined;
+          if (x) r.createdAt = Date.parse(x.date) + x.seq;
+        }
+        window.localStorage.setItem('gushenle_operations_v1', JSON.stringify(list));
+      }
+    } catch {
+      // 改写失败不影响本次导入，只是重放时同日顺序退化为记入时刻
     }
     markLastImport();
     setLastImport(Date.now());
