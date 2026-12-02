@@ -2430,7 +2430,40 @@ const BATCH_2026_11_29: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/02 批：水位线 2026-11-29；18 条超水位线新条目，1 个观点入库 ----------------
+   17 条未入库：阳光财经 2 条（标题为致敬/提问与大盘 V 形描述，无标的级倾向，简介只有会员推广）；
+   视野环球财经 2 条（「见底了吗」提问式、「越来越高，圣诞前波动」方向含糊，简介只有会员说明）；
+   NaNa说美股 2 条（标题无标的与倾向，简介只有推广与免责声明）；
+   Selina 另 2 条（Anthropic「还能买吗」提问式；11.30 直播「抄底美股/能买网络安全股吗」无确定标的）；
+   Money or Life 2 条（新加坡生活成本与「如何投资」提问，无标的观点）；
+   老王不只三分钟 7 条（台股个股多为提问式标题/短视频口号，简介只有推广与标签）。
+   Kova Substack、投资TALK君、Kova YouTube 无超水位线新内容。 */
+const BATCH_2026_12_02: SymbolViewGroup[] = [
+  {
+    symbol: 'NVDA',
+    label: '英伟达',
+    views: [
+      {
+        id: 'nvda-selina-5',
+        blogger: 'Selina聊美股',
+        stance: 'bullish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '5000 亿美元美国制造计划被列为当日突发利好',
+        reason:
+          '她在 12.1 直播里把 NVDA 联合台积电、富士康、美光、德州仪器、康宁与 Lumentum 等伙伴、在美国推进最高 5000 亿美元先进计算基础设施制造的计划，列为当日两大利好之一。',
+        caveat:
+          '标题仍在问谁最受益，简介没有给出兑现节奏、订单分配或利润结论；「利好」是直播的即时定性，不等于收益已经落地。据视频简介提炼，未看正片。',
+        source: 'Selina聊美股（美股直播 12.1）',
+        published: '12/1',
+        note: '原片：https://www.youtube.com/watch?v=MSiF7A4gm9s',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-02', groups: BATCH_2026_12_02 },
   { date: '2026-11-29', groups: BATCH_2026_11_29 },
   { date: '2026-11-28', groups: BATCH_2026_11_28 },
   { date: '2026-11-27', groups: BATCH_2026_11_27 },
