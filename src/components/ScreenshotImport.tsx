@@ -22,7 +22,7 @@ import {
   type AccountSnapshot,
   type ReconLine,
 } from '@/lib/accountSnapshot';
-import { saveOperationAndSync, applyOperationToPositions, lastSyncAt, markSynced } from '@/lib/positions';
+import { saveOperationAndSync, applyOperationToPositions, lastSyncAt, markSynced, markLastImport, lastImportAt } from '@/lib/positions';
 
 interface ScannedOp {
   date: string;
@@ -158,6 +158,7 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
   const [error, setError] = useState('');
   const [notices, setNotices] = useState<string[]>([]);
   const [result, setResult] = useState('');
+  const [lastImport, setLastImport] = useState<number | null>(() => lastImportAt());
   // 余额快照：同一批里可能既有 History 又有余额页，交易预览先攒着
   const [snaps, setSnaps] = useState<ScannedSnapshot[]>([]);
   const [pendingOps, setPendingOps] = useState<ScannedOp[]>([]);
@@ -454,6 +455,8 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
       });
       if (syncMsg) (syncOk ? synced : failed).push(syncMsg);
     }
+    markLastImport();
+    setLastImport(Date.now());
     onImported();
     const importedCount = picked.filter((o) => !o.dup).length;
     const syncLine =
@@ -472,8 +475,8 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
       failed.length > 0
         ? tx(
             lang,
-            `${failed.length} could not sync to holdings: ${failed.join('；')} — tap "Sync to holdings" on the entry in Memory to retry.`,
-            `${failed.length} 笔没能同步到持仓：${failed.join('；')}——可去记忆页点这条记录下的「同步到持仓」再试。`,
+            `${failed.length} could not sync to holdings: ${failed.join('；')}.`,
+            `${failed.length} 笔没能同步到持仓：${failed.join('；')}。`,
           )
         : '';
     const inner = [syncLine, resyncLine].filter(Boolean).join('；');
@@ -526,6 +529,15 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
         <span className="text-[10px] text-slate-500">
           {tx(lang, 'Webull / brokerage history', '券商 History 截图')}
         </span>
+        {lastImport && (
+          <span className="ml-auto text-[10px] text-slate-500">
+            {tx(lang, 'Last import: ', '最近导入：')}
+            {new Date(lastImport).toLocaleString(lang === 'en' ? 'en-US' : 'zh-CN', {
+              year: 'numeric', month: '2-digit', day: '2-digit',
+              hour: '2-digit', minute: '2-digit', hour12: false,
+            })}
+          </span>
+        )}
       </div>
 
       {phase === 'idle' && (

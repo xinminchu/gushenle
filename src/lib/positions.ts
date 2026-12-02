@@ -196,18 +196,27 @@ export function applyOperationToPositions(input: SyncInput): { ok: boolean; msg:
   }
 
   // sell
-  if (idx < 0) return { ok: false, msg: `${sym} 不在持仓里，没法减` };
-  const p = positions[idx];
-  if (input.qty > p.shares) {
-    return { ok: false, msg: `卖出 ${input.qty} 股超出持仓（仅 ${p.shares} 股）` };
+  // 2026-12-02 Sam 定：卖出同步不再卡人工。持仓里没有这只（多半是先前已清仓、
+  // 或买入不在本批截图里），卖出后的状态本来就是 0，按已同步处理、不再报失败；
+  // 卖出股数超出持仓时按持仓股数清仓，超出部分忽略并在结果里注明。
+  if (idx < 0) {
+    return { ok: true, msg: `${sym} 不在持仓里，这笔卖出无需同步（持仓已是 0）` };
   }
+  const p = positions[idx];
+  const sellQty = Math.min(input.qty, p.shares);
   // 已实现盈亏落袋：(卖出价 − 成本) × 股数，按股票记入账户；否则卖出后这部分钱会从账上"消失"
-  addRealized(sym, (input.price - p.avgCost) * input.qty);
-  const left = p.shares - input.qty;
+  addRealized(sym, (input.price - p.avgCost) * sellQty);
+  const left = p.shares - sellQty;
   if (left <= 0) {
     positions.splice(idx, 1);
     savePositions(positions);
-    return { ok: true, msg: `${sym} 已清仓，从持仓移除` };
+    return {
+      ok: true,
+      msg:
+        input.qty > sellQty
+          ? `${sym} 已清仓（卖出 ${input.qty} 股超出持仓 ${sellQty} 股，超出部分已忽略）`
+          : `${sym} 已清仓，从持仓移除`,
+    };
   }
   positions[idx] = { ...p, shares: left };
   savePositions(positions);
@@ -283,3 +292,29 @@ export function undoSaveAndSync(res: SaveAndSyncResult): void {
   savePositions(positions);
 }
 
+
+/* ---------------- 最近导入时间 ---------------- */
+
+const LAST_IMPORT_KEY = 'gushenle:last-import-at';
+
+/** 记下最近一次导入的时间（截图导入/补录导入共用） */
+export function markLastImport(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(LAST_IMPORT_KEY, String(Date.now()));
+    markUserDataDirty();
+  } catch {
+    // ignore
+  }
+}
+
+/** 最近一次导入的时间戳，没有返回 null */
+export function lastImportAt(): number | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const t = Number(localStorage.getItem(LAST_IMPORT_KEY));
+    return Number.isFinite(t) && t > 0 ? t : null;
+  } catch {
+    return null;
+  }
+}

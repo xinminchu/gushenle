@@ -31,7 +31,7 @@ import {
   type OpsBackupInfo,
 } from '@/lib/rebuild';
 import { trackFunnelEvent } from '@/lib/funnel';
-import { lastSyncAt, markSynced, SYNC_DUP_WINDOW_MS, saveOperationAndSync, undoSaveAndSync, type SaveAndSyncResult } from '@/lib/positions';
+import { lastSyncAt, markSynced, SYNC_DUP_WINDOW_MS, saveOperationAndSync, undoSaveAndSync, markLastImport, lastImportAt, type SaveAndSyncResult } from '@/lib/positions';
 import { loadWatchlist } from '@/lib/watchlist';
 import { findSimilarRecord, findDuplicateGroups, type SimilarHit } from '@/lib/memoryParse';
 import PortraitPanel from '@/components/memory/PortraitPanel';
@@ -276,6 +276,7 @@ function BackfillImport({ onChanged }: { onChanged: () => void }) {
       // 改写失败也不影响导入本身，只是同日排序退化为记入时刻
     }
     const result = rebuildPositionsFromOperations();
+    markLastImport();
     setRebuildResult(result);
     setSummary(readBackfillSummary());
     setBackupExists(hasRebuildBackup());
@@ -316,6 +317,7 @@ function BackfillImport({ onChanged }: { onChanged: () => void }) {
       return;
     }
     const result = rebuildPositionsFromOperations();
+    markLastImport();
     setRebuildResult(result);
     setSummary(readBackfillSummary());
     setBackupExists(hasRebuildBackup());
@@ -359,6 +361,15 @@ function BackfillImport({ onChanged }: { onChanged: () => void }) {
         <span className="text-[10px] text-slate-500">
           {tx(lang, 'JSON list + full replay', 'JSON 清单 + 全量重放对账')}
         </span>
+        {lastImportAt() && (
+          <span className="ml-auto text-[10px] text-slate-500">
+            {tx(lang, 'Last import: ', '最近导入：')}
+            {new Date(lastImportAt() as number).toLocaleString(lang === 'en' ? 'en-US' : 'zh-CN', {
+              year: 'numeric', month: '2-digit', day: '2-digit',
+              hour: '2-digit', minute: '2-digit', hour12: false,
+            })}
+          </span>
+        )}
       </div>
 
       <p className="text-[11px] text-slate-400 leading-relaxed">
@@ -1766,13 +1777,14 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
             {tx(lang, 'Nothing logged yet. Speak a trade, or tap "Log a trade" on the Today tab.', '还没有记录。语音说一句，或在今日页点「记一笔」。')}
           </div>
         )}
+        <div className="grid gap-1.5 md:grid-cols-2">
         {ops.map((op) => {
           const rv = reviews[op.id];
           const fwd = rv ? (rv.r20 ?? rv.r5) : undefined;
           const winLabel = rv && rv.r20 != null ? tx(lang, '20 days', '20天') : rv && rv.r5 != null ? tx(lang, '5 days', '5天') : null;
           const v = fwd === undefined ? undefined : verdictFor(op.action, fwd, lang);
           return (
-            <div key={op.id} className="bg-slate-900 border border-slate-800 rounded-xl p-3.5 space-y-2">
+            <div key={op.id} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 space-y-1">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-bold text-slate-100">{op.symbol}</span>
@@ -1784,6 +1796,10 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
                     {actName(op.action)}
                   </span>
                   <span className="text-[10px] text-slate-500">{op.date}</span>
+                  <span className="text-xs text-slate-300">
+                    ${op.price.toFixed(2)}
+                    {op.qty ? <span className="text-slate-500"> × {op.qty}{tx(lang, ' shares', '股')}</span> : null}
+                  </span>
                 </div>
                 <button
                   onClick={() => handleDelete(op.id)}
@@ -1793,15 +1809,15 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
-              <div className="text-xs text-slate-300">
-                ${op.price.toFixed(2)}
-                {op.qty ? <span className="text-slate-500"> × {op.qty}{tx(lang, ' shares', '股')}</span> : null}
-                {op.adviceSnapshot && (
-                  <span className="text-slate-500"> · {tx(lang, 'advice at the time: ', '当时建议：')}{op.adviceSnapshot}</span>
-                )}
-              </div>
-              {op.thesis && <div className="text-[11px] text-slate-500 leading-relaxed">{op.thesis}</div>}
-              <div className="text-[11px] pt-0.5">
+              {(op.thesis || op.adviceSnapshot) && (
+                <div className="text-[11px] text-slate-500 leading-snug truncate">
+                  {op.thesis}
+                  {op.adviceSnapshot && (
+                    <span> · {tx(lang, 'advice at the time: ', '当时建议：')}{op.adviceSnapshot}</span>
+                  )}
+                </div>
+              )}
+              <div className="text-[11px] flex items-center gap-2 flex-wrap">
                 {v ? (
                   <span className={v.good ? 'text-emerald-400' : 'text-amber-400'}>
                     {tx(lang, `${rv && rv.r20 != null ? '20-day' : '5-day'} later: ${v.label}`, `${winLabel}后 ${v.label}`)}
@@ -1816,7 +1832,7 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
                 )}
               </div>
               {/* 同步到持仓：记忆是流水，持仓是余额；分享到资讯圈：只带操作和逻辑 */}
-              <div className="pt-1 flex items-center gap-2 flex-wrap">
+              <div className="flex items-center gap-1.5 flex-wrap">
                 {syncingId === op.id ? (
                   <div className="flex gap-2 items-center">
                     <input
@@ -1877,6 +1893,7 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
             </div>
           );
         })}
+        </div>
       </div>
       {sellCooldownModal}
     </div>
