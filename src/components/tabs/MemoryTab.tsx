@@ -1777,119 +1777,105 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
             {tx(lang, 'Nothing logged yet. Speak a trade, or tap "Log a trade" on the Today tab.', '还没有记录。语音说一句，或在今日页点「记一笔」。')}
           </div>
         )}
-        <div className="grid gap-1.5 md:grid-cols-2">
+        <div className="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1 grid md:grid-cols-2 md:gap-x-6">
         {ops.map((op) => {
           const rv = reviews[op.id];
           const fwd = rv ? (rv.r20 ?? rv.r5) : undefined;
           const winLabel = rv && rv.r20 != null ? tx(lang, '20 days', '20天') : rv && rv.r5 != null ? tx(lang, '5 days', '5天') : null;
           const v = fwd === undefined ? undefined : verdictFor(op.action, fwd, lang);
           return (
-            <div key={op.id} className="bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 space-y-1">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-slate-100">{op.symbol}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded font-medium ${
-                      op.action === 'buy' ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400'
-                    }`}
-                  >
-                    {actName(op.action)}
-                  </span>
-                  <span className="text-[10px] text-slate-500">{op.date}</span>
-                  <span className="text-xs text-slate-300">
-                    ${op.price.toFixed(2)}
-                    {op.qty ? <span className="text-slate-500"> × {op.qty}{tx(lang, ' shares', '股')}</span> : null}
-                  </span>
-                </div>
-                <button
-                  onClick={() => handleDelete(op.id)}
-                  className="text-slate-600 hover:text-rose-400 transition-colors"
-                  aria-label={tx(lang, 'Delete', '删除')}
+            <div key={op.id} className="py-1.5 border-b border-slate-800/60 last:border-b-0">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[13px] font-bold text-slate-100">{op.symbol}</span>
+                <span
+                  className={`text-[10px] px-1 py-px rounded font-medium ${
+                    op.action === 'buy' ? 'bg-rose-500/15 text-rose-400' : 'bg-emerald-500/15 text-emerald-400'
+                  }`}
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
-              {(op.thesis || op.adviceSnapshot) && (
-                <div className="text-[11px] text-slate-500 leading-snug truncate">
-                  {op.thesis}
-                  {op.adviceSnapshot && (
-                    <span> · {tx(lang, 'advice at the time: ', '当时建议：')}{op.adviceSnapshot}</span>
+                  {actName(op.action)}
+                </span>
+                <span className="text-[10px] text-slate-500">{op.date.slice(5)}</span>
+                <span className="text-xs text-slate-300">
+                  ${op.price.toFixed(2)}
+                  {op.qty ? <span className="text-slate-500">×{op.qty}</span> : null}
+                </span>
+                <span className="ml-auto flex items-center gap-2 shrink-0">
+                  {lastSyncAt(op.id) ? (
+                    <button
+                      onClick={() => { setSyncingId(op.id); setSyncQty(op.qty ? String(op.qty) : ''); }}
+                      title={tx(lang, 'Already synced — tap to sync again', '这条已同步过，再点会重复同步')}
+                      className="text-[10px] text-emerald-400/80"
+                    >
+                      {tx(lang, '✓ Synced', '✓已同步')}
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => { setSyncingId(op.id); setSyncQty(op.qty ? String(op.qty) : ''); }}
+                      className="text-[10px] text-blue-400"
+                    >
+                      {tx(lang, 'Sync', '同步到持仓')}
+                    </button>
                   )}
-                </div>
-              )}
-              <div className="text-[11px] flex items-center gap-2 flex-wrap">
+                  {sharedOpIds.has(op.id) ? (
+                    <span className="text-[10px] text-emerald-400/70">✓{tx(lang, 'Shared', '已分享')}</span>
+                  ) : (
+                    <button
+                      onClick={() => handleShare(op)}
+                      disabled={sharingId === op.id}
+                      className="text-[10px] text-violet-400 disabled:opacity-50"
+                    >
+                      {sharingId === op.id ? tx(lang, 'Sharing…', '分享中…') : tx(lang, 'Share', '分享')}
+                    </button>
+                  )}
+                  <button
+                    onClick={() => handleDelete(op.id)}
+                    className="text-slate-600 hover:text-rose-400 transition-colors"
+                    aria-label={tx(lang, 'Delete', '删除')}
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                </span>
+              </div>
+              <div className="text-[10px] text-slate-500 truncate leading-snug">
+                {op.thesis && <span>{op.thesis} · </span>}
+                {op.adviceSnapshot && <span>{tx(lang, 'advice: ', '当时建议：')}{op.adviceSnapshot} · </span>}
                 {v ? (
                   <span className={v.good ? 'text-emerald-400' : 'text-amber-400'}>
                     {tx(lang, `${rv && rv.r20 != null ? '20-day' : '5-day'} later: ${v.label}`, `${winLabel}后 ${v.label}`)}
+                    {rv && rv.r5 != null && rv.r20 != null && (
+                      <span className="text-slate-600">{tx(lang, ` (5-day ${rv.r5 >= 0 ? '+' : ''}${rv.r5.toFixed(1)}%)`, `（5天 ${rv.r5 >= 0 ? '+' : ''}${rv.r5.toFixed(1)}%）`)}</span>
+                    )}
                   </span>
                 ) : (
                   <span className="text-slate-600">
                     {rv ? tx(lang, 'Not enough data to review yet', '数据不足，还没法复盘') : tx(lang, 'Review calculating…', '复盘计算中...')}
                   </span>
                 )}
-                {rv && rv.r5 != null && rv.r20 != null && (
-                  <span className="text-slate-600">{tx(lang, `(5-day ${rv.r5 >= 0 ? '+' : ''}${rv.r5.toFixed(1)}%)`, `（5天 ${rv.r5 >= 0 ? '+' : ''}${rv.r5.toFixed(1)}%）`)}</span>
-                )}
               </div>
-              {/* 同步到持仓：记忆是流水，持仓是余额；分享到资讯圈：只带操作和逻辑 */}
-              <div className="flex items-center gap-1.5 flex-wrap">
-                {syncingId === op.id ? (
-                  <div className="flex gap-2 items-center">
-                    <input
-                      type="number"
-                      inputMode="numeric"
-                      value={syncQty}
-                      onChange={(e) => setSyncQty(e.target.value)}
-                      placeholder={tx(lang, 'Shares', '股数')}
-                      className="w-24 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
-                    />
-                    <button
-                      onClick={() => doSync(op)}
-                      className="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] px-3 py-1.5 rounded-lg font-medium"
-                    >
-                      {tx(lang, 'Confirm sync', '确认同步')}
-                    </button>
-                    <button
-                      onClick={() => setSyncingId(null)}
-                      className="text-slate-500 hover:text-slate-300 text-[11px] px-2 py-1.5"
-                    >
-                      {tx(lang, 'Cancel', '取消')}
-                    </button>
-                  </div>
-                ) : lastSyncAt(op.id) ? (
+              {syncingId === op.id && (
+                <div className="flex gap-2 items-center mt-1">
+                  <input
+                    type="number"
+                    inputMode="numeric"
+                    value={syncQty}
+                    onChange={(e) => setSyncQty(e.target.value)}
+                    placeholder={tx(lang, 'Shares', '股数')}
+                    className="w-20 bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-emerald-500"
+                  />
                   <button
-                    onClick={() => {
-                      setSyncingId(op.id);
-                      setSyncQty(op.qty ? String(op.qty) : '');
-                    }}
-                    title={tx(lang, 'Already synced — tap to sync again', '这条已同步过，再点会重复同步')}
-                    className="text-[11px] text-emerald-400/80 hover:text-emerald-300 border border-emerald-500/25 hover:border-emerald-500/40 rounded-lg px-2.5 py-1 transition-colors"
+                    onClick={() => doSync(op)}
+                    className="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] px-2.5 py-1 rounded-lg font-medium"
                   >
-                    {tx(lang, '✓ Synced', '✓ 已同步')}
+                    {tx(lang, 'Confirm sync', '确认同步')}
                   </button>
-                ) : (
                   <button
-                    onClick={() => {
-                      setSyncingId(op.id);
-                      setSyncQty(op.qty ? String(op.qty) : '');
-                    }}
-                    className="text-[11px] text-blue-400/90 hover:text-blue-300 border border-blue-500/30 hover:border-blue-500/50 rounded-lg px-2.5 py-1 transition-colors"
+                    onClick={() => setSyncingId(null)}
+                    className="text-slate-500 hover:text-slate-300 text-[11px] px-1 py-1"
                   >
-                    {tx(lang, 'Sync to holdings', '同步到持仓')}
+                    {tx(lang, 'Cancel', '取消')}
                   </button>
-                )}
-                {sharedOpIds.has(op.id) ? (
-                  <span className="text-[11px] text-emerald-400/70">✓ {tx(lang, 'Shared', '已分享')}</span>
-                ) : (
-                  <button
-                    onClick={() => handleShare(op)}
-                    disabled={sharingId === op.id}
-                    className="text-[11px] text-violet-400/90 hover:text-violet-300 border border-violet-500/30 hover:border-violet-500/50 rounded-lg px-2.5 py-1 transition-colors disabled:opacity-50"
-                  >
-                    {sharingId === op.id ? tx(lang, 'Sharing…', '分享中…') : tx(lang, 'Share to community', '分享到资讯圈')}
-                  </button>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           );
         })}
