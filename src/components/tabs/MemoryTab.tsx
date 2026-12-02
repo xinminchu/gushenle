@@ -585,6 +585,29 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
   const [parsedResult, setParsedResult] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [ops, setOps] = useState<OperationRecord[]>([]);
+  const [opsQuery, setOpsQuery] = useState('');
+  const [opsSort, setOpsSort] = useState<'newest' | 'oldest' | 'symbol' | 'amount'>('newest');
+  const [opsFilter, setOpsFilter] = useState<'all' | 'buy' | 'sell' | 'unsynced'>('all');
+  const [opsExpanded, setOpsExpanded] = useState(false);
+  const [opsCollapsed, setOpsCollapsed] = useState(false);
+  // 自愈同步标记：清单重建/补录导入的记录在重放时已全部同步进持仓，
+  // 只是旧同步日志上限 200 把标记挤掉了，标签误显「同步到持仓」。
+  // 这类记录按构造就是已同步，补回标记，免得误点重复同步（2026-12-02）。
+  useEffect(() => {
+    let healed = false;
+    for (const op of ops) {
+      if (
+        op.qty && op.qty > 0 &&
+        (op.thesis === '清单重建' || (op.thesis ?? '').startsWith('补录导入')) &&
+        !lastSyncAt(op.id)
+      ) {
+        markSynced(op.id);
+        healed = true;
+      }
+    }
+    if (healed) setOps((prev) => [...prev]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ops.length]);
   const [reviews, setReviews] = useState<Record<string, Review>>({});
   // 页面内提示（替代 alert，不再触发浏览器 Suppress dialogs）
   const [notice, setNotice] = useState<{ type: 'error' | 'info'; text: string } | null>(null);
@@ -1771,14 +1794,72 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
 
       {/* 操作记录列表 */}
       <div className="space-y-2">
-        <div className="text-sm font-semibold text-slate-200">{tx(lang, `Trade log (${ops.length})`, `操作记录（${ops.length}）`)}</div>
+        <button
+          onClick={() => setOpsCollapsed((c) => !c)}
+          className="w-full flex items-center justify-between text-left"
+        >
+          <span className="text-sm font-semibold text-slate-200">{tx(lang, `Trade log (${ops.length})`, `操作记录（${ops.length}）`)}</span>
+          <span className="text-[10px] text-slate-500">{opsCollapsed ? tx(lang, 'Expand ▾', '展开 ▾') : tx(lang, 'Collapse ▴', '收起 ▴')}</span>
+        </button>
+        {!opsCollapsed && (
+          <div className="flex flex-wrap items-center gap-1.5">
+            <input
+              value={opsQuery}
+              onChange={(e) => setOpsQuery(e.target.value)}
+              placeholder={tx(lang, 'Search ticker…', '检索代码…')}
+              className="flex-1 min-w-[110px] bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-100 placeholder:text-slate-600 focus:outline-none focus:border-emerald-500"
+            />
+            <select
+              value={opsSort}
+              onChange={(e) => setOpsSort(e.target.value as typeof opsSort)}
+              className="bg-slate-900 border border-slate-800 rounded-lg px-1.5 py-1.5 text-[11px] text-slate-300 focus:outline-none"
+            >
+              <option value="newest">{tx(lang, 'Newest first', '最新在前')}</option>
+              <option value="oldest">{tx(lang, 'Oldest first', '最旧在前')}</option>
+              <option value="symbol">{tx(lang, 'Ticker A–Z', '代码 A–Z')}</option>
+              <option value="amount">{tx(lang, 'Largest amount', '金额最大')}</option>
+            </select>
+            {(['all', 'buy', 'sell', 'unsynced'] as const).map((f) => (
+              <button
+                key={f}
+                onClick={() => setOpsFilter(f)}
+                className={`text-[11px] px-2 py-1.5 rounded-lg border transition-colors ${
+                  opsFilter === f
+                    ? 'border-emerald-500/50 text-emerald-300 bg-emerald-500/10'
+                    : 'border-slate-800 text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {f === 'all' ? tx(lang, 'All', '全部') : f === 'buy' ? tx(lang, 'Buys', '买入') : f === 'sell' ? tx(lang, 'Sells', '卖出') : tx(lang, 'Unsynced', '未同步')}
+              </button>
+            ))}
+          </div>
+        )}
         {ops.length === 0 && (
           <div className="text-xs text-slate-500 bg-slate-900 border border-slate-800 rounded-xl p-4 text-center">
             {tx(lang, 'Nothing logged yet. Speak a trade, or tap "Log a trade" on the Today tab.', '还没有记录。语音说一句，或在今日页点「记一笔」。')}
           </div>
         )}
+        {!opsCollapsed && (
         <div className="bg-slate-900 border border-slate-800 rounded-xl px-3 py-1 grid md:grid-cols-2 md:gap-x-6">
-        {ops.map((op) => {
+        {(() => {
+          const q = opsQuery.trim().toUpperCase();
+          const filtered = ops.filter((op) => {
+            if (q && !op.symbol.toUpperCase().includes(q)) return false;
+            if (opsFilter === 'buy' && op.action !== 'buy') return false;
+            if (opsFilter === 'sell' && op.action !== 'sell') return false;
+            if (opsFilter === 'unsynced' && lastSyncAt(op.id)) return false;
+            return true;
+          });
+          const sorted = [...filtered].sort((a, b) => {
+            if (opsSort === 'symbol') return a.symbol.localeCompare(b.symbol) || b.date.localeCompare(a.date);
+            if (opsSort === 'amount') return b.price * (b.qty ?? 0) - a.price * (a.qty ?? 0);
+            if (opsSort === 'oldest') return a.date.localeCompare(b.date) || a.createdAt - b.createdAt;
+            return b.date.localeCompare(a.date) || b.createdAt - a.createdAt;
+          });
+          const visible = opsExpanded ? sorted : sorted.slice(0, 30);
+          return (
+            <>
+              {visible.map((op) => {
           const rv = reviews[op.id];
           const fwd = rv ? (rv.r20 ?? rv.r5) : undefined;
           const winLabel = rv && rv.r20 != null ? tx(lang, '20 days', '20天') : rv && rv.r5 != null ? tx(lang, '5 days', '5天') : null;
@@ -1878,8 +1959,25 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
               )}
             </div>
           );
-        })}
+              })}
+              {sorted.length === 0 && (
+                <p className="text-[11px] text-slate-600 py-3 text-center md:col-span-2">{tx(lang, 'No records match.', '没有符合的记录。')}</p>
+              )}
+              {sorted.length > 30 && (
+                <button
+                  onClick={() => setOpsExpanded((e) => !e)}
+                  className="w-full text-center text-[11px] text-slate-400 hover:text-slate-200 py-2 md:col-span-2"
+                >
+                  {opsExpanded
+                    ? tx(lang, 'Show less ▴', '收起 ▴')
+                    : tx(lang, `Show all ${sorted.length} ▾`, `展开全部 ${sorted.length} 条 ▾`)}
+                </button>
+              )}
+            </>
+          );
+        })()}
         </div>
+        )}
       </div>
       {sellCooldownModal}
     </div>

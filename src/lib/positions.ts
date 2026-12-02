@@ -144,13 +144,13 @@ export function lastSyncAt(opId: string): number | null {
   return typeof t === 'number' && t > 0 ? t : null;
 }
 
-/** 记一笔"同步到持仓"的时间（只保留最近 200 条，防 localStorage 膨胀） */
+/** 记一笔"同步到持仓"的时间（保留最近 10000 条；旧上限 200 会把老记录的已同步标记挤掉，标签翻回「同步到持仓」误导重复同步，2026-12-02 实证） */
 export function markSynced(opId: string): void {
   if (typeof window === 'undefined') return;
   try {
     const log = loadSyncLog();
     log[opId] = Date.now();
-    const keys = Object.keys(log).sort((a, b) => log[b] - log[a]).slice(0, 200);
+    const keys = Object.keys(log).sort((a, b) => log[b] - log[a]).slice(0, 10000);
     const trimmed: Record<string, number> = {};
     keys.forEach((k) => {
       trimmed[k] = log[k];
