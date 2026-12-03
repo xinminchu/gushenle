@@ -1914,8 +1914,59 @@ const BATCH_2026_12_02: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_03: MorningBriefing = {
+  date: '2026-12-03',
+  overnight: [
+    {
+      text: '美股周三（12-02）涨跌不一：道指涨 0.63% 报 51,257.32 点，标普 500 跌 0.04% 报 7,401.26 点，纳指跌 0.45% 报 24,689.01 点，罗素 2000 涨 0.55%。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-02',
+    },
+    {
+      text: 'ADP 私人就业新增 7.6 万，略低于预期；盘后 Snowflake 涨 7.3%，Salesforce 跌 10.9%。',
+      source: 'Longbridge Dolphin Daily',
+      url: 'https://longbridge.com/en/dolphin/post/45513010',
+    },
+    {
+      text: '美国 10 年期国债收益率在 5.07% 附近，Brent 原油涨约 1% 至约 95.75 美元，波斯湾油轮再遇袭推升供应担忧。',
+      source: 'ChainCatcher / Bloomberg',
+      url: 'https://www.chaincatcher.com/article/2309751',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前走低：标普 500 期货跌 0.63%，纳指 100 期货跌 0.49%。',
+      source: 'Barchart 盘前快照',
+      url: 'https://www.barchart.com/story/news/9116063/u-s-stock-futures-slip-as-bitcoin-plunge-sours-sentiment-huang-testimony-in-focus',
+    },
+    {
+      text: '英伟达盘前跌超 2%，芯片与 AI 基础设施股普遍走弱，ADI、WDC 昨日跌超 4%。',
+      source: 'Barchart / ChainCatcher',
+    },
+  ],
+  calendar: [
+    {
+      text: '黄仁勋今日美东 10:00 在参议院银行委员会公开作证（芯片出口管制）；今日公布初请失业金与 ISM 服务业 PMI；周五公布 11 月非农就业报告。',
+      source: 'USA Today / Barchart',
+      url: 'https://www.usatoday.com/story/news/politics/2026/12/03/jensen-huang-nvidia-senate-hearing-appearance-updates--live/93015935007/',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 上一交易日（12-02）收 18.38（口径：Cboe），较 12-01 的 19.26 下跌 4.57%。',
+      source: 'Cboe 日线历史',
+      url: 'https://portfolio-terminal.com/markets/vix',
+    },
+    {
+      text: 'QQQ 上一交易日（2026-12-02）收 666.26 美元（-0.56%）；仍低于 50 日线（701.41 美元）与 200 日线（684.64 美元），已连续 24 个交易日低于 50 日线、连续 13 个交易日低于 200 日线。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_03,
   BATCH_2026_12_02,
   BATCH_2026_12_01,
   BATCH_2026_11_30,
