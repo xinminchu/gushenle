@@ -2462,7 +2462,119 @@ const BATCH_2026_12_02: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/04 批：水位线 2026-12-02；15 条超水位线新条目，5 个观点入库 ----------------
+   10 条未入库：阳光财经 2 条（标题无标的，简介只有会员推广与免责声明）；
+   NaNa说美股 2 条（标题口号式、无明确标的与期限，简介只有推广）；
+   Selina 另 3 条（身份安全 3 家公司标题未点名；回调风险与满仓三只股均未点明标的）；
+   老王不只三分钟 5 条（台股提问式标题/短视频，简介只有推广与标签）。
+   Kova Substack、投资TALK君、Money or Life、Kova YouTube 无超水位线新内容。 */
+const BATCH_2026_12_04: SymbolViewGroup[] = [
+  {
+    symbol: 'IBM',
+    label: '量子计算',
+    views: [
+      {
+        id: 'ibm-shiye-1',
+        blogger: '视野环球财经',
+        stance: 'bullish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '量子计算爆发，IBM 出现突破',
+        reason:
+          '他在当日盘后节目里把量子计算的集中走强与 IBM 的突破放在标题首位，作为当日盘面的亮点来讲。',
+        caveat:
+          '标题同时只是罗列 CRWD、PANW、FTNT、AMD、MU、SNDK 等个股更新，未给出突破的价位、持续性或目标；据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/3',
+        note: '原片：https://www.youtube.com/watch?v=IZFIbaE4SO4',
+      },
+    ],
+  },
+  {
+    symbol: 'SPX',
+    label: '标普500',
+    views: [
+      {
+        id: 'spx-shiye-3',
+        blogger: '视野环球财经',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '标普在关键点位踌躇，多空未分胜负',
+        reason:
+          '他指出标普到了关键点位却迟迟走不出来，多空双方都在摩拳擦掌；同时一组数据让他困惑：企业 AI 采用率在提升，利润却没有跟着涨。',
+        caveat:
+          '这是关键点位前的谨慎观察，不是方向结论；AI 采用与利润脱节的数据若被后续财报证伪或修正，谨慎的理由随之减弱。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/2',
+        note: '原片：https://www.youtube.com/watch?v=acO6pppG0xk',
+      },
+    ],
+  },
+  {
+    symbol: 'CRWD',
+    label: '网络安全',
+    views: [
+      {
+        id: 'crwd-selina-pos-1',
+        blogger: 'Selina聊美股',
+        stance: 'neutral',
+        horizon: 'short',
+        kind: 'position',
+        headline: '已披露：今日止盈 CRWD',
+        reason: '',
+        caveat:
+          '标题只披露当日止盈，未说明止盈比例、价位与是否清仓；止盈不等于转空，她同时说在准备下一轮出手。据标题提炼，未看正片。',
+        source: 'Selina聊美股（美股直播 12.3）',
+        published: '12/3',
+        note: '原片：https://www.youtube.com/watch?v=Vc1pW-ijbiM',
+      },
+    ],
+  },
+  {
+    symbol: 'SKHY',
+    label: 'SK海力士',
+    views: [
+      {
+        id: 'skhy-selina-pos-1',
+        blogger: 'Selina聊美股',
+        stance: 'neutral',
+        horizon: 'short',
+        kind: 'position',
+        headline: '已披露：今日止盈 SKHY',
+        reason: '',
+        caveat:
+          '标题只披露当日止盈，未说明止盈比例、价位与是否清仓；止盈不等于转空，她同时说在准备下一轮出手。据标题提炼，未看正片。',
+        source: 'Selina聊美股（美股直播 12.3）',
+        published: '12/3',
+        note: '原片：https://www.youtube.com/watch?v=Vc1pW-ijbiM',
+      },
+    ],
+  },
+  {
+    symbol: 'SPCX',
+    label: 'SpaceX',
+    views: [
+      {
+        id: 'spcx-selina-pos-2',
+        blogger: 'Selina聊美股',
+        stance: 'neutral',
+        horizon: 'short',
+        kind: 'position',
+        headline: '已披露：今日止盈 SPCX',
+        reason: '',
+        caveat:
+          '标题只披露当日止盈，未说明止盈比例、价位与是否清仓；止盈不等于转空，她同时说在准备下一轮出手。据标题提炼，未看正片。',
+        source: 'Selina聊美股（美股直播 12.3）',
+        published: '12/3',
+        note: '原片：https://www.youtube.com/watch?v=Vc1pW-ijbiM',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-04', groups: BATCH_2026_12_04 },
   { date: '2026-12-02', groups: BATCH_2026_12_02 },
   { date: '2026-11-29', groups: BATCH_2026_11_29 },
   { date: '2026-11-28', groups: BATCH_2026_11_28 },
