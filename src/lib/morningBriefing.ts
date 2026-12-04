@@ -1964,8 +1964,55 @@ const BATCH_2026_12_03: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_04: MorningBriefing = {
+  date: '2026-12-04',
+  overnight: [
+    {
+      text: '美股周四（12-03）涨跌不一：道指跌 0.20% 报 51,156.87 点，结束七连涨；标普 500 涨 0.06% 报 7,405.98 点，纳指涨 0.34% 报 24,773.02 点，罗素 2000 跌 0.09%。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-03',
+    },
+    {
+      text: '网络安全股大涨（NSA 等机构警告 AI 发现可能威胁现行加密），软件股走弱；英伟达在国会就 AI 芯片对华出口接受质询。',
+      source: 'Motley Fool 收盘复盘',
+      url: 'http://www.fool.com/coverage/stock-market-today/2026/12/03/stock-market-today-dec-3-cybersecurity-stocks-soar-as-nvidia-faces-congress-and-the-dow-slips/',
+    },
+    {
+      text: '周四初请失业金 18.1 万，ISM 服务业 PMI 55.8，均强于预期。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-03',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前走低：道指期货跌约 0.51%，纳指 100 期货跌约 2.34%，《华尔街日报》报道 OpenAI 内部营收未达目标。',
+      source: 'FinanceFeeds / Yahoo Finance',
+      url: 'https://financefeeds.com/dow-jones-51157-friday-futures-slip-openai-report-before-jobs-report-bull-51770-bear-50183/',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日美东 8:30 公布 11 月非农就业报告，市场预期新增约 8.6 万–9.0 万（10 月为 16.5 万），失业率预期维持 4.1%；下周 FOMC 会议。',
+      source: 'Reuters / WSJ',
+      url: 'https://985theriver.com/2026/12/04/slower-pace-of-us-job-growth-anticipated-in-november-after-octobers-surge/',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 上一交易日（12-03）收 18.46，涨 0.44%。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-03',
+    },
+    {
+      text: 'QQQ 上一交易日（2026-12-03）收 672.16 美元（+0.89%）；仍低于 50 日线（700.03 美元）与 200 日线（684.97 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_04,
   BATCH_2026_12_03,
   BATCH_2026_12_02,
   BATCH_2026_12_01,
