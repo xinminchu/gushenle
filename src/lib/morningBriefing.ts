@@ -2010,8 +2010,54 @@ const BATCH_2026_12_04: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_05: MorningBriefing = {
+  date: '2026-12-05',
+  overnight: [
+    {
+      text: '美股周五（12-04）大跌：道指跌 0.77% 报 50,760.79 点，标普 500 跌 1.47% 报 7,297.07 点，纳指跌 2.37% 报 24,186.78 点，罗素 2000 跌 0.21%。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-04',
+    },
+    {
+      text: '11 月非农就业意外减少 6,000 人（预期新增约 8.6 万–9.0 万），9–10 月合计下修 7.8 万；失业率降至 4.0%。',
+      source: 'BLS / Reuters',
+      url: 'https://www.dimsumdaily.hk/dow-drops-nearly-400-points-and-nasdaq-loses-over-2-as-nvidia-leads-artificial-intelligence-sell-off/',
+    },
+    {
+      text: 'AI 股再遭抛售，英伟达跌约 8%；《华尔街日报》报道 OpenAI 营收低于内部目标约 20%。',
+      source: 'TradingView / Sina Finance',
+      url: 'https://www.tradingview.com/news/binance_news:98287bc74094b:0-us-market-close-dow-falls-nearly-400-points-nasdaq-tumbles-over-2-nvidia-drops-more-than-7-as-anthropic-bucks-trend-higher/',
+    },
+  ],
+  premarket: [
+    {
+      text: '周六休市，无盘前期货。',
+      source: '市场日历',
+    },
+  ],
+  calendar: [
+    {
+      text: '下周三（12-09）FOMC 利率决议，周四（12-10）11 月 CPI；周三盘后博通、Adobe 财报。',
+      source: 'Calculated Degens 周五复盘',
+      url: 'https://calculateddegens.com/journal/2026-12-04-final-hour/',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 周五（12-04）收 21.67，涨 17.39%。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-04',
+    },
+    {
+      text: 'QQQ 周五（2026-12-04）收 654.41 美元（-2.64%）；低于 50 日线（698.30 美元）与 200 日线（685.23 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_05,
   BATCH_2026_12_04,
   BATCH_2026_12_03,
   BATCH_2026_12_02,
