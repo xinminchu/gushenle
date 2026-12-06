@@ -2055,8 +2055,59 @@ const BATCH_2026_12_05: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_06: MorningBriefing = {
+  date: '2026-12-06',
+  overnight: [
+    {
+      text: '周日休市；上周五（12-04）美股大跌：道指跌 0.77% 报 50,760.79 点，标普 500 跌 1.47% 报 7,297.07 点，纳指跌 2.37% 报 24,186.78 点。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-04',
+    },
+    {
+      text: '11 月非农就业意外减少 6,000 人（预期新增约 8.6 万–9.0 万），失业率降至 4.0%；AI 股同日再遭抛售，英伟达跌约 8%。',
+      source: 'BLS / Reuters / TradingView',
+      url: 'https://www.dimsumdaily.hk/dow-drops-nearly-400-points-and-nasdaq-loses-over-2-as-nvidia-leads-artificial-intelligence-sell-off/',
+    },
+  ],
+  premarket: [
+    {
+      text: '周日休市，无盘前期货；周一（12-07）正常开市。',
+      source: '市场日历',
+    },
+  ],
+  calendar: [
+    {
+      text: '本周三（12-09）美东 14:00（美中 13:00）FOMC 利率决议并发布经济预测，14:30 主席记者会；现行目标区间 3.75%–4.00%。',
+      source: '美联储会议日历',
+      url: 'https://wealthypot.com/fed-meeting/',
+    },
+    {
+      text: '本周四（12-10）美东 8:30（美中 7:30）公布 11 月 CPI。',
+      source: 'BLS 发布日历',
+      url: 'https://www.financecalendar.com/us-cpi-report/',
+    },
+    {
+      text: '本周财报：周三盘后博通、Adobe，周四 Costco。',
+      source: 'Seeking Alpha 周前瞻',
+      url: 'https://seekingalpha.com/article/4975198-wall-street-week-ahead',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 周五（12-04）收 21.67，涨 17.39%。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-04',
+    },
+    {
+      text: 'QQQ 周五（2026-12-04）收 654.41 美元（-2.64%）；低于 50 日线（698.30 美元）与 200 日线（685.23 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_06,
   BATCH_2026_12_05,
   BATCH_2026_12_04,
   BATCH_2026_12_03,
