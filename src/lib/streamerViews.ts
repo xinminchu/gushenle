@@ -2573,7 +2573,41 @@ const BATCH_2026_12_04: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/06 批：水位线 2026-12-04；10 条超水位线新条目，1 个观点入库 ----------------
+   9 条未入库：阳光财经 1 条（「全天候亏钱」无标的，简介只有会员推广）；
+   视野环球财经 1 条（反弹陷阱提问 + OpenAI/JPM/NVDA 多话题标题，简介只有会员说明，
+   无可定倾向与期限的标的观点）；NaNa说美股 1 条（「周末去送外卖压压惊」口号式标题，
+   无标的）；Selina 另 2 条（同场 12.4 直播重复上传，「反弹结束还是倒车接人」为提问，
+   未定方向）；Kova YouTube 2 条（黄仁勋听证会完整录像为资料整理、非本人观点；
+   「比特币被破解 soon？」提问式直播标题，无期限与理由）；老王不只三分钟 2 条
+   （资产再平衡、股票难玩的方法论短片，无标的观点）。
+   Kova Substack、投资TALK君、Money or Life 无超水位线新内容。 */
+const BATCH_2026_12_06: SymbolViewGroup[] = [
+  {
+    symbol: 'AMD',
+    label: '超威半导体',
+    views: [
+      {
+        id: 'amd-selina-2',
+        blogger: 'Selina聊美股',
+        stance: 'bullish',
+        horizon: 'long',
+        kind: 'view',
+        headline: 'Waymo 大单落地，卡位物理 AI 万亿赛道',
+        reason:
+          '她把 AMD 单日大涨约 8% 与 Waymo 大单落地联系起来，认为 AMD 正卡位物理 AI 时代的下一个万亿级赛道。',
+        caveat:
+          '简介没有给出订单金额、交付节奏或利润测算，「万亿赛道」是长期定性而非已兑现收入；单日已大涨，追高风险另计。据标题提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/5',
+        note: '原片：https://www.youtube.com/watch?v=f_dxS8jwXyk',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-06', groups: BATCH_2026_12_06 },
   { date: '2026-12-04', groups: BATCH_2026_12_04 },
   { date: '2026-12-02', groups: BATCH_2026_12_02 },
   { date: '2026-11-29', groups: BATCH_2026_11_29 },
