@@ -2606,7 +2606,37 @@ const BATCH_2026_12_06: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/07 批：水位线 2026-12-06；4 条超水位线新条目，1 个观点入库 ----------------
+   3 条未入库：老王不只三分钟 3 条（投信作帳未给方向与具体标的；被動元件「還有救？」为提问句；
+   股票大跌再平衡为方法论，无标的与倾向），简介均为推广与标签。
+   其余 7 源无超水位线新内容（Kova Substack 最新 11/26、投资TALK君最新 11/26，
+   阳光财经/视野环球财经/NaNa说美股/Selina聊美股/Kova YouTube 最新均在 12/5 或更早）。 */
+const BATCH_2026_12_07: SymbolViewGroup[] = [
+  {
+    symbol: 'AI',
+    label: '小市值AI股',
+    views: [
+      {
+        id: 'ai-mol-1',
+        blogger: 'Money or Life',
+        stance: 'bearish',
+        horizon: 'long',
+        kind: 'view',
+        headline: '不要再投资小市值 AI 股票',
+        reason:
+          '他在最新一期节目里直接把小市值 AI 股票列为不应再投入的方向，标题即结论，未点名个股。',
+        caveat:
+          '简介只有频道推广与免责声明，没有给出理由、点名标的或改变看法的条件；期限按「投资」的配置口吻记为长期。据标题提炼，未看正片。',
+        source: 'Money or Life',
+        published: '12/7',
+        note: '原片：https://www.youtube.com/watch?v=6T7QHC7PA30',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-07', groups: BATCH_2026_12_07 },
   { date: '2026-12-06', groups: BATCH_2026_12_06 },
   { date: '2026-12-04', groups: BATCH_2026_12_04 },
   { date: '2026-12-02', groups: BATCH_2026_12_02 },
