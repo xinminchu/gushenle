@@ -22,6 +22,63 @@ export interface PiisWeek {
 
 export const PIIS_WEEKS: PiisWeek[] = [
   {
+    id: '2026-12-07',
+    rangeZh: '11/30–12/7',
+    rangeEn: '11/30–12/7',
+    formulaZh: '非 AI 板块的承接力 ＞ 资本成本 + 融资风险 + 估值要求',
+    formulaEn: 'The rest of the market’s ability to carry the load > cost of capital + financing risk + valuation demands',
+    points: [
+      {
+        tag: '宏观',
+        tagEn: 'Macro',
+        zh: '标普 500 全周 −0.01% 收 7,297.07 点（只比上周五低 0.42 点），纳指 +0.24% 收 24,186.78 点，道指 −0.03% 收 50,760.79 点，罗素 2000 +0.82% 收 2,772.90 点；周一至周四标普涨约 1.5%，周五单日 −1.47% 全部抹平，且周五上涨的成分股仍多于下跌的——卖压集中在 AI 大权重股。',
+        en: 'The S&P 500 ended the week at 7,297.07, down 0.01% — just 0.42 points below the prior Friday — with the Nasdaq up 0.24% to 24,186.78, the Dow down 0.03% to 50,760.79 and the Russell 2000 up 0.82% to 2,772.90; a roughly 1.5% gain from Monday through Thursday was erased by Friday’s 1.47% drop, on a day when more S&P stocks still rose than fell, so the selling sat in the big AI names.',
+      },
+      {
+        tag: '利率',
+        tagEn: 'Rates',
+        zh: '10 年期美债收益率（财政部票面曲线）4.94%→5.01%（+7bp），周四收 5.08% 为周内高点——周二 ISM 制造业 55.4 与职位空缺 773.9 万（2024 年 5 月以来最高）把收益率单日推高 13bp、站上 5%，周五 11 月非农 −0.6 万（预期约 +9 万）、失业率 4.0%、9–10 月合计下修 7.8 万后回落 7bp；12 月 8–9 日加息 25bp 的概率约 95%（50bp 约 5%），到 1 月底累计加息 50bp 的概率约 68%。',
+        en: 'The 10-year Treasury yield (Treasury par curve) rose from 4.94% to 5.01% (+7bp), peaking at Thursday’s 5.08% close after Tuesday’s ISM manufacturing reading of 55.4 and 7.739 million job openings — the most since May 2024 — pushed it up 13bp in a day and back above 5%, then fell 7bp Friday when November payrolls dropped by 6,000 against about 90,000 expected, unemployment held at 4.0% and September–October were revised down by a combined 78,000; odds of a 25bp hike on December 8–9 stand near 95% (about 5% for 50bp), and of 50bp cumulatively by the end of January near 68%.',
+      },
+      {
+        tag: '大盘',
+        tagEn: 'Market',
+        zh: 'VIX 由 23.81 跌至 21.67（全周 −9.0%），但周五单日 +17.4%（由周四 18.46 跳升），重新站上 20。',
+        en: 'The VIX fell from 23.81 to 21.67 on the week (−9.0%), but jumped 17.4% on Friday alone, from Thursday’s 18.46, back above 20.',
+      },
+      {
+        tag: '轮动',
+        tagEn: 'Rotation',
+        zh: 'BofA/EPFR 口径（截至 12 月 2 日当周）：全球股票基金净流入 $220 亿、债券基金净流出 $120 亿（连续第三周）、货币基金净流入 $963 亿；板块上工业 +3.07%、能源 +2.01% 领涨，金融 −1.24% 垫底，等权重标普 +0.64%，跑赢市值加权的 −0.01%。',
+        en: 'BofA/EPFR counted $22B into global equity funds in the week to December 2, $12B out of bond funds — a third straight weekly outflow — and $96.3B into money market funds; industrials led the sectors at +3.07% and energy added 2.01% while financials lagged at −1.24%, and the equal-weight S&P 500 gained 0.64% against the cap-weighted index’s 0.01% loss.',
+      },
+      {
+        tag: 'AI 硬件',
+        tagEn: 'AI HW',
+        zh: '费半 +1.91% 收 9,362.48 点（Nasdaq 官方序列），周四刚收上 10,002.29 点，周五单日 −6.40%；英伟达全周 −7.76% 收 $138.81（周五 −7.81%），盘后提交 10-Q 延期通知，称发现内部控制重大缺陷、拟在 12 月 9 日前申报；Marvell 营收 +52% 至 $31.55 亿、调整后每股收益 $1.11、四季度营收指引 $39 亿。',
+        en: 'The SOX rose 1.91% to 9,362.48 (Nasdaq official series) after closing Thursday at 10,002.29, then fell 6.40% on Friday; Nvidia lost 7.76% on the week to $138.81 (−7.81% Friday) and after the close filed a late notice for its 10-Q, citing material weaknesses in internal controls and saying it intends to file by December 9; Marvell grew revenue 52% to $3.155B with adjusted EPS of $1.11 and guided fourth-quarter revenue to $3.9B.',
+      },
+      {
+        tag: 'AI 金融',
+        tagEn: 'AI Finance',
+        zh: 'Salesforce 营收 +13% 至 $116 亿、调整后每股收益 $4.14（预期 $3.45），上调全年营收指引中点；Snowflake 产品营收 +45% 至 $16.82 亿、总营收 +43% 至 $17.35 亿，调整后每股收益 $0.57 略低于预期 $0.60，全年产品营收指引上调至 $62.32 亿；与此同时，《华尔街日报》称 OpenAI 11 月年化营收约 $500 亿，较内部四季度目标低近 20%。',
+        en: 'Salesforce grew revenue 13% to $11.6B with adjusted EPS of $4.14 against $3.45 expected and raised the midpoint of its full-year revenue guide, while Snowflake’s product revenue rose 45% to $1.682B and total revenue 43% to $1.735B, with adjusted EPS of $0.57 just under the $0.60 expected and full-year product revenue guidance raised to $6.232B; against that, the Wall Street Journal reported OpenAI ended November at about a $50B annualized revenue pace, nearly 20% below its internal fourth-quarter target.',
+      },
+      {
+        tag: '消费',
+        tagEn: 'Consumer',
+        zh: 'Kroger 调整后每股收益 $1.23、销售额 +3.0% 至 $348.7 亿，但剔除燃油的同店销售只 +0.1%；Dollar General 每股收益 $1.49、净销售额 +4.5% 至 $111.3 亿、同店 +3.1%；Ulta 每股收益 $5.90、销售额 +7.8% 至 $30.8 亿、同店 +5.8%。',
+        en: 'Kroger earned an adjusted $1.23 a share on sales up 3.0% to $34.87B, though identical sales excluding fuel rose just 0.1%; Dollar General earned $1.49 a share with net sales up 4.5% to $11.13B and same-store sales up 3.1%; Ulta earned $5.90 a share on sales up 7.8% to $3.08B, with comparable sales up 5.8%.',
+      },
+      {
+        tag: '能源',
+        tagEn: 'Energy',
+        zh: 'WTI 1 月合约基本持平、收 $83.15（周五 −1.43%），布伦特 2 月合约收 $91.63（周五 −1.4%）；美国原油库存连续第四周增加、2027 年供应过剩担忧压过霍尔木兹海峡油轮遇袭消息，周四两油已分别跌 3.0% 与 2.5%。',
+        en: 'WTI’s January contract settled essentially flat at $83.15 (−1.43% on Friday) and February Brent at $91.63 (−1.4% Friday), as a fourth straight weekly build in U.S. crude inventories and fears of a 2027 supply surplus outweighed tanker-attack headlines from the Strait of Hormuz; both benchmarks had already fallen on Thursday, WTI by 3.0% and Brent by 2.5%.',
+      },
+    ],
+  },
+  {
     id: '2026-11-30',
     rangeZh: '11/23–11/30',
     rangeEn: '11/23–11/30',
