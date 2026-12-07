@@ -2105,8 +2105,60 @@ const BATCH_2026_12_06: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_07: MorningBriefing = {
+  date: '2026-12-07',
+  overnight: [
+    {
+      text: '上周五（12-04）美股大跌：道指跌 0.77% 报 50,760.79 点，标普 500 跌 1.47% 报 7,297.07 点，纳指跌 2.37% 报 24,186.78 点；11 月非农就业减少 6,000 人，失业率 4.0%。',
+      source: 'StockMarketWatch 收盘复盘 / BLS',
+      url: 'https://stockmarketwatch.com/digest/2026-12-04',
+    },
+    {
+      text: '纳斯达克与 NYSE Arca 自周日（12-06）美东 21:00 起实行每周五天、每天 23 小时交易。',
+      source: 'Upstox / 交易所公告',
+      url: 'https://upstox.com/news/market-news/us-stocks/dow-jones-s-and-p-500-nasdaq-futures-signal-mixed-open-amid-tech-selloff-pressure-tesla-space-x-nvidia-shares-in-focus/article-204607/',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前（美东 05:25）：道指期货涨 0.24%，标普 500 期货涨 0.02%，纳指 100 期货跌 0.33%。',
+      source: 'Reuters',
+      url: 'https://srnnews.com/sp-dow-futures-drift-as-investors-reassess-ai-trade-before-fed-meet/',
+    },
+    {
+      text: '英伟达盘前跌超 3%；报道称韩国国家数据中心运营方报告涉及英伟达 AI 处理器驱动漏洞的网络攻击。',
+      source: 'Stocktwits / CoinCodex',
+      url: 'https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/cN5WWWKR9MP',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日美东 15:00（美中 14:00）公布 10 月消费者信贷；本周三（12-09）FOMC 利率决议，周四（12-10）11 月 CPI。',
+      source: 'Calculated Degens 周一晨报',
+      url: 'https://calculateddegens.com/journal/2026-12-07-morning/',
+    },
+    {
+      text: '今日盘后财报：Toll Brothers 等。',
+      source: 'Nexqual 财报日历',
+      url: 'https://nexqual.com/earnings/2026-12-07',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 上周五（12-04）收 21.67，涨 17.39%（草稿 18.5 为 12-03 旧值，已更正）。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-04',
+    },
+    {
+      text: 'QQQ 上周五（2026-12-04）收 654.41 美元（-2.64%）；低于 50 日线（698.30 美元）与 200 日线（685.23 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_07,
   BATCH_2026_12_06,
   BATCH_2026_12_05,
   BATCH_2026_12_04,
