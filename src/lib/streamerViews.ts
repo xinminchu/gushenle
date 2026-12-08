@@ -2635,7 +2635,59 @@ const BATCH_2026_12_07: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/08 批：水位线 2026-12-07；9 条超水位线新条目，2 条入库 ----------------
+   7 条未入库：阳光财经 1 条（标题只说利空接连出现，无标的）、视野环球财经 1 条
+   （半导体重挫与新云资本支出模型为事件陈述，点名多只股票但未给各自倾向与期限）、
+   NaNa说美股 1 条（标题为情绪表达，无标的）、Selina聊美股 2 条（逆势暴涨的 2 家公司
+   未点名且为提问句；直播标题与简介为暴跌归因与提问，未给明确倾向）、
+   老王不只三分钟 2 条（「大跌過後?」「記憶體景氣反轉？」均为提问句，无方向）。
+   投资TALK君、Kova YouTube 无超水位线新内容。 */
+const BATCH_2026_12_08: SymbolViewGroup[] = [
+  {
+    symbol: 'BTC',
+    label: '比特币',
+    views: [
+      {
+        id: 'btc-kova-1',
+        blogger: 'Kova动量交易',
+        stance: 'cautious',
+        horizon: 'long',
+        kind: 'view',
+        headline: '护城河还在，换锁速度是长期风险',
+        reason:
+          '他认为这轮抛售有一部分是在给比特币完成密码学升级所需的时间定价：去中心化让全网共识与逐个持币人迁移都很慢，按历史升级节奏推算的完成时间与量子威胁的估算区间重叠；同时矿工收入下降、手续费占比极低，维护网络安全的预算在变薄。',
+        caveat:
+          '他同时强调比特币的规模与流动性护城河仍在，相关声明也未称威胁迫在眉睫；若 1 月底提案草案带具体激活参数并很快得到主要矿池、交易所与托管机构支持，这层担忧会减轻，反之加重。',
+        source: 'Kova动量交易 Substack',
+        published: '12/7',
+        note: '原文：https://kovainvest.substack.com/p/495（后段估值与情景节在付费墙后，本条只依据可见全文）',
+      },
+    ],
+  },
+  {
+    symbol: 'TSLA',
+    label: '特斯拉',
+    views: [
+      {
+        id: 'tsla-mol-pos',
+        blogger: 'Money or Life',
+        stance: 'neutral',
+        horizon: 'short',
+        kind: 'position',
+        headline: '已披露：做空特斯拉已落袋',
+        reason: '',
+        caveat:
+          '标题只披露做空已获利了结，后续如何看待特斯拉是提问句，简介没有给出方向，不能据此推断他现在看多或看空。据标题提炼，未看正片。',
+        source: 'Money or Life',
+        published: '12/8',
+        note: '原片：https://www.youtube.com/watch?v=tlfFoGHCZgI',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-08', groups: BATCH_2026_12_08 },
   { date: '2026-12-07', groups: BATCH_2026_12_07 },
   { date: '2026-12-06', groups: BATCH_2026_12_06 },
   { date: '2026-12-04', groups: BATCH_2026_12_04 },
