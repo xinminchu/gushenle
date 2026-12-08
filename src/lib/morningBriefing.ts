@@ -2156,8 +2156,70 @@ const BATCH_2026_12_07: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_08: MorningBriefing = {
+  date: '2026-12-08',
+  overnight: [
+    {
+      text: '周一（12-07）美股收跌：道指跌 0.67% 报 50,420.61 点，标普 500 跌 1.02% 报 7,222.54 点，纳指跌 1.49% 报 23,826.04 点。',
+      source: 'AP / Barchart 收盘报道',
+      url: 'https://www.barchart.com/story/news/9164259/nvidia-and-other-ai-stocks-drag-wall-street-lower-as-tesla-tumbles-10',
+    },
+    {
+      text: '特斯拉周一跌 10.36% 至 368.12 美元；公司披露与 SpaceX 的合并谈判已终止，双方未就估值等条款达成一致。',
+      source: 'AP / Barchart',
+      url: 'https://www.barchart.com/story/news/9164259/nvidia-and-other-ai-stocks-drag-wall-street-lower-as-tesla-tumbles-10',
+    },
+    {
+      text: '英伟达周一跌 5.72% 至 130.87 美元；公司此前披露季度报告将延期提交，并称财务报告内部控制存在重大缺陷。',
+      source: 'AP / Barchart',
+      url: 'https://www.barchart.com/story/news/9164259/nvidia-and-other-ai-stocks-drag-wall-street-lower-as-tesla-tumbles-10',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前（美东 05:06）：道指期货涨 0.12%，标普 500 期货涨 0.30%，纳指 100 期货涨 0.44%。',
+      source: 'Reuters',
+      url: 'https://srnnews.com/wall-st-futures-edge-up-as-ai-firms-recover-fed-in-focus/',
+    },
+    {
+      text: '盘前异动（美东 05:06 前后）：英伟达涨 1.4%，特斯拉跌 1.8%，Toll Brothers 跌 9%。',
+      source: 'Reuters',
+      url: 'https://srnnews.com/wall-st-futures-edge-up-as-ai-firms-recover-fed-in-focus/',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日美东 08:30（美中 07:30）公布 10 月贸易帐与三季度非农生产率修正值；美东 13:00（美中 12:00）10 年期国债拍卖。',
+      source: 'Schwab Network 日历',
+      url: 'https://schwabnetwork.com/articles/us-stock-futures-attempt-to-snap-losing-streak',
+    },
+    {
+      text: 'FOMC 两日会议今日开始，周三（12-09）美东 14:00（美中 13:00）公布利率决议；周四（12-10）公布 11 月 CPI。',
+      source: 'Schwab Network',
+      url: 'https://schwabnetwork.com/articles/us-stock-futures-attempt-to-snap-losing-streak',
+    },
+    {
+      text: '今日财报：盘前 AutoZone，盘后 Synopsys、Lululemon 等。',
+      source: 'Barchart 财报日历',
+      url: 'https://www.barchart.com/story/news/9183165/u-s-futures-gain-as-ai-stocks-rebound-fomc-meeting-on-tap',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 周一（12-07）收 23.26，涨 7.34%（草稿 18.5 为 12-03 旧值，已更正）。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-07',
+    },
+    {
+      text: 'QQQ 周一（2026-12-07）收 644.16 美元（-1.57%）；低于 50 日线（696.29 美元）与 200 日线（685.40 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_08,
   BATCH_2026_12_07,
   BATCH_2026_12_06,
   BATCH_2026_12_05,
