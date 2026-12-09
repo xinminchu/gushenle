@@ -2217,8 +2217,60 @@ const BATCH_2026_12_08: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_09: MorningBriefing = {
+  date: '2026-12-09',
+  overnight: [
+    {
+      text: '周二（12-08）美股收涨：道指涨 0.63% 报 50,738.80 点，标普 500 涨 0.48% 报 7,257.08 点，纳指涨 0.84% 报 24,026.11 点。',
+      source: 'Xinhua / 收盘复盘多源一致',
+      url: 'http://chinaview.cn/20261209/644ae0dfbd1b4bfca9d64672ea42c93d/c.html',
+    },
+    {
+      text: '微软周二涨约 4%，英伟达跌 0.77% 为连续第五个交易日下跌；英伟达延期提交的季度报告今日到期。',
+      source: 'Motley Fool / Morningstar',
+      url: 'https://www.morningstar.com/news/dow-jones/202612092160/stock-futures-slide-with-nvidia-filing-fed-in-focus',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前（美东 05:17）：道指期货跌 0.45%，标普 500 期货跌 0.61%，纳指 100 期货跌 1.11%。',
+      source: 'Reuters',
+      url: 'https://wdsm710.com/2026/12/09/us-stock-futures-edge-down-after-recovery-fed-in-focus/',
+    },
+    {
+      text: '盘前异动：英伟达跌约 1%，AMD 跌 2.1%，美光跌 2.6%，博通跌 2%。',
+      source: 'Reuters',
+      url: 'https://wdsm710.com/2026/12/09/us-stock-futures-edge-down-after-recovery-fed-in-focus/',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日美东 14:00（美中 13:00）公布 FOMC 利率决议与经济预测，美东 14:30（美中 13:30）主席记者会；CME FedWatch 显示加息 25 个基点的定价概率约 95%。',
+      source: 'Schwab Network / CME FedWatch',
+      url: 'https://schwabnetwork.com/articles/us-futures-lower-wednesday-before-fomc-rate-decision',
+    },
+    {
+      text: '今日财报：盘前 Chewy、Campbell，盘后博通、Adobe；明日（12-10）美东 08:30 公布 11 月 CPI。',
+      source: 'Schwab Network 财报日历',
+      url: 'https://schwabnetwork.com/articles/us-futures-lower-wednesday-before-fomc-rate-decision',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 周二（12-08）收 21.83，跌 6.15%（草稿 21.7 为 12-04 旧值，已更正）。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-08',
+    },
+    {
+      text: 'QQQ 周二（2026-12-08）收 649.73 美元（+0.86%）；低于 50 日线（694.55 美元）与 200 日线（685.65 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_09,
   BATCH_2026_12_08,
   BATCH_2026_12_07,
   BATCH_2026_12_06,
