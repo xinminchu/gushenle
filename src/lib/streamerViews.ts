@@ -2686,7 +2686,39 @@ const BATCH_2026_12_08: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/09 批：水位线 2026-12-08；8 条超水位线新条目，1 个观点入库 ----------------
+   7 条未入库：阳光财经 1 条（只说超级星期三有变数，无标的与方向）、NaNa说美股 1 条
+   （对机构唱空的情绪反应，无标的）、Selina聊美股 1 条（网络安全股被排除选股但无具体
+   标的与期限，SPCX 为提问句）、投资TALK君 1 条（NVDA 文件延后与联储会议均为事件
+   陈述/提问，未给倾向）、老王不只三分钟 3 条（两条提问句无方向；南亞科、華邦電
+   遭下修是转述外资报告，未给本人倾向与期限）。
+   Kova Substack、Money or Life、Kova YouTube 无超水位线新内容。 */
+const BATCH_2026_12_09: SymbolViewGroup[] = [
+  {
+    symbol: 'PLTR',
+    label: 'Palantir',
+    views: [
+      {
+        id: 'pltr-shiye-2',
+        blogger: '视野环球财经',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: 'PLTR 或在形成右侧信号',
+        reason:
+          '他在盘后节目里把 PLTR 单列出来，认为它有走出右侧确认的潜力，与同节对几只大型科技股强弱排序、以及用防御板块走势判断反弹力度的讨论放在一起。',
+        caveat:
+          '标题用的是「潜在」，即信号尚未确认；简介没有给出价位、量能或其他确认条件。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/8',
+        note: '原片：https://www.youtube.com/watch?v=WN6S2Jh7I_0',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-09', groups: BATCH_2026_12_09 },
   { date: '2026-12-08', groups: BATCH_2026_12_08 },
   { date: '2026-12-07', groups: BATCH_2026_12_07 },
   { date: '2026-12-06', groups: BATCH_2026_12_06 },
