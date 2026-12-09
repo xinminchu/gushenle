@@ -35,6 +35,7 @@ async function appliedVersions(client: Client): Promise<Set<string>> {
       version text primary key,
       applied_at timestamptz not null default now()
     );
+    alter table public.schema_migrations enable row level security;
   `);
   const { rows } = await client.query('select version from public.schema_migrations;');
   return new Set(rows.map((r: { version: string }) => r.version));
