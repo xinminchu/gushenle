@@ -2268,8 +2268,60 @@ const BATCH_2026_12_09: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_10: MorningBriefing = {
+  date: '2026-12-10',
+  overnight: [
+    {
+      text: '周三（12-09）FOMC 以 12-0 全票加息 25 个基点，联邦基金利率目标区间升至 4.00%–4.25%，为 2026 年第二次加息；点阵图显示 2027 年再加息两次。',
+      source: 'Federal Reserve / Chase',
+      url: 'https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm',
+    },
+    {
+      text: '周三美股基本收平：道指跌 0.01% 报 50,735.17 点，标普 500 涨 0.01% 报 7,258.07 点，纳指涨 0.16% 报 24,063.38 点。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-09',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前（美东 07:33）：道指期货跌约 0.8%，标普 500 期货跌约 0.6%，纳指 100 期货跌约 0.9%。',
+      source: 'Premarket Brief Dec 10',
+      url: 'https://www.metatradingclub.com/premarket-brief-dec-10-2026-stocks-slip-november-cpi/',
+    },
+    {
+      text: '盘前异动：博通财报后涨约 1.6%，Adobe 指引低于预期跌约 5.5%。',
+      source: 'Premarket Brief Dec 10',
+      url: 'https://www.metatradingclub.com/premarket-brief-dec-10-2026-stocks-slip-november-cpi/',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日美东 08:30（美中 07:30）公布 11 月 CPI，市场预期同比涨 3.7%、核心 CPI 同比涨 2.9%。',
+      source: 'FactSet 预期 / Premarket Brief',
+      url: 'https://www.metatradingclub.com/premarket-brief-dec-10-2026-stocks-slip-november-cpi/',
+    },
+    {
+      text: '今日财报：盘前 Ciena、Birkenstock，盘后 Costco、RH、Planet Labs。',
+      source: 'Freedom Broker 晨报',
+      url: 'http://en.oninvest.com/article/morning-in-new-york-inflation-will-put-the-fed-s-hawkish-stance-to-the-test',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 周三（12-09）收 20.73，跌 5.04%（草稿 23.3 为 12-07 旧值，已更正）。',
+      source: 'StockMarketWatch 收盘复盘',
+      url: 'https://stockmarketwatch.com/digest/2026-12-09',
+    },
+    {
+      text: 'QQQ 周三（2026-12-09）收 653.69 美元（+0.61%）；低于 50 日线（692.87 美元）与 200 日线（685.88 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_10,
   BATCH_2026_12_09,
   BATCH_2026_12_08,
   BATCH_2026_12_07,
