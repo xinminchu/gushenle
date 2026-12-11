@@ -2319,8 +2319,60 @@ const BATCH_2026_12_10: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_11: MorningBriefing = {
+  date: '2026-12-11',
+  overnight: [
+    {
+      text: '周四（12-10）美股大跌：道指跌 3.13% 报 49,148.59 点，标普 500 跌 2.91% 报 7,046.57 点，纳指跌 3.03% 报 23,334.34 点。',
+      source: '收盘复盘（多源一致）',
+      url: 'https://portfolio-terminal.com/markets/stock-market-close/december-10-2026',
+    },
+    {
+      text: '11 月 CPI 环比跌 0.1%、同比涨 3.7%，核心 CPI 同比涨 2.9%，均与市场预期一致。',
+      source: 'BLS / WSJ',
+      url: 'https://www.wsj.com/economy/cpi-inflation-report-november-2026-6e5b4cf9',
+    },
+  ],
+  premarket: [
+    {
+      text: '期货盘前（美东 07:34）：道指期货涨约 0.1%，标普 500 期货涨约 0.1%，纳指 100 期货涨约 0.3%。',
+      source: 'Premarket Brief Dec 11',
+      url: 'https://www.metatradingclub.com/premarket-brief-dec-11-2026-futures-steady-oil-sinks/',
+    },
+    {
+      text: '盘前异动（美东约 07:45）：GameStop 跌约 15%，Planet Labs 跌约 13.6%，RH 跌约 9.7%，美光涨约 2.4%。',
+      source: 'Premarket Brief Dec 11',
+      url: 'https://www.metatradingclub.com/premarket-brief-dec-11-2026-futures-steady-oil-sinks/',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日无重要美国宏观数据公布。',
+      source: 'Premarket Brief Dec 11',
+      url: 'https://www.metatradingclub.com/premarket-brief-dec-11-2026-futures-steady-oil-sinks/',
+    },
+    {
+      text: '今日四位美联储官员讲话：美东 09:40（美中 08:40）Goolsbee 与 Barkin，美东 14:00（美中 13:00）Waller 与 Cook。',
+      source: 'Premarket Brief Dec 11',
+      url: 'https://www.metatradingclub.com/premarket-brief-dec-11-2026-futures-steady-oil-sinks/',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'VIX 周四（12-10）收 26.23，涨 26.53%。',
+      source: '收盘复盘（多源一致）',
+      url: 'https://portfolio-terminal.com/markets/stock-market-close/december-10-2026',
+    },
+    {
+      text: 'QQQ 周四（2026-12-10）收 632.60 美元（-3.23%）；低于 50 日线（690.73 美元）与 200 日线（685.95 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_11,
   BATCH_2026_12_10,
   BATCH_2026_12_09,
   BATCH_2026_12_08,
