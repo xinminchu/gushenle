@@ -2717,7 +2717,41 @@ const BATCH_2026_12_09: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/12 批：水位线 2026-12-09；12/10、12/11 两日已扫条目去重后，
+   自 12/11 运行后真正新增 5 条，2 个观点入库 ----------------
+   3 条整条未入库：阳光财经（「散户退潮了」无标的与方向）、NaNa说美股
+   （「不能和美联储作对」未点名标的）、老王不只三分钟（持股水位为方法论，
+   无标的观点）。另有子主张未入库：视野环球财经同节高盛下调 AVGO 盈利为转述
+   他人动作、「计划内加仓一只」未点名标的、SPY 只说后续看点未给方向；
+   Selina 同节 META 为提问句、ANT 所指不明、NBIS/CRWV「被抛弃」与 DELL
+   「最大受害者」期限无法确定，均不编造期限。
+   Kova Substack、投资TALK君、Money or Life、Kova YouTube 无新内容。 */
+const BATCH_2026_12_12: SymbolViewGroup[] = [
+  {
+    symbol: 'META',
+    label: 'Meta',
+    views: [
+      {
+        id: 'meta-shiye-1',
+        blogger: '视野环球财经',
+        stance: 'bullish',
+        horizon: 'short',
+        kind: 'view',
+        headline: 'META 出现突破',
+        reason:
+          '他在 12 月 11 日盘后节目里把 META 单列出来，认为它已经走出突破，与同节讨论的联储新动向、SPY 后续看点放在一起。',
+        caveat:
+          '简介只有会员推广，没有给出突破的价位、量能或失效条件；突破是短期技术判断，不等于长期趋势已经确认。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/11（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=To4tuWcPOGE',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-12', groups: BATCH_2026_12_12 },
   { date: '2026-12-09', groups: BATCH_2026_12_09 },
   { date: '2026-12-08', groups: BATCH_2026_12_08 },
   { date: '2026-12-07', groups: BATCH_2026_12_07 },
