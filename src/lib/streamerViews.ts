@@ -2750,7 +2750,40 @@ const BATCH_2026_12_12: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/14 批：水位线 2026-12-12；周末两日去重后新增 4 条，
+   1 个观点入库 ----------------
+   3 条未入库：Selina聊美股 MRVL（「会不会是 2027 年翻倍股」为提问句，
+   「华尔街一致看涨」是转述他人，未给本人倾向）；老王不只三分钟 2 条
+   （《台積電跟博通》只有两个名字、无方向与期限；《太空散熱大商機》
+   为主题短片，无单一标的倾向与期限）。
+   Kova Substack、阳光财经、视野环球财经、NaNa说美股、投资TALK君、
+   Money or Life、Kova YouTube 周末无新内容。 */
+const BATCH_2026_12_14: SymbolViewGroup[] = [
+  {
+    symbol: 'TWSE',
+    label: '台北股市',
+    views: [
+      {
+        id: 'twse-laowang-2',
+        blogger: '老王不只三分钟',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '台股反弹结束、转弱，但不要杀低',
+        reason:
+          '他在周末短片里把台股当前状态定性为反弹已经结束、走势转弱，并把破线之后还能不能卖单独拿出来讨论。',
+        caveat:
+          '他同时提醒不要杀低；破线后卖出的具体条件在标题里没有给出。据标题与标签提炼，未看正片。',
+        source: '老王不只三分钟（王老先聲）',
+        published: '12/13',
+        note: '原片：https://www.youtube.com/shorts/AmCXv5K2S0Q',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-14', groups: BATCH_2026_12_14 },
   { date: '2026-12-12', groups: BATCH_2026_12_12 },
   { date: '2026-12-09', groups: BATCH_2026_12_09 },
   { date: '2026-12-08', groups: BATCH_2026_12_08 },
