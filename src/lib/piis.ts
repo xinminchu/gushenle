@@ -22,6 +22,63 @@ export interface PiisWeek {
 
 export const PIIS_WEEKS: PiisWeek[] = [
   {
+    id: '2026-12-14',
+    rangeZh: '12/7–12/14',
+    rangeEn: '12/7–12/14',
+    formulaZh: 'AI 项目融资落地的确定性 ＞ 资本成本 + 融资风险 + 估值要求',
+    formulaEn: 'Certainty that AI project financing actually closes > cost of capital + financing risk + valuation demands',
+    points: [
+      {
+        tag: '宏观',
+        tagEn: 'Macro',
+        zh: '标普 500 全周 −3.16% 收 7,066.17 点，纳指 −2.48% 收 23,587.96 点，道指 −3.48% 收 48,993.88 点，罗素 2000 −4.57% 收 2,646.16 点，为连续第二周下跌；周四标普单日 −2.91%、约 95% 的成分股下跌，周五小幅反弹后标普仍较 10 月 6 日纪录高点低 9.6%。',
+        en: 'The S&P 500 fell 3.16% on the week to 7,066.17, the Nasdaq 2.48% to 23,587.96, the Dow 3.48% to 48,993.88 and the Russell 2000 4.57% to 2,646.16 — a second straight weekly loss — with Thursday alone down 2.91% and about 95% of S&P 500 stocks lower, leaving the index 9.6% below its October 6 record even after Friday’s small bounce.',
+      },
+      {
+        tag: '利率',
+        tagEn: 'Rates',
+        zh: '美联储 12 月 9 日一致投票加息 25bp 至 4.00%–4.25%，点阵图中位把 2027 年底利率上调至 4.6%（9 月为 4.1%）、2027 年核心 PCE 上调至 2.7%（9 月为 2.5%）；12 月 10 日公布的 11 月 CPI 环比 −0.1%、同比 +3.7%，核心环比 +0.2%、同比 +2.9%；10 年期美债收益率（财政部票面曲线）却由 5.01% 降至 4.88%（−13bp，周一、周二收 5.01% 为周内高点，加息当天反而跌 9bp）；CME FedWatch 显示 1 月再加 25bp 的概率约 80%，到 3 月累计加息 50bp 的概率约 51%。',
+        en: 'The Fed voted unanimously on December 9 to raise rates 25bp to 4.00%–4.25%, and the median dot lifted the end-2027 rate to 4.6% from 4.1% in September, with 2027 core PCE raised to 2.7% from 2.5%; November CPI, released December 10, fell 0.1% on the month and rose 3.7% from a year earlier, with core up 0.2% and 2.9%; yet the 10-year Treasury yield (Treasury par curve) fell from 5.01% to 4.88% (−13bp; Monday and Tuesday’s 5.01% closes were the week’s high, and it dropped 9bp on the hike day itself), while CME FedWatch put the odds of another 25bp in January near 80% and of 50bp cumulatively by March near 51%.',
+      },
+      {
+        tag: '大盘',
+        tagEn: 'Market',
+        zh: 'VIX 由 21.67 升至 23.25（全周 +7.3%），周四冲到 26.23，周五单日 −11.4% 回落。',
+        en: 'The VIX rose from 21.67 to 23.25 on the week (+7.3%), spiking to 26.23 on Thursday before falling 11.4% on Friday.',
+      },
+      {
+        tag: '轮动',
+        tagEn: 'Rotation',
+        zh: 'BofA/EPFR 口径（截至 12 月 9 日当周）：全球股票基金净流入 $99 亿，但内部是 ETF 流入 $480 亿、主动基金流出 $380 亿（2025 年 12 月以来最大），货币基金流入 $193 亿，投资级债券基金流出 $61 亿（四周累计 $190 亿，2025 年 4 月以来最大）；板块上只有通信服务上涨（+2.73%），能源 −6.50%、公用事业 −5.85% 垫底。',
+        en: 'BofA/EPFR counted $9.9B into global equity funds in the week to December 9, but inside that figure ETFs took in $48B while active funds lost $38B — the largest active outflow since December 2025 — alongside $19.3B into money market funds and $6.1B out of investment-grade bond funds, $19B over four weeks, the most since April 2025; communication services was the only sector to rise (+2.73%), while energy fell 6.50% and utilities 5.85%.',
+      },
+      {
+        tag: 'AI 硬件',
+        tagEn: 'AI HW',
+        zh: '费半 −2.08% 收 9,167.84 点（周四 −4.69%、周五 +4.24%，单日摆幅都在 3%–5%）；博通营收 +97% 至 $354.4 亿、调整后每股收益 $3.91、AI 半导体营收 +245% 至 $223 亿，一季度营收指引 $387 亿，2027 财年 AI 营收指引由 $1,150 亿上调至 $1,250 亿，周五股价 +8.7%；英伟达全周约 −8%，周五收 $127.53。',
+        en: 'The SOX fell 2.08% to 9,167.84, swinging 3% to 5% a day (−4.69% Thursday, +4.24% Friday); Broadcom grew revenue 97% to $35.44B with adjusted EPS of $3.91 and AI semiconductor revenue up 245% to $22.3B, guided first-quarter revenue to $38.7B and raised its fiscal 2027 AI revenue outlook from $115B to $125B, and the shares rose 8.7% on Friday; Nvidia lost about 8% on the week, closing Friday at $127.53.',
+      },
+      {
+        tag: 'AI 金融',
+        tagEn: 'AI Finance',
+        zh: '英伟达 12 月 9 日补交的 10-Q 显示未来承诺合计 $5,180 亿（其中供应与产能 $3,900 亿），信用担保最大敞口 $1,180 亿（其中 $1,050 亿支持俄亥俄州一处服务 OpenAI 关联方的园区），另有约 $320 亿新云服务承诺以运营商拿到融资为前提；同晚，英伟达支持的 Nscale 因项目融资未落地暂停西弗吉尼亚园区施工，该园区对应 Anthropic 最高 $446 亿的算力协议；Adobe 营收 +11% 至 $68.7 亿、调整后每股收益 $6.38，但 2027 财年营收指引 $279 亿–$281 亿低于市场约 $290 亿的预期。',
+        en: 'Nvidia’s delayed 10-Q, filed December 9, put future commitments at $518B — $390B of it supply and capacity — with maximum credit-guarantee exposure of $118B, including $105B backing an Ohio campus serving an OpenAI affiliate, plus about $32B of neocloud commitments contingent on operators securing financing; the same evening Nvidia-backed Nscale paused construction at its West Virginia campus because project financing had not closed, a site tied to an Anthropic compute agreement worth up to $44.6B; Adobe grew revenue 11% to $6.87B with adjusted EPS of $6.38, but guided fiscal 2027 revenue to $27.90B–$28.10B, below the roughly $29B analysts expected.',
+      },
+      {
+        tag: '消费',
+        tagEn: 'Consumer',
+        zh: 'Costco 总营收 +12.6% 至 $757.7 亿，每股收益 $5.66（其中 $0.73 来自税收与关税退还收益），同店销售 +11.0%，剔除汽油与汇率 +7.7%。',
+        en: 'Costco grew total revenue 12.6% to $75.77B and earned $5.66 a share, including $0.73 from tax and tariff-refund benefits, with comparable sales up 11.0%, or 7.7% excluding gasoline and currency.',
+      },
+      {
+        tag: '能源',
+        tagEn: 'Energy',
+        zh: 'WTI 1 月合约全周 −7.16% 收 $77.20（周五单日 −5.75%），布伦特 2 月合约 −7.49% 收 $84.77（周五 −6.0%，为 8 月以来最低结算价），伊朗局势缓和的预期压过了供应担忧。',
+        en: 'WTI’s January contract fell 7.16% on the week to settle at $77.20 (−5.75% on Friday) and February Brent fell 7.49% to $84.77 (−6.0% Friday, its lowest settlement since August), as hopes of de-escalation with Iran outweighed supply worries.',
+      },
+    ],
+  },
+  {
     id: '2026-12-07',
     rangeZh: '11/30–12/7',
     rangeEn: '11/30–12/7',
