@@ -2370,8 +2370,65 @@ const BATCH_2026_12_11: MorningBriefing = {
   ],
 };
 
+
+const BATCH_2026_12_14: MorningBriefing = {
+  date: '2026-12-14',
+  overnight: [
+    {
+      text: '亚洲股市周一上涨，日经 225 涨 1.94% 收 58,683.56 点。',
+      source: 'CNBC / Saxo Morning Brew',
+      url: 'https://www.home.saxo/en-ch/content/articles/morning-brew/morning-brew-december-14-2026-14122026',
+    },
+    {
+      text: '美联储上周三加息 25 个基点至 4.00%–4.25%，点阵图指向 2027 年再加息两次。',
+      source: 'Dow Jones / Barchart',
+      url: 'https://www.barchart.com/story/news/9270472/u-s-stock-futures-gain-at-start-of-event-packed-week',
+    },
+    {
+      text: '本周英国央行、欧洲央行（周四）与日本央行（周五）均有利率决议。',
+      source: 'Dow Jones Newswires',
+      url: 'https://www.morningstar.com/news/dow-jones/202612141226/us-futures-rise-ahead-of-busy-week-for-central-bank-rate-decisions',
+    },
+  ],
+  premarket: [
+    {
+      text: '盘前期货小涨：标普 500 期货约 +0.2% 至 +0.6%、纳指 100 期货约 +0.1% 至 +0.5%（各源时点不同）。',
+      source: 'Reuters / CNBC / Barchart 盘前',
+      url: 'https://www.barchart.com/story/news/9270472/u-s-stock-futures-gain-at-start-of-event-packed-week',
+    },
+    {
+      text: 'Oracle 盘前涨约 2.7%，今日盘后公布财报。',
+      source: 'Dow Jones Newswires',
+      url: 'https://www.morningstar.com/news/dow-jones/202612141226/us-futures-rise-ahead-of-busy-week-for-central-bank-rate-decisions',
+    },
+  ],
+  calendar: [
+    {
+      text: '今日无重要美国宏观数据公布；11 月 PPI 明日（周二）美东 08:30 公布。',
+      source: 'Barchart / Dow Jones',
+      url: 'https://www.barchart.com/story/news/9270472/u-s-stock-futures-gain-at-start-of-event-packed-week',
+    },
+    {
+      text: '今日财报：Oracle 盘后公布。',
+      source: 'Barchart Earnings Spotlight',
+      url: 'https://www.barchart.com/story/news/9270472/u-s-stock-futures-gain-at-start-of-event-packed-week',
+    },
+  ],
+  sentiment: [
+    {
+      text: 'QQQ 上一交易日（2026-12-11）收 640.57 美元（+1.26%）；低于 50 日线（688.7 美元）与 200 日线（686.11 美元）。',
+      source: '站内生产 API / Nasdaq 日线',
+    },
+    {
+      text: 'VIX 最近可得收盘 26.2（Cboe，数据日期 2026-12-10）。',
+      source: '站内生产 API / Cboe',
+    },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_14,
   BATCH_2026_12_11,
   BATCH_2026_12_10,
   BATCH_2026_12_09,
