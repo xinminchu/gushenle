@@ -2426,8 +2426,29 @@ const BATCH_2026_12_14: MorningBriefing = {
   ],
 };
 
+
+const BATCH_2026_12_15: MorningBriefing = {
+  date: '2026-12-15',
+  overnight: [
+    { text: '周一美股收跌：标普 500 跌约 1.2% 收 6,984.58 点，纳指跌约 1.2%，道指跌约 1.0%。', source: 'AP 收盘复盘（多源一致）', url: 'https://ptmtrading.io/fundamentals/2026-12-15-oracle-lifts-futures-05-after-mondays-1-slide' },
+    { text: 'Oracle 盘后公布财报：营收 221 亿美元同比增 38%，云营收增 80% 至 143 亿美元，调整后 EPS 2.04 美元，高于预期 1.89 美元。', source: 'TipRanks / Oracle 财报', url: 'https://www.tipranks.com/news/oracle-earnings-lift-u-s-stock-futures-ahead-of-november-ppi-report' },
+  ],
+  premarket: [
+    { text: '盘前期货反弹：标普 500 期货约 +0.5% 至 +0.8%、纳指 100 期货约 +0.6% 至 +1.0%（各源时点不同）。', source: 'Reuters / Yahoo 盘前', url: 'https://www.metatradingclub.com/premarket-brief-dec-15-2026-oracle-earnings-lift-futures-ppi/' },
+    { text: 'Oracle 盘前涨约 1.4% 至 4.3%（各源时点不同）。', source: 'Yahoo / Nasdaq 盘前报价', url: 'https://www.metatradingclub.com/premarket-brief-dec-15-2026-oracle-earnings-lift-futures-ppi/' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30 公布 11 月 PPI，市场预期环比 -0.2%、核心环比 +0.2%。', source: 'TD Economics / Bloomberg 预期', url: 'https://www.metatradingclub.com/premarket-brief-dec-15-2026-oracle-earnings-lift-futures-ppi/' },
+  ],
+  sentiment: [
+    { text: 'QQQ 周一（2026-12-14）收 631.80 美元（-1.37%）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 最近可得收盘 26.2（Cboe，数据日期 2026-12-10）；盘前期货源报 VIX 约 23.6–24.0。', source: '站内生产 API / 盘前源', url: 'https://premarketdaily.com/2026/12/15/oracle-cloud-surge-lifts-futures-as-ppi-test-looms-at-830/' },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_15,
   BATCH_2026_12_14,
   BATCH_2026_12_11,
   BATCH_2026_12_10,
