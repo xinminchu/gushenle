@@ -2782,7 +2782,78 @@ const BATCH_2026_12_14: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/15 批：水位线 2026-12-14；9 源全 200，新增 9 条
+   （去重后），3 个观点入库 ----------------
+   未入库：NaNa说美股 1 条（标题为口号、无标的，简介为会员推广，
+   定不了倾向与期限）；Selina聊美股同题直播 2 条（全为提问句，
+   未给本人倾向）；Kova YouTube 1 条（直播标题无观点信息）；
+   老王不只三分钟 2 条（《準備破底?》为提问且与主节目同主题；
+   南亞科短片是转述摩根大通砍目标价加「趕快賣？」提问，
+   无本人明确倾向）。
+   Kova Substack、投资TALK君、Money or Life 无新内容
+   （最新分别为 12/7、12/8、12/8）。 */
+const BATCH_2026_12_15: SymbolViewGroup[] = [
+  {
+    symbol: 'SPX',
+    label: '大盘',
+    views: [
+      {
+        id: 'spx-shiye-4',
+        blogger: '视野环球财经',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '买盘稀缺，先多等几天',
+        reason:
+          '他在 12 月 14 日盘后节目里把当前盘面定性为买盘稀缺，建议先多等几天，并点名 NVDA、AMD、MSFT、META，同时把 ORCL 财报列为看点。',
+        caveat:
+          '标题没有给出等到什么条件才算结束，也没有价位；这是短期节奏判断，不等于长期转空。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/14（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=g8iNsD4YBGc',
+      },
+      {
+        id: 'spx-yg-2',
+        blogger: '阳光财经',
+        stance: 'bullish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '年末圣诞行情已经到来',
+        reason:
+          '他把 12 月 14 日这期节目的主题定为美股的年末圣诞行情（标题作谐音「剩蛋行情」）已经到来。',
+        caveat:
+          '标题没有给出具体标的、预期幅度或失效条件，简介为会员推广；据标题提炼，未看正片。',
+        source: '阳光财经',
+        published: '12/14',
+        note: '原片：https://www.youtube.com/watch?v=FFvGWJq4pQw',
+      },
+    ],
+  },
+  {
+    symbol: 'TWSE',
+    label: '台北股市',
+    views: [
+      {
+        id: 'twse-laowang-3',
+        blogger: '老王不只三分钟',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '台股面临破底考验，ABF 族群全线走弱',
+        reason:
+          '他在 12 月 15 日节目里把台股是否破底列为主题，章节包括台积电状态、ABF 族群惨跌，并点名华通为当日最弱、国巨相对跌得较少。',
+        caveat:
+          '台积电能不能买、国巨怎么办在标题里都是提问，没有给出结论；据标题与章节提炼，未看正片。',
+        source: '老王不只三分钟（王老先聲）',
+        published: '12/15',
+        note: '原片：https://www.youtube.com/watch?v=Sb5eSGI81Nw（章节 06:50 台股破底、21:43 台积电、29:16 ABF、44:06 国巨）',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-15', groups: BATCH_2026_12_15 },
   { date: '2026-12-14', groups: BATCH_2026_12_14 },
   { date: '2026-12-12', groups: BATCH_2026_12_12 },
   { date: '2026-12-09', groups: BATCH_2026_12_09 },
