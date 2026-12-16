@@ -2852,7 +2852,57 @@ const BATCH_2026_12_15: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/16 批：水位线 2026-12-15；9 源全 200，新增 8 条，
+   2 个观点入库 ----------------
+   未入库：阳光财经 1 条（汇总 17 张机构 2027 年度报告，标题与简介
+   未给本人方向）；视野环球财经 1 条（JPM「市场还不够痛」与多机构
+   下调标普目标价均为转述，未给本人倾向）；Selina聊美股另 1 条
+   （加息危机还是转机、博通业绩后怎么操作，全为提问）；
+   老王不只三分钟 3 条（两条「破底翻？」同题提问；国巨、信昌电
+   短片为「别放弃？」提问，均无明确结论）。
+   Kova Substack、投资TALK君、Money or Life、Kova YouTube 无新内容
+   （最新分别为 12/7、12/8、12/8、12/14）。 */
+const BATCH_2026_12_16: SymbolViewGroup[] = [
+  {
+    symbol: 'SPX',
+    label: '大盘',
+    views: [
+      {
+        id: 'spx-nana-1',
+        blogger: 'NaNa说美股',
+        stance: 'bearish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '美股已经弱到翻白肚',
+        reason:
+          '她在 12 月 15 日节目里用鱼翻白肚浮起来的比喻定性当前美股状态，指向盘面已经失去活力。',
+        caveat:
+          '标题没有给出具体标的、支撑位或判断失效条件，简介为会员推广；这是短期状态判断，不等于长期结论。据标题提炼，未看正片。',
+        source: 'NaNa说美股',
+        published: '12/15',
+        note: '原片：https://www.youtube.com/watch?v=TwwzIctERoA',
+      },
+      {
+        id: 'spx-selina-2',
+        blogger: 'Selina聊美股',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '甲骨文大涨也救不了大盘，AI 反弹别急着追',
+        reason:
+          '她在 12 月 15 日直播里指出甲骨文财报后大涨、大盘仍然承压，并把核心通胀超预期、ANT 大额解禁列为压力来源，提醒分辨哪些上涨能持续、哪些反弹要警惕。',
+        caveat:
+          '「美股危险了」「AI 反弹还能追吗」在标题里仍是提问，没有给出追或不追的价位与条件；据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/15（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=JshFuQmomdY',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-16', groups: BATCH_2026_12_16 },
   { date: '2026-12-15', groups: BATCH_2026_12_15 },
   { date: '2026-12-14', groups: BATCH_2026_12_14 },
   { date: '2026-12-12', groups: BATCH_2026_12_12 },
