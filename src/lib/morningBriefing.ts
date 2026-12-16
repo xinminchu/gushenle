@@ -2446,8 +2446,30 @@ const BATCH_2026_12_15: MorningBriefing = {
   ],
 };
 
+
+const BATCH_2026_12_16: MorningBriefing = {
+  date: '2026-12-16',
+  overnight: [
+    { text: '周二美股收跌：标普 500 跌 1.30% 收 6,893.46 点，道指跌约 786 点（-1.62%）。', source: '收盘复盘（多源一致）', url: 'https://askmelon.com/premarket-research/20261216' },
+    { text: '11 月 PPI 环比 -0.1%，核心 PPI 环比 +0.4%，高于预期 +0.2%。', source: 'Barron\'s / FactSet', url: 'https://www.barrons.com/livecoverage/stock-market-news-today-121526/card/stock-futures-are-effectively-unfazed-by-ppi-data-RuV3EOFwOvdUzP89e2Tq' },
+  ],
+  premarket: [
+    { text: '盘前期货反弹：标普 500 期货约 +0.5%，纳指 100 期货约 +0.8% 至 +1.0%，芯片股领涨。', source: 'MetaCap / Yahoo 盘前', url: 'https://capitalistlabs.com/2026/12/16/market-movers-december-16-2026/' },
+    { text: 'Micron 盘前涨约 3%，AMD 涨约 2.3%。', source: '盘前报价（多源）', url: 'https://orderflowfutures.com/en/sessions/es/2026-12-16' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30 公布 11 月零售销售，市场预期环比持平（0.0%）。', source: 'Bloomberg 调查', url: 'https://capitalistlabs.com/2026/12/16/market-movers-december-16-2026/' },
+    { text: 'Micron 周四盘后公布财报。', source: '财报日历', url: 'https://capitalistlabs.com/2026/12/16/market-movers-december-16-2026/' },
+  ],
+  sentiment: [
+    { text: 'QQQ 周二（2026-12-15）收 626.53 美元，低于 50 日线与 200 日线。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 周二收约 25.4，盘前约 24.5。', source: '盘前源', url: 'https://askmelon.com/premarket-research/20261216' },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_16,
   BATCH_2026_12_15,
   BATCH_2026_12_14,
   BATCH_2026_12_11,
