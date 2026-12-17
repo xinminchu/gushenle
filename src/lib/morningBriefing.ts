@@ -2467,8 +2467,29 @@ const BATCH_2026_12_16: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_17: MorningBriefing = {
+  date: '2026-12-17',
+  overnight: [
+    { text: '周三美股反弹：标普 500 涨 1.17% 收 6,974.08 点，纳指涨 1.48% 收 23,448.50 点，道指涨 0.43% 收 47,916.42 点，芯片股领涨。', source: 'AP 收盘复盘（多源一致）', url: 'https://my-passive-income.eu/markets-before-the-open-december-17-2026/' },
+    { text: '11 月零售销售环比持平，同比增 6.2%，总额 7,487 亿美元；11 月工业生产环比跌 0.1%。', source: '美国人口普查局 / 美联储', url: 'https://muse.xhalo.co/pages/datas/2026-12-17-industry-report?lang=en' },
+  ],
+  premarket: [
+    { text: '盘前期货走高：美东 05:30 纳指 100 期货约 +1.79%、标普 500 期货约 +1.18%、道指期货约 +0.51%。', source: 'TipRanks 盘前', url: 'https://www.tipranks.com/news/stock-market-today-dec-17-tech-stocks-lead-rebound-as-investors-await-micron-earnings' },
+    { text: '芯片股盘前走高：Nvidia 盘前涨约 5%，Micron 涨约 2.3% 至 3.1%（各源时点不同）。', source: '盘前报价（多源）', url: 'https://orderflowfutures.com/en/sessions/es/2026-12-17' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30 公布初请失业金人数与进出口物价。', source: 'TipRanks / 经济日历', url: 'https://www.tipranks.com/news/stock-market-today-dec-17-tech-stocks-lead-rebound-as-investors-await-micron-earnings' },
+    { text: 'Micron 今日盘后公布财报，公司指引营收约 615 亿美元（±15 亿美元）。', source: 'Micron 指引 / 财报日历', url: 'https://www.tipranks.com/news/stock-market-today-dec-17-tech-stocks-lead-rebound-as-investors-await-micron-earnings' },
+  ],
+  sentiment: [
+    { text: 'QQQ 周三（2026-12-16）收 638.94 美元（+1.98%），仍低于 50 日线（681.33 美元）与 200 日线（686.51 美元）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 周三收 23.77，跌 6.42%。', source: '市场日结汇总', url: 'https://digest.quantmarketsresearch.com/markets-daily-digest-2026-12-16/' },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_17,
   BATCH_2026_12_16,
   BATCH_2026_12_15,
   BATCH_2026_12_14,
