@@ -2901,7 +2901,42 @@ const BATCH_2026_12_16: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 12/17 批：水位线 2026-12-16；9 源全 200，新增 6 条，
+   1 个观点入库 ----------------
+   未入库：阳光财经 1 条（半导体上涨是曙光还是回光返照，为提问，
+   倾向未定）；NaNa说美股 1 条（标题为情绪化口号，标的仅靠
+   昵称暗示、无期限）；Selina聊美股 1 条（抄底/反弹还是反转/
+   是否见底全为提问，简介为消息罗列，未给本人结论）；
+   老王不只三分钟 2 条（「有哪些好股票」为提问；台积电 5000 元
+   短片未说明是本人判断还是机构目标价、亦无期限）。
+   Kova Substack、投资TALK君、Money or Life、Kova YouTube 无新内容
+   （最新分别为 12/7、12/8、12/8、12/14）。 */
+const BATCH_2026_12_17: SymbolViewGroup[] = [
+  {
+    symbol: 'SPX',
+    label: '大盘',
+    views: [
+      {
+        id: 'spx-shiye-5',
+        blogger: '视野环球财经',
+        stance: 'bullish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '机构重启 AI 放贷，一根阳线改变信仰',
+        reason:
+          '他在 12 月 16 日盘后节目里把机构重新向 AI 领域放贷列为重要信号，并认为一根阳线足以扭转此前悲观情绪，节目以 TSM、AMD、MU 为例展开。',
+        caveat:
+          '「见底了吗」在标题里仍是提问，没有给出底部确认条件或失效价位；这是短期情绪判断，不等于趋势已经反转。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/16（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=2LH-KaKKDRI',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-17', groups: BATCH_2026_12_17 },
   { date: '2026-12-16', groups: BATCH_2026_12_16 },
   { date: '2026-12-15', groups: BATCH_2026_12_15 },
   { date: '2026-12-14', groups: BATCH_2026_12_14 },
