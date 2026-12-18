@@ -14,7 +14,7 @@ const TTL_LIVE_MS = 60 * 1000;
 const TTL_CLOSED_MS = 5 * 60 * 1000;
 
 /** 单次请求超时：弱网/老手机上连接 hang 住时不无限转圈 */
-const FETCH_TIMEOUT_MS = 20 * 1000;
+const FETCH_TIMEOUT_MS = 30 * 1000;
 /** 超时或网络错时自动再试一次 */
 const MAX_ATTEMPTS = 2;
 

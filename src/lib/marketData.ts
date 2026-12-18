@@ -106,7 +106,7 @@ async function fetchNasdaqHistorical(symbol: string, assetclass: 'stocks' | 'etf
       'Accept-Language': 'en-US,en;q=0.9',
     },
     next: { revalidate: 300 },
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(25000),
   });
   if (!res.ok) throw new Error(`Nasdaq status ${res.status}`);
   const json = (await res.json()) as NasdaqResponse & {
@@ -474,6 +474,20 @@ export async function getFullSeries(symbol: string): Promise<{
   if (entry && entry.expires > Date.now()) {
     return { series: entry.series, source: entry.source, errors: {} };
   }
+  if (entry && entry.source !== 'simulated') {
+    // 过期好数据先返回、后台刷新：上游慢/挂时不让用户等，更不落模拟数据
+    entry.expires = Date.now() + 60_000;
+    void getFullSeriesFresh(key).catch(() => {});
+    return { series: entry.series, source: entry.source, errors: { stale: 'serving stale, refreshing' } };
+  }
+  return getFullSeriesFresh(key);
+}
+
+async function getFullSeriesFresh(key: string): Promise<{
+  series: RhythmPoint[];
+  source: DataSource;
+  errors: Record<string, string>;
+}> {
   const errors: Record<string, string> = {};
   let series: RhythmPoint[] | null = null;
   let source: DataSource = 'simulated';
@@ -552,7 +566,10 @@ export async function getFullSeries(symbol: string): Promise<{
     series = simulatedFull(key);
     console.error(`All sources failed for ${key}:`, errors);
   }
-  cache.set(key, { series, source, expires: Date.now() + 60_000 });
+  // 模拟数据不缓存（下次请求重试真源）；真数据缓存 5 分钟，过期走 stale-while-revalidate
+  if (source !== 'simulated') {
+    cache.set(key, { series, source, expires: Date.now() + 300_000 });
+  }
   return { series, source, errors };
 }
 
