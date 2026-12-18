@@ -2487,8 +2487,31 @@ const BATCH_2026_12_17: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_18: MorningBriefing = {
+  date: '2026-12-18',
+  overnight: [
+    { text: '周四美股大涨：标普 500 涨 3.19% 收 7,196.60 点，纳指涨 4.14% 收 24,420.18 点，道指涨 2.21% 收 48,973.79 点，费城半导体指数涨约 8.7%。', source: '收盘复盘（多源一致）', url: 'https://portfolio-terminal.com/markets/stock-market-close/december-17-2026' },
+    { text: 'Micron 盘后公布财报：营收 636 亿美元、调整后 EPS 39.93 美元，均高于预期；下季营收指引约 680 亿美元，仅略高于预期，盘前股价跌约 5% 至 6%。', source: 'TipRanks / Reuters', url: 'https://www.tipranks.com/news/stock-market-today-dec-18-micron-mu-slides-despite-q1-earnings-beat-weighing-on-futures-after-tech-rally' },
+    { text: 'Nike 盘后公布财报：营收同比降 11% 至约 110 亿美元，EPS 0.37 美元，低于预期 0.39 美元，盘前股价下跌。', source: 'Dow Jones / 盘前源', url: 'https://www.morningstar.com/news/dow-jones/202612182783/dow-jones-top-company-headlines-at-7-am-et-novo-gains-on-us-approval-of-next-generation-weight-loss-drug-nvidias' },
+  ],
+  premarket: [
+    { text: '盘前期货小跌：美东 05:30 纳指 100 期货约 -0.52%、标普 500 期货约 -0.28%、道指期货约 -0.04%。', source: 'TipRanks 盘前', url: 'https://www.tipranks.com/news/stock-market-today-dec-18-micron-mu-slides-despite-q1-earnings-beat-weighing-on-futures-after-tech-rally' },
+    { text: 'Micron 盘前跌约 5% 至 6%，Nike 盘前跌约 3%。', source: 'Reuters / 盘前报价', url: 'https://ktwb.com/2026/12/18/us-stock-futures-dip-as-chip-rally-pauses-micron-nike-slide-after-results/' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30 公布三季度经常账户，美东 10:00 公布密歇根大学消费者信心终值与 11 月领先经济指数。', source: '经济日历', url: 'https://firstfeednews.com/2026/12/17/day-ahead-market-preview-dec-18-2026/' },
+    { text: '今日为季度三巫日，约 7.6 万亿美元名义价值的期权到期，为单日纪录。', source: 'Citigroup 数据（Bloomberg 转述）', url: 'https://leprivatebanker.com/2026/12/18/micron-slides-more-than-5-premarket-as-record-results-fail-to-hold-the-chip-rally-leaving-nasdaq-100-futures-down-0-5/' },
+    { text: 'Carnival 与 Darden Restaurants 今日盘前公布财报。', source: '财报日历', url: 'https://www.barchart.com/story/news/9346269/nasdaq-futures-slip-as-ai-rally-falters-on-microns-disappointing-guidance' },
+  ],
+  sentiment: [
+    { text: 'QQQ 周四（2026-12-17）收 667.39 美元（+4.45%），仍低于 50 日线（679.53 美元）与 200 日线（686.80 美元）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 周四收 20.38，跌 14.26%。', source: '市场日结汇总', url: 'https://digest.quantmarketsresearch.com/markets-daily-digest-2026-12-17/' },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_18,
   BATCH_2026_12_17,
   BATCH_2026_12_16,
   BATCH_2026_12_15,
