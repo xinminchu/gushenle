@@ -16,6 +16,7 @@ const LIMIT = 8;
 let offset = 0;
 let total = 0;
 let scanned = 0;
+let skipped = 0;
 let failedChunks = 0;
 
 async function postChunk(off, attempt = 1) {
@@ -52,16 +53,22 @@ try {
     }
     total = j.total;
     scanned += j.scanned;
+    skipped += j.skipped || 0;
     offset += LIMIT;
     if (j.done) break;
     // 片间小歇，别把 Nasdaq 惹毛
     await new Promise((r) => setTimeout(r, 1500));
   }
   if (failedChunks > 0) {
-    console.log(`SCAN_PARTIAL scanned=${scanned}/${total} failedChunks=${failedChunks}`);
+    console.log(`SCAN_PARTIAL scanned=${scanned}/${total} skipped=${skipped} failedChunks=${failedChunks}`);
     process.exit(1);
   }
-  console.log(`SCAN_DONE scanned=${scanned}/${total}`);
+  // 真数据行数不够 = 上游大面积挂了（模拟数据已不入库），别报成功蒙混
+  if (scanned < 150) {
+    console.log(`SCAN_PARTIAL scanned=${scanned}/${total} skipped=${skipped} (real rows < 150, upstream likely down)`);
+    process.exit(1);
+  }
+  console.log(`SCAN_DONE scanned=${scanned}/${total} skipped=${skipped}`);
 } catch (e) {
   console.error(`SCAN_FAIL: ${e.message}`);
   process.exit(1);

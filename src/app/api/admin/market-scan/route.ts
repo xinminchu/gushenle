@@ -48,6 +48,8 @@ export async function POST(req: NextRequest) {
     offset,
     limit,
     scanned: rows.length,
+    // 真数据没取到被跳过的只数（模拟数据不入库）；cron 据此判断扫描是否健康
+    skipped: chunk.length - rows.length,
     done,
     pruned,
   });

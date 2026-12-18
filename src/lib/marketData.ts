@@ -106,7 +106,9 @@ async function fetchNasdaqHistorical(symbol: string, assetclass: 'stocks' | 'etf
       'Accept-Language': 'en-US,en;q=0.9',
     },
     next: { revalidate: 300 },
-    signal: AbortSignal.timeout(25000),
+    // 2026-12-18 实测 api.nasdaq.com 对机房 IP 挂起不回（>25s），12s 够判定挂死，
+    // 别让扫描分片被单源拖满函数时限；真源竞速里 Naver/Yahoo 先到先得
+    signal: AbortSignal.timeout(12000),
   });
   if (!res.ok) throw new Error(`Nasdaq status ${res.status}`);
   const json = (await res.json()) as NasdaqResponse & {
@@ -415,6 +417,53 @@ async function fetchNaverFull(symbol: string): Promise<RhythmPoint[]> {
   return series;
 }
 
+/**
+ * Naver 美股多年日线（2026-12-18 新增第三源）。
+ * 背景：api.nasdaq.com 对机房 IP 挂起、Yahoo 对 Vercel 出口 429，
+ * 当天全池扫描 240/240 落模拟数据。Naver foreign chart 免 key、
+ * 机房 IP 可达（韩股源同域，已在线上验证）。
+ * 代码口径：Nasdaq 上市加 .O（AAPL.O），NYSE 用裸代码（JPM、SPY），
+ * 带点代码去点（BRK.B -> BRKb）。候选并行试，首个非空胜；空数组即代码不对。
+ */
+async function fetchNaverForeign(symbol: string): Promise<RhythmPoint[]> {
+  const key = symbol.toUpperCase();
+  if (/[=^]|-USD$/.test(key)) throw new Error('not a US equity');
+  const dotless = key.replace('.', '');
+  const cands = [...new Set([key, `${key}.O`, dotless, `${dotless}.O`])];
+  const end = new Date();
+  const start = new Date(end.getTime() - 1100 * 86400000);
+  const one = async (code: string): Promise<RhythmPoint[]> => {
+    const url =
+      `https://api.stock.naver.com/chart/foreign/item/${encodeURIComponent(code)}/day` +
+      `?startDateTime=${fmtDT(start)}&endDateTime=${fmtDT(end)}&timeframe=day`;
+    const res = await fetch(url, {
+      headers: { 'User-Agent': UA },
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) throw new Error(`Naver status ${res.status}`);
+    const arr = (await res.json()) as NaverDayRow[];
+    if (!Array.isArray(arr) || arr.length < 2) throw new Error(`Naver empty for ${code}`);
+    const series: RhythmPoint[] = [];
+    for (const r of arr) {
+      if (!r?.localDate || !Number.isFinite(r.closePrice) || r.closePrice <= 0) continue;
+      series.push({
+        date: `${r.localDate.slice(0, 4)}-${r.localDate.slice(4, 6)}-${r.localDate.slice(6, 8)}`,
+        close: r.closePrice,
+        open: Number.isFinite(r.openPrice) ? r.openPrice : r.closePrice,
+        high: Number.isFinite(r.highPrice) ? r.highPrice : r.closePrice,
+        low: Number.isFinite(r.lowPrice) ? r.lowPrice : r.closePrice,
+        ...(r.accumulatedTradingVolume != null && r.accumulatedTradingVolume > 0
+          ? { volume: r.accumulatedTradingVolume }
+          : {}),
+      });
+    }
+    if (series.length < 2) throw new Error(`Naver too few for ${code}`);
+    return series;
+  };
+  return Promise.any(cands.map(one));
+}
+
 /** KRX 是否开盘中（周一~周五 09:00~15:30 KST） */
 function isKrxOpen(): boolean {
   const n = seoulNow();
@@ -552,6 +601,7 @@ async function getFullSeriesFresh(key: string): Promise<{
       const winner = await Promise.any([
         fetchNasdaqFull(key).then((s) => ({ s, src: 'nasdaq' as DataSource })),
         fetchYahooFull(key).then((s) => ({ s, src: 'yahoo' as DataSource })),
+        fetchNaverForeign(key).then((s) => ({ s, src: 'naver' as DataSource })),
       ]);
       series = winner.s;
       source = winner.src;

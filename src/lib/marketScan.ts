@@ -158,6 +158,10 @@ export async function scanOne(symbol: string, spyByDate?: Map<string, number>): 
     return null;
   }
   if (!series || series.length < 22) return null;
+  // 模拟兜底绝不入库（2026-12-18 事故：上游全挂时 240 行模拟数据以
+  // scan_date=当天写入，读路径按行数选日被假日占位，首页靠旧数据回补）。
+  // 扫不到真数据就跳过这只，宁可缺行不可假行。
+  if (source === 'simulated') return null;
   const closes = series.map((p) => p.close);
   const j = buildJudgment(closes);
   const n = series.length;
@@ -227,8 +231,10 @@ export async function scanChunk(symbols: string[], concurrency = 4): Promise<Sca
 }
 
 /** 写入 market_scan（按 symbol+scan_date 幂等，周末重跑不会产生新行） */
-export async function upsertScanRows(rows: ScanRow[]): Promise<{ ok: boolean; error?: string }> {  const sb = serviceClient();
+export async function upsertScanRows(allRows: ScanRow[]): Promise<{ ok: boolean; error?: string }> {  const sb = serviceClient();
   if (!sb) return { ok: false, error: 'service_role 未配置' };
+  // 双保险：模拟行永不入库（scanOne 已拦，这里再滤一遍）
+  const rows = allRows.filter((r) => r.source !== 'simulated');
   if (rows.length === 0) return { ok: true };
   const payload = rows.map((r) => ({
     symbol: r.symbol,

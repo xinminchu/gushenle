@@ -66,8 +66,20 @@ export async function GET(req: Request) {
     let scanDate = dates[0];
     let bestCount = 0;
     for (const d of dates) {
-      const { count } = await sb.from('market_scan').select('*', { count: 'exact', head: true }).eq('scan_date', d);
-      const c = count || 0;
+      // 按真数据行数选日：模拟行不算（2026-12-18 一整天模拟行曾按总行数
+      // 被选为 scanDate，total=0 靠空行回补撑首页）。source 列不存在时退回总行数。
+      let c = 0;
+      const real = await sb
+        .from('market_scan')
+        .select('*', { count: 'exact', head: true })
+        .eq('scan_date', d)
+        .neq('source', 'simulated');
+      if (real.error) {
+        const all = await sb.from('market_scan').select('*', { count: 'exact', head: true }).eq('scan_date', d);
+        c = all.count || 0;
+      } else {
+        c = real.count || 0;
+      }
       if (c > bestCount) { bestCount = c; scanDate = d; }
       if (c >= 100) break; // 够全就不用再往前找
     }
