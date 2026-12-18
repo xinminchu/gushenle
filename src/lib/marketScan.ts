@@ -293,6 +293,8 @@ export async function pruneStaleSymbols(): Promise<{
   if (!sb) return { ok: false, error: 'service_role 未配置' };
   // 注意：scanSymbols() 会在 STOCK_LIST 之外追加 QQQ/SPY（大盘行），白名单必须包含它们，
   // 否则每天写入后会被当成"已移除"删掉（2026-10-12 实测：SPY/QQQ 从无保留行）。
+  // 历史模拟行一并清掉（2026-12-18 整天 240 行假数据）；新扫描已不写模拟行
+  await sb.from('market_scan').delete().eq('source', 'simulated');
   const valid = new Set([
     ...STOCK_LIST.map((s) => s.code.toUpperCase()),
     ...scanSymbols().map((s) => s.toUpperCase()),
