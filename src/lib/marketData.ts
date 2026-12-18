@@ -106,6 +106,7 @@ async function fetchNasdaqHistorical(symbol: string, assetclass: 'stocks' | 'etf
       'Accept-Language': 'en-US,en;q=0.9',
     },
     next: { revalidate: 300 },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`Nasdaq status ${res.status}`);
   const json = (await res.json()) as NasdaqResponse & {
@@ -187,6 +188,7 @@ async function fetchYahooFull(symbol: string): Promise<RhythmPoint[]> {
     const res = await fetch(url, {
       headers: { 'User-Agent': UA },
       next: { revalidate: 300 },
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) throw new Error(`Yahoo status ${res.status}`);
     const json = (await res.json()) as YahooChartResponse;
@@ -257,7 +259,7 @@ async function fetchFred(symbol: string): Promise<RhythmPoint[]> {
     `https://api.stlouisfed.org/fred/series/observations?series_id=${seriesId}` +
     `&observation_start=${fmt(start)}&observation_end=${fmt(end)}` +
     `&file_type=json&api_key=${apiKey}`;
-  const res = await fetch(url, { next: { revalidate: 3600 } });
+  const res = await fetch(url, { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) });
   if (!res.ok) throw new Error(`FRED status ${res.status}`);
   const json = (await res.json()) as {
     observations?: { date: string; value: string }[];
@@ -329,6 +331,7 @@ async function fetchCoinbase(symbol: string): Promise<RhythmPoint[]> {
   const res = await fetch(url, {
     headers: { 'User-Agent': UA },
     next: { revalidate: 3600 },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`Coinbase status ${res.status}`);
   const json = (await res.json()) as number[][];
@@ -389,6 +392,7 @@ async function fetchNaverFull(symbol: string): Promise<RhythmPoint[]> {
   const res = await fetch(url, {
     headers: { 'User-Agent': UA },
     next: { revalidate: 300 },
+    signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error(`Naver status ${res.status}`);
   const arr = (await res.json()) as NaverDayRow[];
@@ -438,6 +442,7 @@ async function getNaverLiveQuote(code: string): Promise<LiveQuote | null> {
     const res = await fetch(url, {
       headers: { 'User-Agent': UA },
       next: { revalidate: 30 },
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
     const arr = (await res.json()) as NaverMinRow[];
@@ -527,17 +532,20 @@ export async function getFullSeries(symbol: string): Promise<{
       }
     }
   } else {
+    // Nasdaq 与 Yahoo 并行竞速，先成功者胜（此前串行：Nasdaq 挂满超时再走 Yahoo，
+    // 2026-12-18 实测 /api/rhythm 整请求 146 秒，行情卡一直转圈）
     try {
-      series = await fetchNasdaqFull(key);
-      source = 'nasdaq';
-    } catch (e1) {
-      errors.nasdaq = e1 instanceof Error ? e1.message : String(e1);
-      try {
-        series = await fetchYahooFull(key);
-        source = 'yahoo';
-      } catch (e2) {
-        errors.yahoo = e2 instanceof Error ? e2.message : String(e2);
-      }
+      const winner = await Promise.any([
+        fetchNasdaqFull(key).then((s) => ({ s, src: 'nasdaq' as DataSource })),
+        fetchYahooFull(key).then((s) => ({ s, src: 'yahoo' as DataSource })),
+      ]);
+      series = winner.s;
+      source = winner.src;
+    } catch (e) {
+      const agg = e as AggregateError;
+      errors.all = agg?.errors
+        ? agg.errors.map((x) => (x instanceof Error ? x.message : String(x))).join('; ')
+        : String(e);
     }
   }
   if (!series) {
@@ -636,6 +644,7 @@ async function getYahooExtendedPrice(
       // no-store：Next 数据缓存在上游失败时会无限期回放旧响应，
       // 2026-11-18 实测 GOOGL 盘后价被冻结在 11-13 的最后一笔。
       cache: 'no-store',
+      signal: AbortSignal.timeout(8000),
     });
     if (!res.ok) return null;
     const json = await res.json();
@@ -695,6 +704,7 @@ export async function getLiveQuote(symbol: string): Promise<LiveQuote | null> {
           'Accept-Language': 'en-US,en;q=0.9',
         },
         cache: 'no-store',
+        signal: AbortSignal.timeout(8000),
       });
       if (!res.ok) return null;
       return (await res.json()) as {

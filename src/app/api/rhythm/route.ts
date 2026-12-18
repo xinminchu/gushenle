@@ -118,9 +118,12 @@ export async function GET(req: NextRequest) {
   const lang: Lang = lp === 'en' ? 'en' : lp === 'hant' ? 'hant' : 'zh';
   const debug = req.nextUrl.searchParams.get('debug') === '1';
 
-  const { series, source, errors } = await getFullSeries(symbol);
+  // 日线与实时报价并行拉（此前串行，上游一慢就叠加；2026-12-18 实测整请求 146 秒）
   // 实时报价失败不影响主流程，静默降级为日线收盘价
-  const live = await getLiveQuote(symbol).catch(() => null);
+  const [{ series, source, errors }, live] = await Promise.all([
+    getFullSeries(symbol),
+    getLiveQuote(symbol).catch(() => null),
+  ]);
   const data = buildResponse(symbol, range, series, source, live, lang);
   // 繁体：中文链路照常生成，输出前整包转繁体（键名不动，只转一次）
   if (debug) {
