@@ -2935,7 +2935,77 @@ const BATCH_2026_12_17: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-18 批次（水位线 2026-12-17）----------------
+   9 源全抓成功（HTTP 200）。新条目：Kova Substack 1、阳光财经 1、
+   视野环球财经 1、NaNa说美股 1、Selina聊美股 2、老王不只三分钟 3；
+   投资TALK君（最新 12/8）、Money or Life（最新 12/8）、
+   Kova YouTube（最新 12/14）无新内容。入库 3 条观点（Mas 核源通过）。
+   未入库：阳光财经 1 条（「今天涨得目瞪狗呆」无标的无倾向）；
+   NaNa说美股 1 条（「年底又有盼头了」为情绪口号，无标的无期限）；
+   Selina聊美股直播 1 条（反弹还是反转/是否入股全为提问，
+   简介只说看右侧确认信号，未给本人结论）；
+   老王不只三分钟 3 条（记忆体/ABF 均为提问；国巨为花旗
+   机构目标价、非本人判断）。 */
+const BATCH_2026_12_18: SymbolViewGroup[] = [
+  {
+    symbol: 'ORCL',
+    label: '甲骨文',
+    views: [
+      {
+        id: 'orcl-kova-1',
+        blogger: 'Kova动量交易',
+        stance: 'neutral',
+        horizon: 'short',
+        kind: 'view',
+        headline: '订单缩水多在三年以后，未来一年能见度反而提高',
+        reason:
+          '他拆 FY27 第二财季：RPO 环比少约 260 亿美元，但缩水几乎全在三年以后确认的部分；12 个月内确认的合同从约 863 亿升到约 957 亿美元，他认为这解释了订单缩水当天股价反而涨近一成。',
+        caveat:
+          '文章后三点与估值情景一节在付费墙后，公开部分未给买卖结论；远期订单减少是真的，单季自由现金流为负约 244 亿、资本开支约 308 亿美元。',
+        source: 'Kova动量交易 Substack《订单意外缩水，腰斩的股价为什么反而涨了？ORCL甲骨文FY27 第二财季财报速览》',
+        published: '12/17',
+        note: '文章链接：https://kovainvest.substack.com/p/orclfy27',
+      },
+      {
+        id: 'orcl-selina-1',
+        blogger: 'Selina聊美股',
+        stance: 'cautious',
+        horizon: 'long',
+        kind: 'view',
+        headline: '烧钱破纪录，豪赌 AI 的甲骨文或成泡沫引爆点',
+        reason:
+          '她以甲骨文创纪录的资本开支与押注 AI 为题，把它框定为 AI 泡沫里可能先出问题的一环。',
+        caveat: '标题末句为提问、未给失效条件；据标题提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/17',
+        note: '原片：https://www.youtube.com/watch?v=fXe1qaaesho',
+      },
+    ],
+  },
+  {
+    symbol: 'SPX',
+    label: '大盘',
+    views: [
+      {
+        id: 'spx-shiye-6',
+        blogger: '视野环球财经',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '反弹最简单部分近尾声，MU 财报后大幅回吐',
+        reason:
+          '他在 12 月 17 日盘后节目里判断本轮反弹最容易的一段接近结束，并以 MU 财报后回吐为例，点名 AVGO、MRVL、NVDA、AMD、AMZN、META、MSFT。',
+        caveat: '未给底部确认或失效条件；这是短期节奏判断。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/17（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=pM8YyE6xErg',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-18', groups: BATCH_2026_12_18 },
   { date: '2026-12-17', groups: BATCH_2026_12_17 },
   { date: '2026-12-16', groups: BATCH_2026_12_16 },
   { date: '2026-12-15', groups: BATCH_2026_12_15 },
