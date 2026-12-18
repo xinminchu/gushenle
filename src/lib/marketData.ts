@@ -422,14 +422,15 @@ async function fetchNaverFull(symbol: string): Promise<RhythmPoint[]> {
  * 背景：api.nasdaq.com 对机房 IP 挂起、Yahoo 对 Vercel 出口 429，
  * 当天全池扫描 240/240 落模拟数据。Naver foreign chart 免 key、
  * 机房 IP 可达（韩股源同域，已在线上验证）。
- * 代码口径：Nasdaq 上市加 .O（AAPL.O），NYSE 用裸代码（JPM、SPY），
- * 带点代码去点（BRK.B -> BRKb）。候选并行试，首个非空胜；空数组即代码不对。
+ * 代码口径：Nasdaq 上市加 .O（AAPL.O），NYSE 部分裸代码（JPM、SPY）、
+ * 部分加 .K（ORCL.K、UBER.K、SOXL.K），带点代码去点（BRK.B -> BRKb）。
+ * 候选并行试，首个非空胜；空数组即代码不对。
  */
 async function fetchNaverForeign(symbol: string): Promise<RhythmPoint[]> {
   const key = symbol.toUpperCase();
   if (/[=^]|-USD$/.test(key)) throw new Error('not a US equity');
   const dotless = key.replace('.', '');
-  const cands = [...new Set([key, `${key}.O`, dotless, `${dotless}.O`])];
+  const cands = [...new Set([key, `${key}.O`, `${key}.K`, dotless, `${dotless}.O`, `${dotless}.K`])];
   const end = new Date();
   const start = new Date(end.getTime() - 1100 * 86400000);
   const one = async (code: string): Promise<RhythmPoint[]> => {
