@@ -3004,7 +3004,45 @@ const BATCH_2026_12_18: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-21 批次（水位线 2026-12-18，周末三日）----------------
+   9 源全抓成功（HTTP 200）。新条目 11 条：阳光财经 1、视野环球财经 1、
+   NaNa说美股 1、Selina聊美股 1、Money or Life 3、老王不只三分钟 4；
+   Kova Substack（最新 12/17）、投资TALK君（最新 12/8）、
+   Kova YouTube（最新 12/14）无新内容。入库 1 条观点。
+   未入库：阳光财经 1 条（「圣诞行情会来吗」为提问，未给方向）；
+   NaNa说美股 1 条（「可以躺平了」为口号，无标的、定不了倾向与期限）；
+   Selina聊美股 1 条（反弹是否见底、主线是否扩散均为提问，简介只说
+   等右侧确认与风控，未给本人结论，与 12/18 批同口径）；
+   Money or Life 3 条（AI 投资思路是否大转弯、RKLB 是否具备长期价值
+   均为提问，简介为频道介绍；SpaceX 星舰为纪录片，无观点）；
+   老王不只三分钟 4 条（外资买哪些、联电再涨一倍、基本面不如泡面、
+   越跌补越多均为提问，联电一条另涉转述高盛，无本人明确结论）。 */
+const BATCH_2026_12_21: SymbolViewGroup[] = [
+  {
+    symbol: 'SPX',
+    label: '大盘',
+    views: [
+      {
+        id: 'spx-shiye-7',
+        blogger: '视野环球财经',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '三连涨、圣诞礼提前到，短期看 7250 争夺',
+        reason:
+          '他在 12 月 18 日盘后节目里指出美股已经三连涨、年末行情的礼提前送到，并把标普 7250 一线的争夺列为短期看点。',
+        caveat:
+          '后面是否还值得追高在标题里是提问，他没有给出追或不追的结论，也没有给出 7250 上下的确认与失效条件；这是短期节奏判断。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/18（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=WQCJfFODFVM',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-21', groups: BATCH_2026_12_21 },
   { date: '2026-12-18', groups: BATCH_2026_12_18 },
   { date: '2026-12-17', groups: BATCH_2026_12_17 },
   { date: '2026-12-16', groups: BATCH_2026_12_16 },
