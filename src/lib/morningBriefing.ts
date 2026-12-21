@@ -2509,8 +2509,31 @@ const BATCH_2026_12_18: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_21: MorningBriefing = {
+  date: '2026-12-21',
+  overnight: [
+    { text: '周五美股连涨第三天：标普 500 涨 1.46% 收 7,301.33 点，纳指涨 1.92% 收 24,888.18 点，道指涨 1.23% 收 49,574.63 点。', source: '收盘复盘（多源一致）', url: 'https://theapexwire.com/stock-market/dow-gains-601-nasdaq-rises-friday/' },
+    { text: '美国参议院周日通过出口管制法案，若众议院批准，国会将有权提出新的芯片追踪要求。', source: 'Reuters', url: 'https://ktwb.com/2026/12/21/wall-st-futures-edge-up-as-chips-megacaps-fuel-year-end-rally-hopes/' },
+    { text: '中国人民银行维持贷款市场报价利率不变，1 年期为 3.0%，5 年期为 3.5%。', source: 'XTB 经济日历', url: 'https://www.xtb.com/int/market-analysis/news-and-research/economic-calendar-a-quiet-start-to-the-christmas-week-21-12-2026' },
+  ],
+  premarket: [
+    { text: '盘前期货走高：美东 07:23 道指期货约 +0.40%、标普 500 期货约 +0.49%、纳指 100 期货约 +0.40%。', source: 'Reuters 盘前', url: 'https://ktwb.com/2026/12/21/wall-st-futures-edge-up-as-chips-megacaps-fuel-year-end-rally-hopes/' },
+    { text: '大型科技股盘前走高：Alphabet 涨约 3.8%，Meta 涨约 2.8%，Tesla 涨约 1.8%，Nvidia 涨约 1.3%。', source: 'Reuters 盘前报价', url: 'https://ktwb.com/2026/12/21/wall-st-futures-edge-up-as-chips-megacaps-fuel-year-end-rally-hopes/' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30（中部 07:30）公布 11 月芝加哥联储全国活动指数；今日无其他重要美国宏观数据公布。', source: '芝加哥联储日历 / 经济日历', url: 'https://news.ifyouspent.com/en/news/week-ahead-december-21-2026-pce-gdp-new-home-sales-christmas-week' },
+    { text: '纳指 100 年度成分调整今日开盘前生效：Anthropic、通用汽车、希尔顿、金佰利与 Medline 加入，CoreWeave 等 5 家移出。', source: 'Nasdaq 公告（多源转述）', url: 'https://admiralmarkets.com/analytics/traders-blog/nasdaq-100-reconstitution-2026' },
+    { text: '本周为圣诞节缩短交易周：周四提前收盘，周五休市。', source: 'Reuters / 交易所日历', url: 'https://www.tradingview.com/news/seekingalpha:05d550dda094b:0-stock-futures-inch-higher-as-holiday-shortened-week-begins/' },
+  ],
+  sentiment: [
+    { text: 'QQQ 周五（2026-12-18）收 677.90 美元（+1.57%），低于 50 日线（678.13 美元）与 200 日线（687.14 美元）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 周五收 17.39，为 11 月 4 日以来最低收盘。', source: '市场周度汇总', url: 'https://marketsplainly.com/stock-market-week-in-review-sp500-up-3-percent-central-banks-micron-2026-12-19/' },
+  ],
+};
+
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_21,
   BATCH_2026_12_18,
   BATCH_2026_12_17,
   BATCH_2026_12_16,
