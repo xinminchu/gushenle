@@ -22,6 +22,63 @@ export interface PiisWeek {
 
 export const PIIS_WEEKS: PiisWeek[] = [
   {
+    id: '2026-12-21',
+    rangeZh: '12/14–12/21',
+    rangeEn: '12/14–12/21',
+    formulaZh: 'AI 需求与芯片出口空间的确定性 ＞ 资本成本 + 融资风险 + 估值要求',
+    formulaEn: 'Certainty about AI demand and room to export chips > cost of capital + financing risk + valuation demands',
+    points: [
+      {
+        tag: '宏观',
+        tagEn: 'Macro',
+        zh: '标普 500 全周 +3.33% 收 7,301.33 点，纳指 +5.51% 收 24,888.18 点，道指 +1.19% 收 49,574.63 点，罗素 2000 +1.55% 收 2,687.17 点，为三周来首个上涨周；周一、周二先跌 1.15% 与 1.30%，周二收 6,893.46 点、较 10 月 6 日纪录高点低 11.8% 进入回调区，随后三天连涨 5.9%（2025 年 4 月以来最佳三日），周五 11 个板块全涨，标普距纪录高点收窄到 6.6%。',
+        en: 'The S&P 500 rose 3.33% on the week to 7,301.33, the Nasdaq 5.51% to 24,888.18, the Dow 1.19% to 49,574.63 and the Russell 2000 1.55% to 2,687.17 — the first weekly gain in three weeks — after falls of 1.15% Monday and 1.30% Tuesday took the S&P to 6,893.46, 11.8% below its October 6 record and into correction territory, before a 5.9% three-day rebound, the best since April 2025, with all 11 sectors higher Friday and the index ending 6.6% below the record.',
+      },
+      {
+        tag: '利率',
+        tagEn: 'Rates',
+        zh: '10 年期美债收益率（财政部票面曲线）由 4.88% 升至 4.98%（+10bp），周四收 4.99% 为周内高点（当周初请失业金降至 18.1 万、油价跳涨、股市大涨）；12 月 15 日公布的 11 月 PPI 环比 −0.1%、同比 +5.7%，剔除食品能源与贸易服务的核心 PPI 环比 +0.4%（连续第二个月）、同比 +4.9%；CME FedWatch 显示 1 月再加 25bp 的概率约 83%（上周约 80%），到 3 月累计加息 50bp 的概率约 59%；欧洲央行 12 月 17 日加息 25bp 至存款利率 2.75%，日本央行 12 月 18 日加息 25bp 至约 1.50%（31 年新高），英国央行同周以 5 比 4 按兵不动于 4.00%。',
+        en: 'The 10-year Treasury yield (Treasury par curve) rose from 4.88% to 4.98% (+10bp), peaking at Thursday’s 4.99% close on a day when jobless claims fell to 181,000, oil jumped and stocks surged; November PPI, released December 15, fell 0.1% on the month and rose 5.7% from a year earlier, while core PPI excluding food, energy and trade services rose 0.4% for a second straight month and 4.9% on the year; CME FedWatch put the odds of another 25bp hike in January near 83%, up from about 80% a week earlier, and of 50bp cumulatively by March near 59%; the ECB raised its deposit rate 25bp to 2.75% on December 17 and the Bank of Japan raised 25bp to about 1.50% on December 18, a 31-year high, while the Bank of England held at 4.00% in a 5–4 vote.',
+      },
+      {
+        tag: '大盘',
+        tagEn: 'Market',
+        zh: 'VIX 由 23.25 跌至 17.39（全周 −25.2%），周二曾收 25.40，周五单日 −14.7%，为 11 月 4 日以来最低收盘。',
+        en: 'The VIX fell from 23.25 to 17.39 on the week (−25.2%), after closing at 25.40 on Tuesday, with a 14.7% drop on Friday alone to its lowest close since November 4.',
+      },
+      {
+        tag: '轮动',
+        tagEn: 'Rotation',
+        zh: 'BofA/EPFR 口径（截至 12 月 16 日当周）：全球股票基金净流入 $725 亿（美股 $508 亿，为五周最多；科技 $128 亿，为八周最多），货币基金净流出 $974 亿，投资级债券基金流出 $37 亿（五周累计 $228 亿，2022 年 11 月以来最大），美债基金流入 $72 亿；板块上科技 +7.82% 领涨，只有原材料 −1.81%、医疗 −0.79%、必需消费 −0.16% 下跌。',
+        en: 'BofA/EPFR counted $72.5B into global equity funds in the week to December 16 — $50.8B into U.S. stocks, the most in five weeks, and $12.8B into technology, the most in eight — alongside $97.4B out of money market funds, $3.7B out of investment-grade bond funds ($22.8B over five weeks, the most since November 2022) and $7.2B into Treasury funds; technology led the sectors at +7.82%, and only materials (−1.81%), health care (−0.79%) and staples (−0.16%) fell.',
+      },
+      {
+        tag: 'AI 硬件',
+        tagEn: 'AI HW',
+        zh: '费半 +11.20% 收 10,194.41 点（Nasdaq 官方序列），周三 +5.99%、周四 +8.65%，两日合计 +15.2% 为 2002 年 11 月以来最佳；英伟达全周 +10.73% 收 $141.22（周二收 $119.22 为 2025 年 5 月以来最低，周四商务部长卢特尼克参议院作证未出新限制后单日 +11.75%）；美光营收 +366% 至 $636.1 亿、调整后每股收益 $39.93、调整后毛利率 87.0%，下季营收指引 $680 亿，但周五股价 −6.2%。',
+        en: 'The SOX rose 11.20% to 10,194.41 (Nasdaq official series), gaining 5.99% Wednesday and 8.65% Thursday for a 15.2% two-day jump, its best since November 2002; Nvidia rose 10.73% on the week to $141.22, after closing Tuesday at $119.22, its lowest since May 2025, then jumping 11.75% Thursday when Commerce Secretary Lutnick’s Senate testimony brought no new curbs; Micron grew revenue 366% to $63.61B with adjusted EPS of $39.93 and an 87.0% adjusted gross margin and guided next-quarter revenue to $68.0B, yet its shares fell 6.2% on Friday.',
+      },
+      {
+        tag: 'AI 金融',
+        tagEn: 'AI Finance',
+        zh: '甲骨文营收 +38% 至 $221 亿、调整后每股收益 $2.04，云基础设施营收 +146% 至 $100 亿，剩余履约义务 $6,380 亿（同比 +$1,150 亿、环比 −$260 亿），当季资本开支 $308 亿、自由现金流 −$244 亿。',
+        en: 'Oracle grew revenue 38% to $22.1B with adjusted EPS of $2.04, cloud infrastructure revenue up 146% to $10.0B and remaining performance obligations of $638B — up $115B from a year earlier but down $26B from the prior quarter — while capital spending reached $30.8B and free cash flow was −$24.4B.',
+      },
+      {
+        tag: '消费',
+        tagEn: 'Consumer',
+        zh: '11 月零售销售（12 月 16 日公布）环比持平于 $7,487 亿、同比 +6.2%，加油站销售 −5.3% 拖累总量，计入 GDP 的对照组 +0.7%；密歇根大学 12 月消费者信心终值 56.4（11 月 51.5）；Nike 营收 −11% 至 $110.2 亿、每股收益 $0.37，大中华区营收 −29%，维持全年指引不变，周五股价约 −6.5%。',
+        en: 'November retail sales, released December 16, were flat on the month at $748.7B and up 6.2% from a year earlier, with a 5.3% drop at gasoline stations holding back the total while the control group that feeds into GDP rose 0.7%; final December University of Michigan consumer sentiment was 56.4, up from 51.5 in November; Nike’s revenue fell 11% to $11.02B with EPS of $0.37 and Greater China revenue down 29%, the company reaffirmed its full-year outlook, and the shares fell about 6.5% on Friday.',
+      },
+      {
+        tag: '能源',
+        tagEn: 'Energy',
+        zh: 'WTI 1 月合约全周 +5.25% 收 $81.25，布伦特 2 月合约 +6.19% 收 $90.02，12 月 17 日至少 8 艘油轮在海湾遇袭，供应担忧重新盖过需求面。',
+        en: 'WTI’s January contract rose 5.25% on the week to settle at $81.25 and February Brent rose 6.19% to $90.02, after at least eight tankers were attacked in the Gulf on December 17 and supply worries again outweighed the demand side.',
+      },
+    ],
+  },
+  {
     id: '2026-12-14',
     rangeZh: '12/7–12/14',
     rangeEn: '12/7–12/14',
