@@ -3041,7 +3041,66 @@ const BATCH_2026_12_21: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-22 批次（水位线 2026-12-21）----------------
+   9 源全抓成功（HTTP 200）。新条目 9 条：阳光财经 1、视野环球财经 1、
+   NaNa说美股 1、Selina聊美股 2（同一场直播的两个条目）、
+   Money or Life 1、老王不只三分钟 3；Kova Substack（最新 12/17）、
+   投资TALK君（最新 12/8）、Kova YouTube（最新 12/14）无新内容。
+   入库 2 条观点。
+   未入库：阳光财经 1 条（今年暴涨板块明年是否继续，未点名板块、
+   为提问，简介为会员推广）；NaNa说美股 1 条（「埋头苦干」为口号，
+   无标的、倾向与期限）；Selina聊美股重复条目 1 条（与入库条目同题
+   同简介）；Money or Life 1 条（英伟达 GPU 租赁影响如何为提问，
+   简介为频道介绍，未给倾向与期限）；老王不只三分钟 3 条
+   （ABF/0050/启碁、低轨卫星、南亚还是台塑化均为提问，
+   未给本人明确结论与期限）。 */
+const BATCH_2026_12_22: SymbolViewGroup[] = [
+  {
+    symbol: 'SOX',
+    label: '费城半导体',
+    views: [
+      {
+        id: 'soxx-shiye-8',
+        blogger: '视野环球财经',
+        stance: 'bearish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '出口管制法案通过，芯片半导体再承压',
+        reason:
+          '他在 12 月 21 日盘后节目里把出口管制法案全票通过列为半导体再度承压的直接原因，节目点名 ASML、AMAT、LRCX、KLAC 与 TSM 等设备和代工环节。',
+        caveat:
+          '标题点名的是节目讨论对象，不等于对每只个股分别下了判断；简介为会员说明，没有给出支撑位、失效条件或法案影响的量化口径。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/21（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=eFeRihJKhGk',
+      },
+    ],
+  },
+  {
+    symbol: 'NET',
+    label: '网络安全',
+    views: [
+      {
+        id: 'net-selina-1',
+        blogger: 'Selina聊美股',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '网络安全被爆炒，她更关注 NET，但先分清真受益与涨预期',
+        reason:
+          '她在 12 月 21 日直播里拆 NET、PANW、CRWD 三家：AI 智能体越能干，企业越要管住它能访问和执行什么，攻击门槛也在降低；她更关注 NET 的流量与 API 安全，并把三家的催化、付费订单和估值摆在一起比较。',
+        caveat:
+          '「谁最先翻倍」在标题里仍是提问，简介没有给出买入结论、价位或放弃判断的具体触发信号；安全需求上升不等于安全公司一定能把预算变成订单。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/21（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=eEP5AAUc908',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-22', groups: BATCH_2026_12_22 },
   { date: '2026-12-21', groups: BATCH_2026_12_21 },
   { date: '2026-12-18', groups: BATCH_2026_12_18 },
   { date: '2026-12-17', groups: BATCH_2026_12_17 },
