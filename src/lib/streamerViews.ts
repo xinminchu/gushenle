@@ -3099,7 +3099,145 @@ const BATCH_2026_12_22: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-23 批次（水位线 2026-12-22）----------------
+   9 源全抓成功（HTTP 200）。新条目 10 条：Kova Substack 1（全文，
+   免费部分，持仓明细在付费墙后）、阳光财经 1、视野环球财经 1、
+   NaNa说美股 1、Selina聊美股 2、Money or Life 1、老王不只三分钟 3；
+   投资TALK君（最新 12/8）、Kova YouTube（最新 12/14）无新内容。
+   入库 6 条（1 个持仓变化 + 5 条观点）。
+   未入库：阳光财经 1 条（「市场如惊弓之鸟」为情绪比喻，无标的、
+   期限与理由，简介为会员推广）；NaNa说美股 1 条（节假日管理
+   精神病院为口号，无标的、倾向与期限）；Selina聊美股 MU 1 条
+   （85 亿大单被砸是错杀还是见顶为提问，简介为频道介绍）；
+   Money or Life 1 条（特斯拉是接盘侠还是十倍股为提问，简介为
+   频道介绍）；老王不只三分钟 3 条（「我要 RICH」为口号、
+   你问我答无题面信息、联发科/创意/世芯要买谁为提问，
+   未给本人明确结论与期限）。 */
+const BATCH_2026_12_23: SymbolViewGroup[] = [
+  {
+    symbol: 'QQQ',
+    label: '纳指100',
+    views: [
+      {
+        id: 'qqq-kova-pos-1',
+        blogger: 'Kova动量交易',
+        stance: 'neutral',
+        horizon: 'short',
+        kind: 'position',
+        headline: '已披露：结束两个月三倍做空，重新开始做多',
+        reason:
+          '他在 12 月 22 日交易报告里披露，10 月中到 11 月下旬一直用三倍反向工具做空纳指与半导体，11 月底一次做空尝试被止损打掉，现在重新转回做多一侧；他只对强势板块里的强势个股感兴趣，还要看到大盘连续跟进日。',
+        caveat:
+          '完整持仓在文章付费墙后，免费部分看不到具体买了什么、仓位多大；做多是方向披露，不等于已满仓，也不代表大盘已确认转强。',
+        source: 'Kova动量交易 Substack',
+        published: '12/22（交易报告）',
+        note: '原文：https://kovainvest.substack.com/p/dec-22th-trading-report-3',
+      },
+    ],
+  },
+  {
+    symbol: 'NTSK',
+    label: '网络安全',
+    views: [
+      {
+        id: 'ntsk-kova-1',
+        blogger: 'Kova动量交易',
+        stance: 'bullish',
+        horizon: 'long',
+        kind: 'view',
+        headline: '网络安全是强势板块，NTSK 是他点名的强势个股',
+        reason:
+          '他两周前就把整个网络安全板块的自家评分打到 90 分以上，这次点名 Netskope：季度收入增长 27%、新增订阅收入创纪录，AI 安全是新增生意且按使用量收费，老客户平均多花 14%；行业整合下，不想被大厂绑定的客户可能转向独立厂商。',
+        caveat:
+          '他自己也指出，公司只把全年收入预期上调约 1%，这次大涨主要涨的是估值倍数；对手被 CrowdStrike 收购后也会变强。免费部分未披露他是否已买入及仓位。',
+        source: 'Kova动量交易 Substack',
+        published: '12/22（交易报告）',
+        note: '原文：https://kovainvest.substack.com/p/dec-22th-trading-report-3',
+      },
+    ],
+  },
+  {
+    symbol: 'S',
+    label: '网络安全',
+    views: [
+      {
+        id: 's-kova-1',
+        blogger: 'Kova动量交易',
+        stance: 'bullish',
+        horizon: 'long',
+        kind: 'view',
+        headline: 'SentinelOne 列入他感兴趣的网络安全个股',
+        reason:
+          '他在同一篇报告里把 SentinelOne 列进感兴趣名单：终端自动拦截契合 AI 让攻击变快的环境，订阅模式可向云安全、数据分析与 AI 安全加购，上季度年度订阅收入增长 21%，其中 AI 安全增速最快。',
+        caveat:
+          '免费部分对这只只给了业务与增速描述，没有估值、价位或是否已买入的披露，证据比同篇 NTSK 薄一层。',
+        source: 'Kova动量交易 Substack',
+        published: '12/22（交易报告）',
+        note: '原文：https://kovainvest.substack.com/p/dec-22th-trading-report-3',
+      },
+    ],
+  },
+  {
+    symbol: 'NVDA',
+    label: 'AI芯片',
+    views: [
+      {
+        id: 'nvda-shiye-2',
+        blogger: '视野环球财经',
+        stance: 'bearish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '标普下调 NVDA 信用评级，家庭抄底现金也不多',
+        reason:
+          '他在 12 月 22 日盘后节目里把标普下调英伟达信用评级列为头条，同题还指出美国家庭手里可用于抄底的现金不多，节目另点名 INTC、AVGO、AMZN 并更新 CTA 仓位观察。',
+        caveat:
+          '标题是事件陈述，没有给出评级下调的幅度与理由、价位或失效条件；INTC、AVGO、AMZN 只是同题点名，不等于分别下了判断。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/22（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=vdzxXEctjqA',
+      },
+      {
+        id: 'nvda-selina-6',
+        blogger: 'Selina聊美股',
+        stance: 'bearish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '出口管制再收紧，AI 硬件继续承压',
+        reason:
+          '她在 12 月 22 日直播里把科技股再度抛售归因于出口管制法案通过、AI 芯片出口限制进一步收紧，点名 NVDA、AMD 等 AI 硬件股承压，并把纳指是否跌到 24300 点列为观察问题。',
+        caveat:
+          '24300 是她提出的问题不是结论；简介没有给出 NVDA 的价位、止跌确认信号或放弃看空的触发条件。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/22（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=6xT86NJRbYU',
+      },
+    ],
+  },
+  {
+    symbol: 'MP',
+    label: '稀土',
+    views: [
+      {
+        id: 'mp-selina-1',
+        blogger: 'Selina聊美股',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: 'MP 受益于稀土反制逆势走强，但先分清事件驱动还是新主线',
+        reason:
+          '她在同一场直播里指出，中国商务部释放反制信号后市场开始交易稀土供应链风险，MP Materials 在科技股抛售中逆势走强，是她当期重点拆解的稀土标的。',
+        caveat:
+          '这轮上涨是短期事件驱动还是新一轮交易主线，她在简介里仍是提问，没有给出买入结论、价位或判断失效的具体信号。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/22（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=6xT86NJRbYU',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-23', groups: BATCH_2026_12_23 },
   { date: '2026-12-22', groups: BATCH_2026_12_22 },
   { date: '2026-12-21', groups: BATCH_2026_12_21 },
   { date: '2026-12-18', groups: BATCH_2026_12_18 },
