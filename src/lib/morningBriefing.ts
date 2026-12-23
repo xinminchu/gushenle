@@ -2509,6 +2509,29 @@ const BATCH_2026_12_18: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_23: MorningBriefing = {
+  date: '2026-12-23',
+  overnight: [
+    { text: '周二美股四连涨终结：标普 500 跌 0.42% 收 7,318.07 点，纳指跌 1.08% 收 24,745.98 点，道指跌 0.04% 收 49,781.23 点，费城半导体指数跌 4.57%。', source: '收盘复盘（多源一致）', url: 'https://www.barchart.com/story/news/9401730/how-major-us-stock-indexes-fared-tuesday-12-22-2026' },
+    { text: '特朗普周二未明确支持国会已通过的对华先进 AI 芯片出口管制法案，称该法案可能损害美国芯片业。', source: 'Reuters', url: 'https://www.reuters.com/world/china/global-markets-global-markets-2026-12-23/' },
+    { text: '特朗普称无对伊朗采取新军事行动的计划，油价周三盘前回落，此前周二因中东能源设施与油轮遇袭消息涨超 3%。', source: 'Reuters', url: 'https://www.reuters.com/business/energy/oil-prices-fall-slightly-after-trump-says-no-iran-attack-plan-2026-12-23/' },
+  ],
+  premarket: [
+    { text: '盘前期货小幅走高：美东 05:27 道指期货约 +0.32%、标普 500 期货约 +0.12%、纳指 100 期货约 +0.04%。', source: 'Reuters 盘前（多源一致）', url: 'https://ndaq.com/morning-brief-wednesday-december-23-2026/' },
+    { text: 'WTI 原油盘前跌约 3% 至 82 美元附近，Brent 原油跌约 3.5% 至 91 美元附近。', source: 'AP / Reuters 盘前', url: 'https://theretest.com/brief/2026-12-23-morning' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30（中部 07:30）公布 11 月 PCE 物价指数、个人收入与支出、三季度 GDP 第三次估值、11 月耐用品订单与上周初请失业金人数（因假期提前一天）。', source: 'BEA / 经济日历（多源一致）', url: 'https://www.xtb.com/int/market-analysis/news-and-research/economic-calendar-us-pce-inflation-and-gdp-in-focus' },
+    { text: '今日美东 10:00（中部 09:00）公布 11 月新屋销售，美东 10:30（中部 09:30）公布 EIA 周度原油库存。', source: '经济日历（多源一致）', url: 'https://marketsplainly.com/dow-futures-rise-oil-falls-trump-iran-pce-inflation-gdp-today-2026-12-23/' },
+    { text: '今日无标普 500 或纳指 100 成分股确认发布财报。', source: '财报日历', url: 'https://alertsify.com/blog/daily-briefing-2026-12-23' },
+    { text: '明日（12-24）美股提前收盘：美东 13:00（中部 12:00）收市；周五（12-25）圣诞节休市。', source: 'NYSE / 交易所日历', url: 'https://theretest.com/brief/2026-12-23-morning' },
+  ],
+  sentiment: [
+    { text: 'QQQ 周二（2026-12-22）收 669.19 美元（-1.30%），低于 50 日线（675.13 美元）与 200 日线（687.84 美元）。', source: '站内生产 API / Nasdaq 日线（多源复核一致）' },
+    { text: 'VIX 周二收 17.35，涨 2.06%，为五连跌后首次上涨。', source: '收盘复盘（多源一致）', url: 'https://deanfi.com/insights/marketpulse/2026-12-22/' },
+  ],
+};
+
 const BATCH_2026_12_22: MorningBriefing = {
   date: '2026-12-22',
   overnight: [
@@ -2554,6 +2577,7 @@ const BATCH_2026_12_21: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_23,
   BATCH_2026_12_22,
   BATCH_2026_12_21,
   BATCH_2026_12_18,
