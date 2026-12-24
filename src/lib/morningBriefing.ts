@@ -2509,6 +2509,28 @@ const BATCH_2026_12_18: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_24: MorningBriefing = {
+  date: '2026-12-24',
+  overnight: [
+    { text: '周三美股上涨：标普 500 涨 0.82% 收 7,378.44 点，纳指涨 1.14% 收 25,028.96 点，道指涨 0.65% 收 50,106.46 点、重回 50,000 点上方。', source: '收盘复盘（多源一致）', url: 'https://portfolio-terminal.com/markets/stock-market-close/december-23-2026' },
+    { text: '中美贸易休战延长六个月至 2027 年 7 月 10 日，美方周三宣布，中国商务部周四确认。', source: 'AP / CNN', url: 'https://www.wvlt.tv:443/2026/12/23/us-china-agree-extend-trade-truce-6-months/' },
+    { text: 'BEA 周三公布 11 月核心 PCE 物价指数同比涨 3.4%、高于预期 3.3%，三季度 GDP 第三次估值为增长 4.3%、与上次估值相同。', source: 'BEA（多源转述）', url: 'https://admiralmarkets.com/analytics/traders-blog/us-pce-inflation-november-2026-result' },
+  ],
+  premarket: [
+    { text: '盘前期货走高：美东 05:11 道指期货约 +0.30%、标普 500 期货约 +0.22%、纳指 100 期货约 +0.30%。', source: 'Reuters 盘前', url: 'https://ndaq.com/morning-brief-thursday-december-24-2026/' },
+    { text: 'Nvidia 盘前跌约 0.3% 至 140.43 美元附近（美东 05:47），周三该股涨约 4.4%。', source: '盘前报价汇总', url: 'https://ndaq.com/morning-brief-thursday-december-24-2026/' },
+  ],
+  calendar: [
+    { text: '今日平安夜美股提前收盘：美东 13:00（中部 12:00）收市，债市美东 14:00 收市；明日（12-25）圣诞节休市，周一（12-28）恢复交易。', source: 'NYSE / Nasdaq 交易所日历', url: 'https://www.tradingview.com/news/cnbctv:03f36ccf8094b:0/' },
+    { text: '今日无重要美国宏观数据公布（上周初请失业金已提前至周三公布），无美联储官员讲话安排。', source: '经济日历汇总', url: 'https://marketsplainly.com/stock-market-today-christmas-eve-china-confirms-truce-santa-rally-window-2026-12-24/' },
+    { text: '今日无标普 500 成分股确认发布财报。', source: '财报日历', url: 'https://quant500.com/earnings-this-week' },
+  ],
+  sentiment: [
+    { text: 'QQQ 周三（2026-12-23）收 677.26 美元（+1.21%），站上 50 日线（673.80 美元），低于 200 日线（688.19 美元）。', source: '站内生产 API / Nasdaq 日线（多源复核一致）' },
+    { text: 'VIX 周三收 15.68，跌 9.63%。', source: '收盘复盘（多源一致）', url: 'https://ryzm.app/articles/us-close-december-23-2026' },
+  ],
+};
+
 const BATCH_2026_12_23: MorningBriefing = {
   date: '2026-12-23',
   overnight: [
@@ -2577,6 +2599,7 @@ const BATCH_2026_12_21: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_24,
   BATCH_2026_12_23,
   BATCH_2026_12_22,
   BATCH_2026_12_21,
