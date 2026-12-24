@@ -3236,7 +3236,80 @@ const BATCH_2026_12_23: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-24 批次（水位线 2026-12-23）----------------
+   9 源全抓成功（HTTP 200）。新条目 8 条：阳光财经 1、视野环球财经 1、
+   NaNa说美股 1、Selina聊美股 1、Kova YouTube 2、老王不只三分钟 2；
+   Kova Substack（最新 12/22，已入库）、投资TALK君（最新 12/8）、
+   Money or Life（最新 12/23 凌晨，已在昨日批评估）无新内容。
+   入库 3 条观点。
+   未入库：阳光财经 1 条（「AI负责卷，人负责睡」为口号，无标的、
+   倾向与期限，简介为会员推广）；NaNa说美股 1 条（「一路山歌向山顶爬」
+   为口号，无标的与期限）；Kova YouTube 2 条（同日两场直播，标题只有
+   日期、简介只有链接，无标的与倾向）；老王不只三分钟 2 条
+   （IC 设计被下修、南电/景硕/台燿跌什么均为提问，简介为会员说明与
+   标签，未给本人明确结论与期限）。 */
+const BATCH_2026_12_24: SymbolViewGroup[] = [
+  {
+    symbol: 'SPX',
+    label: '大盘',
+    views: [
+      {
+        id: 'spx-shiye-8',
+        blogger: '视野环球财经',
+        stance: 'bullish',
+        horizon: 'short',
+        kind: 'view',
+        headline: '圣诞行情周期正式开启，CTA 小突破助买',
+        reason:
+          '他在 12 月 23 日盘后节目里把年末圣诞行情定性为周期正式开启，理由是 CTA 出现小突破、形成助买力量，并披露自己计划内要加仓一只（标题未点名）。',
+        caveat:
+          '标题没有给出突破的点位、失效条件，也没点名要加仓哪只，简介为会员说明；这是短期节奏判断，不等于长期转多。据标题提炼，未看正片。',
+        source: '视野环球财经',
+        published: '12/23（美东盘后视频）',
+        note: '原片：https://www.youtube.com/watch?v=Y03b4IQbPWs',
+      },
+      {
+        id: 'spx-selina-3',
+        blogger: 'Selina聊美股',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '美股三大隐患：出口监管、数据中心兑现、智能体冲击旧商业模式',
+        reason:
+          '她在 12 月 23 日直播里把当前风险拆成三条：AI 芯片出口监管趋严、数据中心建设与资本支出能否兑现不确定、AI 智能体加速进化冲击传统行业商业模式，市场因此震荡、科技股分化。',
+        caveat:
+          '简介没有给出指数点位、止跌确认信号或放弃谨慎的触发条件；她同时认为有一条投资主线没有改变（见同批 OKTA），不是全面看空。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/23（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=qoMhL9eVrNg',
+      },
+    ],
+  },
+  {
+    symbol: 'OKTA',
+    label: '身份认证',
+    views: [
+      {
+        id: 'okta-selina-1',
+        blogger: 'Selina聊美股',
+        stance: 'bullish',
+        horizon: 'long',
+        kind: 'view',
+        headline: '大盘有隐患，OKTA 反而受益：身份与权限管理成智能体落地瓶颈',
+        reason:
+          '她在同一场直播里指出，随着 Anthropic 与 OpenAI 的大模型能力提升，身份认证、权限管理和网络安全正在成为 AI 规模化落地的重要瓶颈，OKTA 是她点名反而受益的标的，并与 NET、PANW、CRWD 一起拆解受益逻辑。',
+        caveat:
+          '简介没有给出 OKTA 的估值、价位、付费订单证据或判断失效信号；「下一轮投资主线」是方向判断，安全需求上升不等于订单一定落到这家。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/23（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=qoMhL9eVrNg',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-24', groups: BATCH_2026_12_24 },
   { date: '2026-12-23', groups: BATCH_2026_12_23 },
   { date: '2026-12-22', groups: BATCH_2026_12_22 },
   { date: '2026-12-21', groups: BATCH_2026_12_21 },
