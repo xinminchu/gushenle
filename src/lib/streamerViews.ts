@@ -3308,7 +3308,43 @@ const BATCH_2026_12_24: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-25 批次（水位线 2026-12-24）----------------
+   9 源全抓成功（HTTP 200）。新条目 4 条：阳光财经 1、Selina聊美股 1、
+   Kova YouTube 1、老王不只三分钟 1；Kova Substack（最新 12/23 GMT，
+   已入库）、视野环球财经、NaNa说美股、投资TALK君、Money or Life
+   无水位线之后的新条目。
+   入库 1 条观点（Selina 12/24 直播，OKTA 主线延续昨日判断）。
+   未入库：阳光财经 1 条（「2027必买ETF」标题未点名任何 ETF，
+   简介为会员与券商推广，无标的可落）；Kova YouTube 1 条
+   （12/24 直播标题只有日期与圣诞快乐，简介只有链接）；
+   老王不只三分钟 1 条（跌 40% 硬扛为泛风险教育短片，
+   未点名标的、未给期限）。 */
+const BATCH_2026_12_25: SymbolViewGroup[] = [
+  {
+    symbol: 'OKTA',
+    label: '身份认证',
+    views: [
+      {
+        id: 'okta-selina-2',
+        blogger: 'Selina聊美股',
+        stance: 'bullish',
+        horizon: 'long',
+        kind: 'view',
+        headline: '节后提前布局两条主线，OKTA 仍在名单上',
+        reason:
+          '她在 12 月 24 日直播里把节后方向收窄到网络安全与 AI 应用两条线：智能体走进企业流程后，身份识别、权限管理和安全治理会变成绕不开的一环，OKTA 是她点名看机会的身份管理标的；另一条线是 AI 应用与物理 AI。',
+        caveat:
+          '这是昨日同一判断的延续，不是新证据；简介仍未给出 OKTA 的估值、价位、订单证据或判断失效信号，「提前布局」是方向表态，不等于节后一定走强。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/24（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=oUiR6OXTX-I',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-25', groups: BATCH_2026_12_25 },
   { date: '2026-12-24', groups: BATCH_2026_12_24 },
   { date: '2026-12-23', groups: BATCH_2026_12_23 },
   { date: '2026-12-22', groups: BATCH_2026_12_22 },
