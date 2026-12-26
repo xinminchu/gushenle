@@ -369,6 +369,19 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
     setOps((prev) => prev.map((o, idx) => (idx === i ? { ...o, checked: !o.checked } : o)));
   };
 
+  /**
+   * 逐笔可改（2026-12-26）：识别错的字段直接在预览表里改，不用整批重来。
+   * 铁律：只改字段，seq（截图自上而下的顺序）绝不动——同日先后靠它。
+   * 改过字段的笔不再算「已存在」（与流水里那笔已不是同一笔），去重标记清掉。
+   */
+  const editOp = (i: number, patch: Partial<ScannedOp>) => {
+    setOps((prev) =>
+      prev.map((o, idx) =>
+        idx === i ? { ...o, ...patch, dup: false, dupUnsynced: false, dupOpId: undefined, checked: true } : o,
+      ),
+    );
+  };
+
   /** 保存一张余额快照，并立刻拿它跟账面现金核对一次 */
   const saveOneSnapshot = (i: number) => {
     const s = snaps[i];
@@ -415,6 +428,23 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
   };
 
   const confirmImport = () => {
+    const bad = ops.find(
+      (o) =>
+        o.checked &&
+        (!o.dup || o.dupUnsynced) &&
+        (!/^\d{4}-\d{2}-\d{2}$/.test(o.date) || !o.symbol.trim() || !(o.qty > 0) || !(o.price > 0)),
+    );
+    if (bad) {
+      setError(
+        tx(
+          lang,
+          `One row is incomplete (${bad.symbol || '?'} ${bad.date}) — fix date/symbol/qty/price or uncheck it.`,
+          `有一行没填完整（${bad.symbol || '?'} ${bad.date}）——把日期/代码/股数/价格补好，或取消勾选。`,
+        ),
+      );
+      return;
+    }
+    setError('');
     // 按真实先后同步：截图自上而下是最新→最旧，识别顺序 seq 就是时间顺序的
     // 倒序；同日多笔只有 seq 能分先后，只按日期排会把同日买卖顺序弄乱
     // （2026-12-02 Sam 指出这是明显 bug：SKHY/ORCL/GLW/COHR 卖出扑空、
@@ -735,6 +765,43 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
               )}
             </p>
           )}
+          <p className="text-[11px] text-slate-500 leading-relaxed">
+            {tx(
+              lang,
+              'Fields are editable per row; row order (screenshot top = newest) is kept for same-day sequence.',
+              '每行字段可直接改；行序（截图自上而下最新在上）保留，同日先后靠它。',
+            )}
+          </p>
+          {(() => {
+            // 幽灵预警：卖出标的既不在持仓、本批也没有对应买入——导入后可能对不上账
+            const held = new Set(loadPositions().map((x) => x.symbol.toUpperCase()));
+            const batchBuys = new Set(
+              ops.filter((o) => o.checked && o.action === 'buy').map((o) => o.symbol.toUpperCase()),
+            );
+            const ghost = [
+              ...new Set(
+                ops
+                  .filter(
+                    (o) =>
+                      o.checked &&
+                      o.action === 'sell' &&
+                      !held.has(o.symbol.toUpperCase()) &&
+                      !batchBuys.has(o.symbol.toUpperCase()),
+                  )
+                  .map((o) => o.symbol.toUpperCase()),
+              ),
+            ];
+            return ghost.length > 0 ? (
+              <p className="text-[11px] text-amber-300 leading-relaxed">
+                ⚠️{' '}
+                {tx(
+                  lang,
+                  `Ghost warning: sells of ${ghost.join(', ')} have no holding and no buy in this batch — the journal may be missing earlier buys.`,
+                  `幽灵预警：${ghost.join('、')} 的卖出既不在持仓、本批也没有对应买入——流水可能缺更早的买入，导入后账会对不齐。`,
+                )}
+              </p>
+            ) : null;
+          })()}
           <div className="max-h-64 overflow-y-auto rounded-lg border border-slate-800">
             <table className="w-full text-[11px]">
               <thead className="sticky top-0 bg-slate-800">
@@ -764,22 +831,59 @@ export default function ScreenshotImport({ onImported }: { onImported: () => voi
                         className="w-3.5 h-3.5 accent-emerald-500"
                       />
                     </td>
-                    <td className="py-1.5 px-1 text-slate-300 tabular-nums whitespace-nowrap">{o.date.slice(5)}</td>
-                    <td className="py-1.5 px-1 text-slate-100 font-semibold whitespace-nowrap">{o.symbol}</td>
-                    <td className={`py-1.5 px-1 ${o.action === 'buy' ? 'text-rose-300' : 'text-emerald-300'}`}>
-                      {o.action === 'buy' ? tx(lang, 'Buy', '买入') : tx(lang, 'Sell', '卖出')}
+                    {/* 逐笔可改：字段可编辑，seq 顺序不动（同日先后靠它） */}
+                    <td className="py-1 px-0.5">
+                      <input
+                        type="date"
+                        value={o.date}
+                        onChange={(e) => editOp(i, { date: e.target.value })}
+                        className="w-[7.2rem] bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-slate-300 tabular-nums"
+                      />
+                    </td>
+                    <td className="py-1 px-0.5">
+                      <input
+                        value={o.symbol}
+                        onChange={(e) => editOp(i, { symbol: e.target.value.toUpperCase() })}
+                        className="w-16 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-slate-100 font-semibold uppercase"
+                      />
+                    </td>
+                    <td className="py-1 px-0.5 whitespace-nowrap">
+                      <select
+                        value={o.action}
+                        onChange={(e) => editOp(i, { action: e.target.value as 'buy' | 'sell' })}
+                        className={`bg-slate-900 border border-slate-700 rounded px-1 py-0.5 ${o.action === 'buy' ? 'text-rose-300' : 'text-emerald-300'}`}
+                      >
+                        <option value="buy">{tx(lang, 'Buy', '买入')}</option>
+                        <option value="sell">{tx(lang, 'Sell', '卖出')}</option>
+                      </select>
                       {o.dup && (
                         <span className="text-slate-500"> · {tx(lang, 'dup', '已存在')}</span>
                       )}
                       {o.dupUnsynced && (
                         <span className="text-amber-300">
                           {' '}
-                          · {tx(lang, 'not synced to holdings', '未同步到持仓')}
+                          · {tx(lang, 'not synced', '未同步')}
                         </span>
                       )}
                     </td>
-                    <td className="py-1.5 px-1 text-right text-slate-300 tabular-nums whitespace-nowrap">{o.qty}</td>
-                    <td className="py-1.5 px-1 text-right text-slate-300 tabular-nums whitespace-nowrap">${o.price}</td>
+                    <td className="py-1 px-0.5">
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        value={o.qty}
+                        onChange={(e) => editOp(i, { qty: parseFloat(e.target.value) || 0 })}
+                        className="w-14 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-right text-slate-300 tabular-nums"
+                      />
+                    </td>
+                    <td className="py-1 px-0.5">
+                      <input
+                        type="number"
+                        inputMode="decimal"
+                        value={o.price}
+                        onChange={(e) => editOp(i, { price: parseFloat(e.target.value) || 0 })}
+                        className="w-20 bg-slate-900 border border-slate-700 rounded px-1 py-0.5 text-right text-slate-300 tabular-nums"
+                      />
+                    </td>
                   </tr>
                 ))}
               </tbody>

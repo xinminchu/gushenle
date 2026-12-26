@@ -12,6 +12,7 @@ import FunTab from '../components/tabs/FunTab';
 
 // 导入谷峰律动看板组件
 import RhythmDashboard from '@/components/RhythmDashboard';
+import LoopbackCard from '@/components/LoopbackCard';
 import TradingSayings from '@/components/TradingSayings';
 import MarketRegime from '@/components/MarketRegime';
 import AppHeader from '@/components/AppHeader';
@@ -84,6 +85,16 @@ function HomeInner() {
       <div className="w-full">
         {activeTab === 'today' && (
           <section className="p-4 max-w-md mx-auto">
+            {/* 接回路：我的变化 + 待处理 + 记一笔，打开即见（2026-12-26） */}
+            <div className="mb-4">
+              <LoopbackCard
+                onGoMemory={() => {
+                  setActiveTab('memory');
+                  setTimeout(() => window.scrollTo({ top: 0 }), 80);
+                }}
+                onGoPortfolio={() => setActiveTab('portfolio')}
+              />
+            </div>
             <div className="mb-4">
               <MarketRegime />
             </div>
