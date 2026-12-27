@@ -116,20 +116,20 @@ function buildZenHoldings(symbol: string, price: number | null, lang: Lang = 'zh
         kind: 'holding',
         shares: pos.shares,
         avgCost: pos.avgCost,
-        advice: tx(lang, `You hold ${pos.shares} shares at ${fmtMoney(symbol, pos.avgCost)} — it's running hot, no rush to act. Consider taking some profit in batches?`, `你手里有 ${pos.shares} 股，成本 ${fmtMoney(symbol, pos.avgCost)}——涨这么猛，先别急着动手，看看要不要分批止盈？`),
+        advice: tx(lang, `You hold ${pos.shares} shares at ${fmtMoney(symbol, pos.avgCost)} — the current state is running too hot.`, `你手里有 ${pos.shares} 股，成本 ${fmtMoney(symbol, pos.avgCost)}——当前状态是涨太猛了。`),
       };
     }
     const pnl = (price - pos.avgCost) * pos.shares;
     const pnlPct = pos.avgCost > 0 ? ((price - pos.avgCost) / pos.avgCost) * 100 : 0;
     let advice: string;
     if (pnlPct >= 20) {
-      advice = tx(lang, `Up ${pnlPct.toFixed(0)}% already — chasers are buying the top right now. Sell a slice and pocket some profit?`, `已经赚了 ${pnlPct.toFixed(0)}%，涨这么猛，追高的人正在接盘——要不要先卖一部分，把利润装进口袋？`);
+      advice = tx(lang, `You are up ${pnlPct.toFixed(0)}% on this holding, and the current state is running too hot.`, `这笔持仓已经浮盈 ${pnlPct.toFixed(0)}%，当前状态是涨太猛了。`);
     } else if (pnlPct >= 0) {
-      advice = tx(lang, `Up a modest ${pnlPct.toFixed(1)}% — this kind of run makes hands shaky. Consider taking profit in batches: in for the upside, calm on the downside.`, `小赚 ${pnlPct.toFixed(1)}%，现在这个涨法拿着容易心态飘——可以考虑分批止盈，涨也有份、跌也不慌。`);
+      advice = tx(lang, `You are up ${pnlPct.toFixed(1)}% on this holding, and the current state is running too hot.`, `这笔持仓浮盈 ${pnlPct.toFixed(1)}%，当前状态是涨太猛了。`);
     } else if (pnlPct >= -10) {
-      advice = tx(lang, `Still down ${Math.abs(pnlPct).toFixed(1)}% — this rally is a good chance to get closer to breakeven. Trim a bit while it's hot?`, `还亏 ${Math.abs(pnlPct).toFixed(1)}%，这波大涨是回本的好机会——要不要趁热减点仓？`);
+      advice = tx(lang, `You are still down ${Math.abs(pnlPct).toFixed(1)}% on this holding, and the current state is running too hot.`, `这笔持仓还浮亏 ${Math.abs(pnlPct).toFixed(1)}%，当前状态是涨太猛了。`);
     } else {
-      advice = tx(lang, `Still underwater ${Math.abs(pnlPct).toFixed(1)}% — rallies like this are rare windows to cut losses. Don't wait for it to round-trip; sell a slice?`, `还套着 ${Math.abs(pnlPct).toFixed(1)}%，反弹是难得的减亏窗口——别等涨回去又舍不得，分批走一点？`);
+      advice = tx(lang, `You are still down ${Math.abs(pnlPct).toFixed(1)}% on this holding, and the current state is running too hot.`, `这笔持仓还浮亏 ${Math.abs(pnlPct).toFixed(1)}%，当前状态是涨太猛了。`);
     }
     return { kind: 'holding', shares: pos.shares, avgCost: pos.avgCost, price, pnl, pnlPct, advice };
   }
@@ -140,14 +140,14 @@ function buildZenHoldings(symbol: string, price: number | null, lang: Lang = 'zh
       .join('、');
     return {
       kind: 'other',
-      advice: tx(lang, `You don't hold ${symbol} yet. Chasing it now means holding the bag for someone else — if you really like it, wait for it to cool down.`, `你手里还没有 ${symbol}。涨成这样现在追进去，容易替别人站岗——真看好它，等它冷静下来再建仓也不迟。`),
+      advice: tx(lang, `You don't hold ${symbol}. Its current state is running too hot.`, `你手里还没有 ${symbol}，它当前的状态是涨太猛了。`),
       heldSummary,
     };
   }
   return {
     kind: 'none',
     advice:
-      tx(lang, "I don't know your positions yet — add them in Positions, and next time I'll tell you straight whether to hold or sell, no empty talk.", '我还不知道你手里有啥——去持仓页把持仓加上吧，有的话快去添加，好让我下次直接告诉你这只该卖该留，而不是说空话。'),
+      tx(lang, "I don't know your positions yet — add them in Positions and this card can show your cost alongside the current state.", '我还不知道你手里有啥——去持仓页把持仓加上，这里就能把你的成本和当前状态放在一起看。'),
   };
 }
 
@@ -908,8 +908,8 @@ export default function RhythmDashboard({
                 <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
                   {tx(
                     lang,
-                    `Markers are drawn looking back at history: red ▼ Top = that day was running too hot, green ▲ Bottom = that day was oversold. This view has ${tops.length} top / ${bots.length} bottom; the latest was a ${last.kind === 'top' ? 'top' : 'bottom'} on ${lastDate}. History, not a forecast — buying and selling is your call.`,
-                    `图上的记号是回头看历史标的：红▼「顶」是那天涨太猛了，绿▲「底」是那天跌过头了。这段时间出过 ${tops.length} 次见顶、${bots.length} 次见底，最近一次是 ${lastDate} 的${last.kind === 'top' ? '见顶' : '见底'}。标的是历史，不是预言，买卖自己定。`,
+                    `Markers are drawn looking back at history: red ▼ = that day ran too hot, green ▲ = that day fell too far. This view has ${tops.length} ran-too-hot days and ${bots.length} fell-too-far days; the latest was ${last.kind === 'top' ? 'a ran-too-hot day' : 'a fell-too-far day'} on ${lastDate}. These mark past states, not a forecast — buying and selling is your call.`,
+                    `图上的记号是回头看历史标的：红▼是那天涨太猛了，绿▲是那天跌过头了。这段时间出过 ${tops.length} 次涨太猛、${bots.length} 次跌过头，最近一次是 ${lastDate} 的${last.kind === 'top' ? '涨太猛' : '跌过头'}。标的是历史状态，不是预言，买卖自己定。`,
                   )}
                 </p>
               );
@@ -1083,7 +1083,7 @@ export default function RhythmDashboard({
             {showTierInfo && judgment && (
               <div className="mb-3 text-[11px] text-slate-400 leading-relaxed bg-slate-800/60 border border-slate-700/60 rounded-lg px-3 py-2">
                 {judgment.thresholds.tier === 'high'
-                  ? tx(lang, 'High-vol mode: this stock has been swinging hard (avg daily move > 3%), so the overheated/oversold bars are set tighter (85/15) to avoid signal spam.', '高波模式：这只股票最近波动大（日均涨跌超 3%），"涨太猛了 / 跌过头了"的门槛收得更紧（85/15 分），免得信号泛滥。'): tx(lang, 'Steady mode: recent swings are mild, so the overheated/oversold bars use the standard 80/20.', '稳健模式：这只股票最近波动温和，"涨太猛了 / 跌过头了"用常规门槛（80/20 分）。')}
+                  ? tx(lang, 'High-vol mode: this stock has been swinging hard (avg daily move > 3%), so the overheated/oversold bars are set tighter (85/15) to avoid signal spam.', '高波模式：这只股票最近波动大（日均涨跌超 3%），"涨太猛了 / 跌过头了"的门槛收得更紧（85/15 分），免得极端状态出现得太频繁。'): tx(lang, 'Steady mode: recent swings are mild, so the overheated/oversold bars use the standard 80/20.', '稳健模式：这只股票最近波动温和，"涨太猛了 / 跌过头了"用常规门槛（80/20 分）。')}
               </div>
             )}
             <div
@@ -1126,12 +1126,12 @@ export default function RhythmDashboard({
                   <div className="text-[10px] text-slate-400">{judgment.status}</div>
                   {conviction === 'weak' && (
                     <div className="mt-0.5 inline-block text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                      {tx(lang, 'Weak signal', '弱信号')}
+                      {tx(lang, 'Weak reading', '读数偏弱')}
                     </div>
                   )}
                   {conviction === 'none' && (
                     <div className="mt-0.5 inline-block text-[9px] px-1.5 py-0.5 rounded-full bg-slate-700/60 text-slate-400 border border-slate-600/50">
-                      {tx(lang, 'No clear signal', '无明确信号')}
+                      {tx(lang, 'No clear extreme', '无明确极端状态')}
                     </div>
                   )}
                   <div className="mt-1 flex justify-end" title={tx(lang, 'Score trend, last 10 days', '近10天分数走势')}>
@@ -1148,6 +1148,9 @@ export default function RhythmDashboard({
                   {judgment.statusDetail}
                 </div>
               )}
+              <div className="mt-1 text-[10px] text-slate-500 leading-relaxed">
+                {tx(lang, 'The rhythm score combines position, trend, and speed. It is not a probability of a top or a bottom.', '律动分是位置、趋势、速度的合成量，不是见底或见顶的概率。')}
+              </div>
               {/* 📉 历史分位一句话：今日大跌时给一行历史对照（base rate，非预测） */}
               <DrawdownHistoryLine symbol={symbol} dayPct={data.dayChangePct} />
 
@@ -1266,7 +1269,7 @@ export default function RhythmDashboard({
                 {/* 2. 信号可信度：这个判断在该标的上过去准不准 */}
                 {signalStats && (
                   <div className="text-[11px] leading-relaxed">
-                    <span className="text-slate-500">{tx(lang, '📊 Signal track record: ', '📊 信号可信度：')}</span>
+                    <span className="text-slate-500">{tx(lang, '📊 Past extreme states: ', '📊 过去极端状态之后：')}</span>
                     <span className="text-slate-300">
                       {tx(lang, `"${judgment.status}" on ${symbol}: ${signalStats.total} past occurrences`, `“${judgment.status}”在 ${symbol} 过去出现 ${signalStats.total} 次`)}
                       {signalStats.accuracy != null ? (
@@ -1334,7 +1337,7 @@ export default function RhythmDashboard({
                             <span className="text-slate-500">（{counselLevels.above.label}）</span>
                             {isDown
                               ? tx(lang, ' — reclaim it and the slide may ease', '——站上则跌势可能缓和')
-                              : tx(lang, ' — approaching it, chasing gets riskier', '——接近则追高风险加大')}
+                              : tx(lang, ' — approaching it', '——正在接近')}
                           </span>
                         </div>
                       )}
@@ -1355,8 +1358,8 @@ export default function RhythmDashboard({
                 {conviction !== 'strong' && (
                   <div className="text-[11px] leading-relaxed text-amber-300/90">
                     {conviction === 'weak'
-                      ? tx(lang, `⚠️ Weak signal (${judgment.score} pts) — don't treat it as a buy/sell call`, `⚠️ 当前是弱信号（${judgment.score} 分），别当成抄底/逃顶依据`)
-                      : tx(lang, `⚠️ No clear signal (${judgment.score} pts) — sitting out is also a position`, `⚠️ 当前没有明确信号（${judgment.score} 分），中场休息也是一种操作`)}
+                      ? tx(lang, `⚠️ Weak reading (${judgment.score} pts) — a state description, not a buy/sell call`, `⚠️ 当前读数偏弱（${judgment.score} 分），只是状态描述，不是买卖依据`)
+                      : tx(lang, `⚠️ No clear extreme state (${judgment.score} pts)`, `⚠️ 当前没有明确的极端状态（${judgment.score} 分）`)}
                   </div>
                 )}
                 {/* 6. 探市全家桶 P0：内部人动向（SEC Form 4 公开事实，有数据才显示） */}
@@ -1525,7 +1528,7 @@ export default function RhythmDashboard({
             <h3 className="text-lg font-bold text-slate-100">{tx(lang, 'Too hot — take a breather?', '涨太猛了，先缓一缓？')}</h3>
             <p className="text-sm text-slate-300">
               <span className="font-semibold text-amber-400">{symbol}</span>{' '}
-              {tx(lang, `It's been running hot (rhythm ${judgment.score}) — take a deep breath before deciding?`, `这几天涨得有点猛（律动 ${judgment.score} 分），要不要先深呼吸一下再决定？`)}
+              {tx(lang, `It's been running hot (rhythm ${judgment.score}).`, `这几天涨得有点猛（律动 ${judgment.score} 分）。`)}
             </p>
             {zenHoldings && (
               <div className="bg-slate-900/60 p-3 rounded-lg text-xs text-slate-300 text-left space-y-1.5 leading-relaxed">

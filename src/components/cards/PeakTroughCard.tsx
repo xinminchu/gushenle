@@ -80,7 +80,7 @@ export default function PeakTroughCard() {
       <div className="text-[11px] text-slate-400">
         {tx(lang, 'Latest scan found', '最新检测到')} <span className="text-slate-200 font-semibold">{points.length}</span> {tx(lang, 'key turning points. Adjust with sentiment:', '个关键转向点。结合情绪调节：')}
         <p className="text-[10px] text-emerald-400/90 mt-1">
-          {tx(lang, "💡 \"Don't chase peaks, don't panic at troughs — calm moves come first.\"", '💡 “波峰不追高，波谷不恐慌，冷静操作是第一准则。”')}
+          {tx(lang, '💡 The score combines position, trend, and speed — it is not a probability of a top or a bottom.', '💡 律动分是位置、趋势、速度的合成量，不是见底或见顶的概率。')}
         </p>
       </div>
     </div>

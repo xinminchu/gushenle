@@ -926,7 +926,7 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
         "Per rhythm, none of your watchlist stocks are good fresh entries right now. Don't chase, wait for a pullback.",
         '按律动，自选里的股票现在都不适合新开仓，先不追，等回调。');
     }
-    const head = tx(lang, 'Per rhythm, fine to buy without chasing: ', '按律动，现在买不算追高的有：');
+    const head = tx(lang, 'Per rhythm, not in an extreme state: ', '按律动，不在极端状态的有：');
     const items = a.candidates.slice(0, 3).map((c) =>
       tx(lang, `${c.symbol}, rhythm ${c.score} points. ${c.reason}`, `${c.name}，律动${c.score}分，${c.reason}`));
     return head + items.join(tx(lang, ' ', '；')) + '。';
@@ -1612,7 +1612,7 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
         <div className="bg-slate-900 border border-emerald-500/30 rounded-xl p-4 space-y-3">
           <div className="flex items-center justify-between border-b border-slate-700/80 pb-2">
             <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1">
-              <Sparkles className="w-3.5 h-3.5" /> {tx(lang, 'Per rhythm — fine to buy without chasing', '按律动，现在买不算追高的')}
+              <Sparkles className="w-3.5 h-3.5" /> {tx(lang, 'Per rhythm — current states', '按律动看当前状态')}
             </span>
             <span className="flex items-center gap-1">
               <SpeakButton text={adviceSpeech(advice)} lang={lang} />
@@ -1651,7 +1651,7 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
 
           {advice.excluded.length > 0 && (
             <div className="pt-1">
-              <div className="text-[10px] text-slate-500 mb-1">{tx(lang, 'Excluded (no chasing / no falling knives):', '已排除（拦追高 / 不接飞刀）：')}</div>
+              <div className="text-[10px] text-slate-500 mb-1">{tx(lang, 'In an extreme state:', '处在极端状态的：')}</div>
               {advice.excluded.map((e) => (
                 <p key={e.symbol} className="text-[11px] text-slate-500 leading-relaxed">
                   · {e.symbol} {e.reason}
@@ -1661,7 +1661,7 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
           )}
 
           <p className="text-[10px] text-slate-600 leading-relaxed border-t border-slate-800 pt-2">
-            {tx(lang, "Rhythm only helps you avoid chasing highs — it never predicts moves. Reference only, not investment advice.", '律动只帮你避开追高，不预测涨跌；仅供参考，不构成投资建议。')}
+            {tx(lang, "Rhythm describes the current state only — it never predicts moves. Buying and selling is your call.", '律动只描述当前状态，不预测涨跌，买卖自己定。')}
           </p>
           <button
             onClick={() => setAdvice(null)}
@@ -1701,7 +1701,7 @@ export default function MemoryTab({ prefillSymbol }: { prefillSymbol?: string | 
             <p className="text-[11px] text-slate-300 leading-relaxed">{singleAdvice.verdict}</p>
           </div>
           <p className="text-[10px] text-slate-600 leading-relaxed border-t border-slate-800 pt-2">
-            {tx(lang, "Rhythm only helps you avoid chasing highs and selling the bottom — it never predicts moves. Reference only, not investment advice.", '律动只帮你避开追高割肉，不预测涨跌；仅供参考，不构成投资建议。')}
+            {tx(lang, "Rhythm describes the current state only — it never predicts moves. Buying and selling is your call.", '律动只描述当前状态，不预测涨跌，买卖自己定。')}
           </p>
           <button
             onClick={() => setSingleAdvice(null)}

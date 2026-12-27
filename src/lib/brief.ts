@@ -1,6 +1,6 @@
 // 一句话播报 + 诊断卡多空一句话 + K线关键价位计算。
 // 全部本地确定性逻辑，不调 AI、不新增接口。
-// 口径：只讲事实和纪律（拦追高、拦割肉），不预测涨跌。
+// 口径：只讲状态和事实，不预测涨跌，买卖自己定。
 
 import type { RhythmResponse, RhythmPoint } from './rhythm';
 import { statusLabel } from './rhythm';
@@ -9,26 +9,26 @@ import { tx } from '@/lib/hant';
 
 /* ---------------- 一句话播报 ---------------- */
 
-/** 行动提示：跟全站行为纠偏口径一致，大白话 */
+/** 状态提示：只描述状态，大白话 */
 const ACTION_TIP: Record<string, string> = {
-  overheated: '追高慎重',
-  hotStrong: '拿着可以，追就免了',
-  risingAccel: '涨速起来了，追高要慎',
-  sideways: '先看着',
-  bottomUp: '跌不动了，割肉不急',
-  weakLow: '还在跌，飞刀别伸手接',
-  oversoldBottom: '割肉可以再等等',
+  overheated: '涨太猛了',
+  hotStrong: '高位稳着涨',
+  risingAccel: '涨速起来了',
+  sideways: '横盘波动',
+  bottomUp: '跌势缓下来了',
+  weakLow: '还在往下跌',
+  oversoldBottom: '跌过头了',
 };
 
-/** 行动提示英文版：商量式语气 */
+/** 状态提示英文版 */
 const ACTION_TIP_EN: Record<string, string> = {
-  overheated: 'Careful chasing',
-  hotStrong: 'Fine to hold, skip the chase',
-  risingAccel: "Picking up speed — chasing is risky",
-  sideways: 'Wait and see',
-  bottomUp: 'Selling pressure easing — no rush to cut',
-  weakLow: 'Still falling — catching the knife hurts',
-  oversoldBottom: 'No rush to cut losses',
+  overheated: 'Running too hot',
+  hotStrong: 'Strong near the top',
+  risingAccel: 'Picking up speed',
+  sideways: 'Going sideways',
+  bottomUp: 'The slide is slowing',
+  weakLow: 'Still falling',
+  oversoldBottom: 'Oversold',
 };
 
 /** 序列的实际最高 / 最低（用 high/low，没有就用 close） */
@@ -47,7 +47,7 @@ export function actualHighLow(series: RhythmPoint[]): { high: number; low: numbe
 
 /**
  * 为一只股票生成一句话播报，例如：
- * "NVDA 英伟达 大涨 3.2% 放量，接近年内高点，律动 82 分涨太猛了，追高慎重"
+ * "NVDA 英伟达 大涨 3.2% 放量，接近年内高点，律动 82 分，涨太猛了"
  * 模拟数据兜底的股票返回 null（不生成播报，跟单只咨询拒掉模拟数据的口径一致）。
  * 期望传入 1Y 区间的数据：判断锚定近 3 月（服务端已保证），高低点按年内算。
  */
@@ -121,7 +121,7 @@ export function bullBearLines(
 
   if (pos >= 65) {
     bullC.push([pos, tx(lang, 'Position is high — tailwind is easy', '位置站得高，顺风好走')]);
-    bearC.push([pos, tx(lang, 'Position is high — chasing has low win rate', '位置已高，追高胜率低')]);
+    bearC.push([pos, tx(lang, 'Position is high — little room above in the recent range', '位置已高，近 3 个月区间上方空间有限')]);
   } else if (pos <= 35) {
     bullC.push([100 - pos, tx(lang, 'Position is low — limited room below', '位置够低，往下空间有限')]);
     bearC.push([100 - pos, tx(lang, 'This low — the market has its worries', '位置这么低，市场自有它的担心')]);

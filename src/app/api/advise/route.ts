@@ -7,13 +7,12 @@ import type { Lang } from '@/lib/i18n';
 import { toHantDeep, tx } from '@/lib/hant';
 
 /**
- * 按谷峰律动给"买什么"建议。
+ * 按谷峰律动描述自选股的当前状态。
  *
- * 产品立场（行为纠偏，不是水晶球）：
- * ① 先拦追高：涨太猛了（overheated）直接排除；
- * ② 跌势中的（weakLow）不接飞刀，直接排除；
- * ③ 剩下按"离过热最远且趋势不差"排序，最多给 3 个候选；
- * ④ 每只候选的原因只引用律动诊断（分数/状态/阈值），不预测涨跌。
+ * 产品立场（状态描述，不是水晶球）：
+ * ① 涨太猛了（overheated）与还在往下跌（weakLow）单独列为极端状态；
+ * ② 其余按状态排序，最多列 3 只；
+ * ③ 每只只引用律动诊断（分数/状态/阈值），不预测涨跌，买卖自己定。
  */
 
 interface AdviseInput {
@@ -30,7 +29,7 @@ const RANK: Record<string, number> = {
   hotStrong: 4,
 };
 
-/** 明确排除的状态：追高拦掉，接飞刀拦掉 */
+/** 单独列出的极端状态 */
 const EXCLUDED = new Set(['overheated', 'weakLow']);
 
 function candidateReason(
@@ -44,30 +43,30 @@ function candidateReason(
   if (lang === 'en') {
     switch (statusKey) {
       case 'risingAccel':
-        return `Rhythm ${s} — ${label}, still below the overheat line (${hot}), so buying now isn't chasing.`;
+        return `Rhythm ${s} — ${label}, still below the overheat line (${hot}).`;
       case 'bottomUp':
-        return `Rhythm ${s} — ${label}. Downward momentum is fading and the level is modest — worth watching, in batches.`;
+        return `Rhythm ${s} — ${label}. Downward momentum is fading and the level is not high.`;
       case 'sideways':
-        return `Rhythm ${s} — ${label}. Direction is unclear but the level is mid-range: chasing and bottom-fishing are both risky.`;
+        return `Rhythm ${s} — ${label}. Direction is unclear and the level is mid-range.`;
       case 'oversoldBottom':
-        return `Rhythm ${s} — ${label}. Only small batches — an oversold bounce can keep falling. Keep it light.`;
+        return `Rhythm ${s} — ${label}. Oversold has not reliably meant a bounce; further falls are common.`;
       case 'hotStrong':
-        return `Rhythm ${s} — ${label}. Trend looks healthy but the level is high; small batches only if you really want in.`;
+        return `Rhythm ${s} — ${label}. The trend is still strong and the level is high.`;
       default:
         return `Rhythm ${s} — ${label}.`;
     }
   }
   switch (statusKey) {
     case 'risingAccel':
-      return `律动 ${s} 分，${label}，离过热线（${hot} 分）还有距离，现在介入不算追高。`;
+      return `律动 ${s} 分，${label}，离过热线（${hot} 分）还有距离。`;
     case 'bottomUp':
-      return `律动 ${s} 分，${label}，下跌动能衰竭，位置不高，适合分批留意。`;
+      return `律动 ${s} 分，${label}，下跌速度在减小，位置不高。`;
     case 'sideways':
-      return `律动 ${s} 分，${label}，方向不明但位置适中，慎追高、慎抄底的心态参与。`;
+      return `律动 ${s} 分，${label}，方向不明，位置在中间地带。`;
     case 'oversoldBottom':
-      return `律动 ${s} 分，${label}，只适合小仓位分批试，跌过头也可能继续跌，重仓要慎。`;
+      return `律动 ${s} 分，${label}。超卖状态历史上并不保证反弹，继续跌也常见。`;
     case 'hotStrong':
-      return `律动 ${s} 分，${label}，趋势健康但位置偏高，真要买只适合小仓位分批。`;
+      return `律动 ${s} 分，${label}，趋势还强，位置偏高。`;
     default:
       return `律动 ${s} 分，${label}。`;
   }
@@ -77,13 +76,13 @@ function excludedReason(statusKey: StatusKey, score: number, lang: Lang): string
   const s = Math.round(score);
   const label = statusLabel(statusKey, lang);
   if (lang === 'en') {
-    if (statusKey === 'overheated') return `Rhythm ${s} — ${label}. Buying now would be chasing the top; excluded.`;
-    if (statusKey === 'weakLow') return `Rhythm ${s} — ${label}. No catching falling knives in a downtrend; excluded.`;
-    return `Rhythm ${s} — ${label}; excluded.`;
+    if (statusKey === 'overheated') return `Rhythm ${s} — ${label}. Near 3-month highs and still fast.`;
+    if (statusKey === 'weakLow') return `Rhythm ${s} — ${label}. Still falling, with no clear slowing.`;
+    return `Rhythm ${s} — ${label}.`;
   }
-  if (statusKey === 'overheated') return `律动 ${s} 分，${label}，现在买就是追高，已排除。`;
-  if (statusKey === 'weakLow') return `律动 ${s} 分，${label}，下跌趋势中不接飞刀，已排除。`;
-  return `律动 ${s} 分，${label}，已排除。`;
+  if (statusKey === 'overheated') return `律动 ${s} 分，${label}，位置在近 3 个月高位，速度还没慢下来。`;
+  if (statusKey === 'weakLow') return `律动 ${s} 分，${label}，还在往下跌，跌速没有明显放缓。`;
+  return `律动 ${s} 分，${label}。`;
 }
 
 /**
@@ -102,36 +101,36 @@ function singleVerdict(
     if (side === 'sell') {
       switch (statusKey) {
         case 'overheated':
-          return `Rhythm ${s} — ${label}. Selling now is taking profit, not selling too early; you could also scale out in batches instead of clearing all at once.`;
+          return `Rhythm ${s} — ${label}. Near 3-month highs and still fast. This is a state reading; buying and selling is your call.`;
         case 'hotStrong':
-          return `Rhythm ${s} — ${label}; the trend still looks healthy. If you don't need the cash, hold with a take-profit line in mind; if you do sell, go in batches.`;
+          return `Rhythm ${s} — ${label}. The trend is still strong and the level is high.`;
         case 'risingAccel':
-          return `Rhythm ${s} — ${label}, the uptrend just got going. Selling now may leave money on the table — hold a little longer if you're not in a hurry.`;
+          return `Rhythm ${s} — ${label}. Momentum is solid and the level is below the overheated zone.`;
         case 'sideways':
-          return `Rhythm ${s} — ${label}. Selling or not, neither is wrong — it mainly depends on whether you have a better place for the money.`;
+          return `Rhythm ${s} — ${label}. Direction is unclear and the level is mid-range.`;
         case 'bottomUp':
-          return `Rhythm ${s} — ${label}, stabilizing. Selling now risks selling at the floor — consider waiting.`;
+          return `Rhythm ${s} — ${label}. The slide is slowing and the level is not high.`;
         case 'oversoldBottom':
-          return `Rhythm ${s} — ${label}. Cutting now would likely mean cutting at the very bottom — worth a second thought?`;
+          return `Rhythm ${s} — ${label}. Oversold has not reliably meant a bounce; further falls are common.`;
         case 'weakLow':
-          return `Rhythm ${s} — ${label}. Selling now means cutting mid-fall; unless you need the cash, wait until it stops dropping.`;
+          return `Rhythm ${s} — ${label}. Still falling, with no clear slowing.`;
       }
     } else {
       switch (statusKey) {
         case 'overheated':
-          return `Rhythm ${s} — ${label}. Buying now would be chasing — worth a second thought?`;
+          return `Rhythm ${s} — ${label}. Near 3-month highs and still fast.`;
         case 'hotStrong':
-          return `Rhythm ${s} — ${label}. Trend is healthy but the level is high; small batches only if you really want in.`;
+          return `Rhythm ${s} — ${label}. The trend is still strong and the level is high.`;
         case 'risingAccel':
-          return `Rhythm ${s} — ${label}, still below the overheat line — buying now isn't chasing.`;
+          return `Rhythm ${s} — ${label}, still below the overheat line.`;
         case 'sideways':
-          return `Rhythm ${s} — ${label}. May grind sideways for a while — keep the position small.`;
+          return `Rhythm ${s} — ${label}. Direction is unclear and the level is mid-range.`;
         case 'bottomUp':
-          return `Rhythm ${s} — ${label}. Downward momentum is fading; small batches if you want to dip in.`;
+          return `Rhythm ${s} — ${label}. The slide is slowing and the level is not high.`;
         case 'oversoldBottom':
-          return `Rhythm ${s} — ${label}. The oversold signal hasn't been reliable historically — be careful; small batches at most.`;
+          return `Rhythm ${s} — ${label}. Oversold has not reliably meant a bounce; further falls are common.`;
         case 'weakLow':
-          return `Rhythm ${s} — ${label}. The knife is still falling — wait until it stops dropping.`;
+          return `Rhythm ${s} — ${label}. Still falling, with no clear slowing.`;
       }
     }
     return `Rhythm ${s} — ${label}.`;
@@ -139,36 +138,36 @@ function singleVerdict(
   if (side === 'sell') {
     switch (statusKey) {
       case 'overheated':
-        return `律动 ${s} 分，${label}，真想卖，现在卖是止盈不算卖飞；也可以分批卖，一把清要慎。`;
+        return `律动 ${s} 分，${label}，位置在近 3 个月高位，速度还没慢下来。这是状态描述，买卖自己定。`;
       case 'hotStrong':
-        return `律动 ${s} 分，${label}，趋势还健康。不急用钱可以拿着，设条止盈线；想卖就分批。`;
+        return `律动 ${s} 分，${label}，趋势还强，位置偏高。`;
       case 'risingAccel':
-        return `律动 ${s} 分，${label}，涨势刚起来。现在卖可能卖在半山腰，不急的话再拿拿看。`;
+        return `律动 ${s} 分，${label}，涨势有劲，位置还没到过热区。`;
       case 'sideways':
-        return `律动 ${s} 分，${label}。卖不卖都不算错，主要看你有没有更好的去处。`;
+        return `律动 ${s} 分，${label}，方向不明，位置在中间地带。`;
       case 'bottomUp':
-        return `律动 ${s} 分，${label}，正在企稳。现在卖容易卖在地板上，建议再等等。`;
+        return `律动 ${s} 分，${label}，下跌速度在减小，位置不高。`;
       case 'oversoldBottom':
-        return `律动 ${s} 分，${label}。现在割肉大概率割在最低点，再想想？`;
+        return `律动 ${s} 分，${label}。超卖状态历史上并不保证反弹，继续跌也常见。`;
       case 'weakLow':
-        return `律动 ${s} 分，${label}。现在卖是割在下跌途中，除非急用钱，不然等跌不动了再说。`;
+        return `律动 ${s} 分，${label}，还在往下跌，跌速没有明显放缓。`;
     }
   } else {
     switch (statusKey) {
       case 'overheated':
-        return `律动 ${s} 分，${label}，现在买就是追高，再想想？`;
+        return `律动 ${s} 分，${label}，位置在近 3 个月高位，速度还没慢下来。`;
       case 'hotStrong':
-        return `律动 ${s} 分，${label}，趋势健康但位置偏高，真想买只适合小仓位分批。`;
+        return `律动 ${s} 分，${label}，趋势还强，位置偏高。`;
       case 'risingAccel':
-        return `律动 ${s} 分，${label}，离过热线还有距离，现在买不算追高。`;
+        return `律动 ${s} 分，${label}，离过热线还有距离。`;
       case 'sideways':
-        return `律动 ${s} 分，${label}，买了可能磨人，仓位宜轻。`;
+        return `律动 ${s} 分，${label}，方向不明，位置在中间地带。`;
       case 'bottomUp':
-        return `律动 ${s} 分，${label}，下跌动能衰竭，想抄底可以小仓位试试。`;
+        return `律动 ${s} 分，${label}，下跌速度在减小，位置不高。`;
       case 'oversoldBottom':
-        return `律动 ${s} 分，${label}。超卖信号历史上不太准，谨慎，真想买也小仓位。`;
+        return `律动 ${s} 分，${label}。超卖状态历史上并不保证反弹，继续跌也常见。`;
       case 'weakLow':
-        return `律动 ${s} 分，${label}，飞刀还在落，等跌不动了再说。`;
+        return `律动 ${s} 分，${label}，还在往下跌，跌速没有明显放缓。`;
     }
   }
   return `律动 ${s} 分，${label}。`;

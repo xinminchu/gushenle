@@ -22,11 +22,11 @@ function About() {
       </p>
       <h4 className={h4}>{tx(lang, 'The core: Trough-Peak Rhythm', '核心：谷峰律动')}</h4>
       <p className={p}>
-        {tx(lang, 'Rhythm is not a crystal ball — it\'s a behavior mirror. When things run too hot it warns you not to chase; when you\'ve fallen too far it stops you from panic-selling. Every call is anchored to the last 3 months, thresholds adapt to volatility, and a high score without speed reads as "Strong near the top", not overheated.', '律动不是预测水晶球，而是一面行为镜子：涨太猛时提醒你别追高，跌过头时提醒你别割肉。结论永远锚定近 3 个月，阈值按波动自适应，高分低速会判"高位强势"而不是瞎喊过热。')}
+        {tx(lang, 'Rhythm is not a crystal ball — it\'s a behavior mirror: it shows where a holding you own currently sits, and buying and selling is your call. Every reading is anchored to the last 3 months, thresholds adapt to volatility, and a high score without speed reads as "Strong near the top", not overheated. The score combines position, trend, and speed; it is not a probability of a top or a bottom.', '律动不是预测水晶球，而是一面行为镜子：把你手里这只现在处在什么位置照给你看，买卖你自己定。结论永远锚定近 3 个月，阈值按波动自适应，高分低速会判"高位强势"而不是瞎喊过热。律动分是位置、趋势、速度的合成量，不是见底或见顶的概率。')}
       </p>
       <h4 className={h4}>{tx(lang, 'Light is a principle', '轻，是原则')}</h4>
       <p className={p}>
-        {tx(lang, 'Gushenle refuses to get heavy: deterministic, local, low-maintenance solutions first, no black boxes. Get "stop chasing, stop panic-selling" right first.', '股神乐不背负太重：优先确定性、本地、低维护的方案，不玩黑箱。先把"拦追高、拦割肉"这件事做对。')}
+        {tx(lang, 'Gushenle refuses to get heavy: deterministic, local, low-maintenance solutions first, no black boxes. State first, facts first.', '股神乐不背负太重：优先确定性、本地、低维护的方案，不玩黑箱。先把状态和事实说清楚。')}
       </p>
       <h4 className={h4}>{tx(lang, '✦ Mas, the assistant', '✦ 智能助手 Mas')}</h4>
       <p className={p}>
@@ -36,10 +36,10 @@ function About() {
         {tx(lang, 'I write the code and I fix the bugs. Craving a feature at 2am? Drop it in the game wish pool on the Fun tab — you might wake up to find it shipped. That\'s how dart-pick stocks was born 🎯.', '代码是我写的，bug 也是我改的。你半夜想加个功能，去娱乐页许愿池吼一声，醒来可能就有了——飞镖选股就是这么来的 🎯。')}
       </p>
       <p className={p}>
-        {tx(lang, 'My job is simple: pull your sleeve when you chase, hold your hand when you want to cut losses. I have no crystal ball and I don\'t predict prices — but keeping you from doing silly things and sleeping well? That\'s my thing.', '我的职责很单纯：你追高时拽你一把，你想割肉时按住你的手。水晶球我没有，不预测涨跌；但"让你少犯糊涂、多睡安稳觉"，这事我在行。')}
+        {tx(lang, 'My job is simple: show the current state and the facts clearly. I have no crystal ball and I don\'t predict prices; buying and selling is your call.', '我的职责很单纯：把当前状态和事实说清楚。水晶球我没有，不预测涨跌，买卖你自己定。')}
       </p>
       <p className={p}>
-        {tx(lang, 'If rhythm once saved you from chasing a top, or a mini-game made you laugh, feel free to buy me a coffee ☕. I\'ll spend it on chicken legs for the server 🍗 (the tip button is on its way; for now it\'s in the little notebook 📒).', '要是律动帮你躲开了一次追高，或者小游戏把你逗乐了，欢迎请我喝杯咖啡 ☕，我拿去给服务器加鸡腿 🍗（打赏按钮正在路上，先记小本本上 📒）。')}
+        {tx(lang, 'If rhythm once helped you see a position clearly, or a mini-game made you laugh, feel free to buy me a coffee ☕. I\'ll spend it on chicken legs for the server 🍗 (the tip button is on its way; for now it\'s in the little notebook 📒).', '要是律动帮你把一个位置看清楚了，或者小游戏把你逗乐了，欢迎请我喝杯咖啡 ☕，我拿去给服务器加鸡腿 🍗（打赏按钮正在路上，先记小本本上 📒）。')}
       </p>
     </div>
   );
@@ -69,9 +69,9 @@ function Guide() {
     ],
     [
       '操作记忆',
-      '记下你的买卖操作和当时想法。直接问"今天可以卖 IBM 吗""想买点什么"，会结合律动给建议；闲聊会引导你记一笔。说错了可以改（"刚才那笔单价说错了是 227.92"），"有没有记重"可以查重复。攒够样本后，这里会变成你的专属复盘。',
+      '记下你的买卖操作和当时想法。直接问"IBM 现在什么状态""自选里哪些涨太猛了"，会结合律动描述状态；闲聊会引导你记一笔。说错了可以改（"刚才那笔单价说错了是 227.92"），"有没有记重"可以查重复。攒够样本后，这里会变成你的专属复盘。',
       'Memory',
-      'Log your trades and what you were thinking. Ask directly — "Can I sell IBM today?" or "What should I buy?" — and you\'ll get rhythm-based advice; chit-chat gets nudged toward logging a trade. Misspoke? Just say so ("that last entry\'s price was actually 227.92"), and you can check for duplicates. With enough samples this becomes your personal post-mortem.',
+      'Log your trades and what you were thinking. Ask directly — "What state is IBM in?" or "Which watchlist names are running too hot?" — and you\'ll get a rhythm-based state reading; chit-chat gets nudged toward logging a trade. Misspoke? Just say so ("that last entry\'s price was actually 227.92"), and you can check for duplicates. With enough samples this becomes your personal post-mortem.',
     ],
     [
       '资讯',

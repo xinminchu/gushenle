@@ -95,7 +95,7 @@ async function fearGreed(): Promise<{ score: number; rating: string; date: strin
 
 /** 大白话解读：只描述钱贵贱，不下买卖结论 */
 function noteFor(y30: number): string {
-  if (y30 >= 5.5) return '22 年高位，钱很贵——这时候追高要更慎';
+  if (y30 >= 5.5) return '22 年高位，钱很贵';
   if (y30 >= 5.0) return '钱偏贵，股票估值容易被往下压';
   if (y30 >= 4.5) return '钱中等偏贵，多看少动也挺好';
   return '钱不贵，估值压力不大';

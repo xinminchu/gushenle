@@ -252,7 +252,7 @@ export default function RhythmChart({
                   shape: 'arrowDown',
                   color: '#f87171',
                   size: 1.4,
-                  text: tx(lang, 'Top', '顶'),
+                  text: tx(lang, 'Hot', '猛'),
                 }
               : {
                   time: m.time,
@@ -260,7 +260,7 @@ export default function RhythmChart({
                   shape: 'arrowUp',
                   color: '#4ade80',
                   size: 1.4,
-                  text: tx(lang, 'Bottom', '底'),
+                  text: tx(lang, 'Cold', '跌'),
                 },
           );
         }
@@ -584,9 +584,9 @@ export default function RhythmChart({
           {hasSignals && (
             <span>
               <span className="text-red-400 mr-0.5">▼</span>
-              {tx(lang, 'Top signal', '见顶信号')}
+              {tx(lang, 'Ran too hot that day', '涨太猛日')}
               <span className="text-green-400 mr-0.5 ml-2">▲</span>
-              {tx(lang, 'Bottom signal', '见底信号')}
+              {tx(lang, 'Fell too far that day', '跌过头日')}
             </span>
           )}
         </div>

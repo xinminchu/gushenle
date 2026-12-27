@@ -148,7 +148,7 @@ export default function AccuracyPanel({ symbol }: { symbol: string }) {
         </span>
       </h2>
       <p className="text-[11px] text-slate-500 mb-3 leading-relaxed">
-        {tx(lang, 'Not a prediction — for this stock only: were its past “don’t chase / don’t catch the knife” warnings actually right?', '不预测涨跌，只回答一个问题：对这只股票，过去的“别追 / 别抄底”警告到底准不准？（换只股票，结论可能完全不同）')}
+        {tx(lang, 'Not a prediction — for this stock only: how did prices move after its past extreme states?', '不预测涨跌，只回答一个问题：对这只股票，过去出现极端状态之后价格怎么走的？（换只股票，结论可能完全不同）')}
       </p>
 
       <div className="flex items-center gap-5">
@@ -161,7 +161,7 @@ export default function AccuracyPanel({ symbol }: { symbol: string }) {
             {tx(lang, `${stats.total} signals · ${stats.sampleDays} days`, `${stats.total} 个信号 · ${stats.sampleDays} 天样本`)}
           </div>
           <div className="text-slate-500 text-[11px] leading-relaxed">
-            {tx(lang, `Baseline (natural hit rate, all days): don't-chase ${fmtPct(stats.baseline.chase)} · bounce ${fmtPct(stats.baseline.bounce)}`, `基线（同期所有交易日天然命中率）：别追类 ${fmtPct(stats.baseline.chase)} · 反弹类 ${fmtPct(stats.baseline.bounce)}`)}
+            {tx(lang, `Baseline (natural rate, all days): hot-side ${fmtPct(stats.baseline.chase)} · cold-side ${fmtPct(stats.baseline.bounce)}`, `基线（同期所有交易日天然比率）：热侧 ${fmtPct(stats.baseline.chase)} · 冷侧 ${fmtPct(stats.baseline.bounce)}`)}
           </div>
         </div>
       </div>

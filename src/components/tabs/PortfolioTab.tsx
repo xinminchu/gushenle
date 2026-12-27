@@ -51,27 +51,27 @@ function positionAdvice(lang: Lang, statusKey: string | undefined, pnlPct: numbe
   switch (statusKey) {
     case 'overheated':
       return p != null && p > 0
-        ? tx(lang, `Running too hot, up ${p.toFixed(1)}% — bank some?`, `涨太猛了，浮盈 ${p.toFixed(1)}%，分批落袋？`)
-        : tx(lang, `Running too hot — cool off, chasing is risky`, '涨太猛了，先冷静，追高要慎');
+        ? tx(lang, `Running too hot, up ${p.toFixed(1)}%`, `涨太猛了，浮盈 ${p.toFixed(1)}%`)
+        : tx(lang, `Running too hot`, '涨太猛了');
     case 'hotStrong':
       // 90+ 分：位置已到近 3 个月极高位，新开仓/加仓多提醒一句
       if (score != null && score >= 90)
-        return tx(lang, 'Strong near the top, 90+ — holding is fine, but fresh buys/adds deserve extra caution', '高位强势，拿着；90+ 分位置已极高，新买/加仓更要慎');
-      return tx(lang, 'Strong near the top — hold, set your take-profit', '高位强势，拿着，止盈位设好');
+        return tx(lang, 'Strong near the top, 90+ — near 3-month highs', '高位强势，90+ 分，位置已到近 3 个月极高位');
+      return tx(lang, 'Strong near the top', '高位强势');
     case 'weakLow':
       return p != null && p < 0
-        ? tx(lang, `Still sliding, down ${Math.abs(p).toFixed(1)}% — adding can wait`, `还在往下跌，浮亏 ${Math.abs(p).toFixed(1)}%，补仓不急`)
-        : tx(lang, `Still sliding — adding can wait`, '还在往下跌，加仓不急');
+        ? tx(lang, `Still sliding, down ${Math.abs(p).toFixed(1)}%`, `还在往下跌，浮亏 ${Math.abs(p).toFixed(1)}%`)
+        : tx(lang, `Still sliding`, '还在往下跌');
     case 'oversoldBottom':
       return p != null && p < 0
-        ? tx(lang, `Oversold, down ${Math.abs(p).toFixed(1)}% — hold on for the bounce?`, `跌过头了，浮亏 ${Math.abs(p).toFixed(1)}%，拿住等反弹？`)
-        : tx(lang, 'Oversold — hold on for the bounce?', '跌过头了，拿住等反弹？');
+        ? tx(lang, `Oversold, down ${Math.abs(p).toFixed(1)}%`, `跌过头了，浮亏 ${Math.abs(p).toFixed(1)}%`)
+        : tx(lang, 'Oversold', '跌过头了');
     case 'risingAccel':
-      return tx(lang, 'Gaining momentum — hold', '涨势加速，拿着');
+      return tx(lang, 'Gaining momentum', '涨势加速');
     case 'bottomUp':
-      return tx(lang, 'Selling pressure easing — hold for direction', '跌不动了，拿着等方向');
+      return tx(lang, 'The slide is slowing', '跌势缓下来了');
     default:
-      return tx(lang, 'Going sideways — hold for direction', '横盘波动，拿着等方向');
+      return tx(lang, 'Going sideways', '横盘波动');
   }
 }
 export default function PortfolioTab({

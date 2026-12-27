@@ -298,32 +298,32 @@ export interface Judgment {
 /** 每个状态的通用建议：中英对照，改词只改这里（商量式语气） */
 const ADVICE: Record<StatusKey, { zh: string; en: string }> = {
   overheated: {
-    zh: '短期涨太快了，先冷静一下？可以考虑分批止盈。',
-    en: 'Up too fast lately — maybe pause? Consider taking some profit in batches.',
+    zh: '短期涨太快了，位置在近 3 个月高位，速度还没慢下来。',
+    en: 'Up too fast lately — near 3-month highs, and the speed has not slowed yet.',
   },
   hotStrong: {
-    zh: '趋势挺健康的，拿着就好；加仓不急。',
-    en: 'The trend looks healthy — holding is fine; no rush to add.',
+    zh: '趋势还强，位置偏高，速度不算疯。',
+    en: 'The trend is still strong, the level is high, and the speed is not extreme.',
   },
   risingAccel: {
-    zh: '涨得有劲，按你的节奏拿着就行。',
-    en: 'Solid momentum — just hold at your own pace.',
+    zh: '涨势有劲，位置还没到过热区。',
+    en: 'Momentum is solid and the level is below the overheated zone.',
   },
   sideways: {
-    zh: '涨跌两难，区间里按节奏来就好。',
-    en: 'Stuck in a range — stick to your rhythm inside it.',
+    zh: '方向不明，位置在中间地带。',
+    en: 'Direction is unclear and the level is mid-range.',
   },
   bottomUp: {
-    zh: '跌势缓下来了，可以回顾下当初买入的理由。',
-    en: 'The slide is slowing — revisit why you bought in the first place.',
+    zh: '下跌速度在减小，位置不高。',
+    en: 'The slide is slowing and the level is not high.',
   },
   weakLow: {
-    zh: '还在下跌趋势里，抄底不急。',
-    en: 'Still in a downtrend — no rush to catch the falling knife.',
+    zh: '还在下跌趋势里，跌速没有明显放缓。',
+    en: 'Still in a downtrend, with no clear slowing in the fall.',
   },
   oversoldBottom: {
-    zh: '市场情绪有点冷过头了，可以分批留意。',
-    en: 'Sentiment looks overly cold — worth watching in batches.',
+    zh: '跌过头了。超卖状态历史上并不保证反弹，继续跌也常见。',
+    en: 'Oversold. That state has not reliably meant a bounce; further falls are common.',
   },
 };
 
@@ -398,8 +398,8 @@ export function judgeFromScore(
       // 90+ 分：位置已到近 3 个月极高位——趋势健康照样拿着，但新开仓/加仓要更慎
       const warn = tx(
         lang,
-        ' (90+: sitting near 3-month highs — go easy on fresh buys or adds; staging in is steadier.)',
-        '（90+ 分：位置已到近3个月极高位，新买/加仓更要慎，分批更稳）',
+        ' (90+: sitting near 3-month highs.)',
+        '（90+ 分：位置已到近3个月极高位）',
       );
       return { ...base, advice: base.advice + warn };
     }
@@ -428,20 +428,20 @@ export function judgeFromScore(
 /** 没持仓时的旁观者口径：同一状态，去掉"拿着/止盈/加仓/买入理由"等持有者预设 */
 const ADVICE_OBSERVER: Partial<Record<StatusKey, { zh: string; en: string }>> = {
   overheated: {
-    zh: '短期涨太快了，先冷静一下？追高要慎。',
-    en: 'Up too fast lately — maybe pause? Chasing is risky.',
+    zh: '短期涨太快了，位置在近 3 个月高位。',
+    en: 'Up too fast lately — near 3-month highs.',
   },
   hotStrong: {
-    zh: '趋势挺健康的，追高不急。',
-    en: 'The trend looks healthy — no rush to chase.',
+    zh: '趋势还强，位置偏高。',
+    en: 'The trend is still strong and the level is high.',
   },
   risingAccel: {
-    zh: '涨得有劲，追高要慎。',
-    en: 'Solid momentum — chasing is risky.',
+    zh: '涨势有劲，位置还没到过热区。',
+    en: 'Momentum is solid and the level is below the overheated zone.',
   },
   bottomUp: {
-    zh: '跌势缓下来了，可以分批留意。',
-    en: 'The slide is slowing — worth watching in batches.',
+    zh: '下跌速度在减小，位置不高。',
+    en: 'The slide is slowing and the level is not high.',
   },
 };
 
@@ -467,13 +467,13 @@ export function adviceWithPosition(
   const en = lang === 'en';
   if (statusKey === 'overheated') {
     if (pnlPct >= -10)
-      return tx(lang, `It's up, but you're still down ${pct}% — this bounce is a good chance to work back toward breakeven. Chasing is risky, and there's no rush to sell it all.`, `涨是涨了，可你还亏 ${pct}%，这波是回本的好机会——追高要慎，全走也不急。`);
-    return tx(lang, `Still down ${pct}% — bounces like this are rare windows to trim losses. Sell a little in batches; don't wait until you can't bear to let go.`, `还套着 ${pct}%，反弹是难得的减亏窗口——分批走一点，别等涨回去又舍不得。`);
+      return tx(lang, `It's up, but you're still down ${pct}% on this holding; the current state is running too hot.`, `涨是涨了，可你还亏 ${pct}%；当前状态是涨太猛了。`);
+    return tx(lang, `Still down ${pct}% on this holding; the current state is running too hot.`, `还浮亏 ${pct}%；当前状态是涨太猛了。`);
   }
   if (statusKey === 'weakLow')
-    return tx(lang, `Still sliding, and you're down ${pct}% — selling halfway down hurts the most. Hang on a bit longer.`, `还在往下跌，你套着 ${pct}%，割在半山腰最亏，再忍一忍。`);
+    return tx(lang, `Still sliding, and you're down ${pct}% on this holding; the fall has not clearly slowed.`, `还在往下跌，你浮亏 ${pct}%；跌速没有明显放缓。`);
   if (statusKey === 'oversoldBottom')
-    return tx(lang, `Oversold, and you're down ${pct}% — selling at the floor hurts the most.`, `跌过头了，你套着 ${pct}%，割在地板上最亏。`);
+    return tx(lang, `Oversold, and you're down ${pct}% on this holding. Oversold has not reliably meant a bounce.`, `跌过头了，你浮亏 ${pct}%。超卖状态历史上并不保证反弹。`);
   return advice;
 }
 

@@ -35,11 +35,11 @@ function ratingLabel(rating: string | null | undefined, lang: Lang): string {
 function noteForRating(rating: string | null | undefined, lang: Lang): string {
   switch (rating) {
     case 'extreme_fear':
-      return tx(lang, "Everyone's scared — selling now is how you sell the bottom. Careful", '大家都在怕——这时候割肉最容易割在地板上，慎');
+      return tx(lang, "Everyone's scared — fear is running high", '大家都在怕——恐慌情绪偏高');
     case 'fear':
       return tx(lang, "The market's nervous — no rush to move, just watch", '市场有点慌，别急着动，先看看');
     case 'greed':
-      return tx(lang, 'People are getting excited — be extra careful chasing', '大家有点上头，追高要更慎');
+      return tx(lang, 'People are getting excited', '大家有点上头');
     case 'extreme_greed':
       return tx(lang, 'Extreme greed everywhere — the higher it goes, the tighter you hold your hands', '全场都在贪，越涨越要管住手');
     default:
@@ -58,7 +58,7 @@ function vixNote(v: number, lang: Lang): string {
   if (v >= 30)
     return tx(lang, `VIX ${v.toFixed(1)} — high volatility, breathe before you act`, `VIX ${v.toFixed(1)} 波动很大，操作前先深呼吸`);
   if (v >= 20)
-    return tx(lang, `VIX ${v.toFixed(1)} — volatility warming up, no chasing or panic selling`, `VIX ${v.toFixed(1)} 波动升温，别追涨杀跌`);
+    return tx(lang, `VIX ${v.toFixed(1)} — volatility warming up`, `VIX ${v.toFixed(1)} 波动升温`);
   return '';
 }
 

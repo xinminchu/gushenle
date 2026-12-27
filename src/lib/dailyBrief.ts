@@ -143,13 +143,13 @@ export function buildPostBrief(
   const weak = changes.filter((c) => c.toKey === 'weakLow');
   if (hot.length > 0) {
     const names = hot.map((c) => c.symbol).join('、');
-    line = tx(lang, `${names} just turned "Running too hot" — don't chase`, `${names}刚变成"涨太猛了"，别追`);
+    line = tx(lang, `${names} just turned "Running too hot"`, `${names}刚变成"涨太猛了"`);
   } else if (cold.length > 0) {
     const names = cold.map((c) => c.symbol).join('、');
-    line = tx(lang, `${names} just hit "Oversold" — don't sell at the bottom`, `${names}刚"跌过头了"，别割在地板上`);
+    line = tx(lang, `${names} just hit "Oversold"`, `${names}刚"跌过头了"`);
   } else if (weak.length > 0) {
     const names = weak.map((c) => c.symbol).join('、');
-    line = tx(lang, `${names} is still sliding — don't catch the falling knife`, `${names}还在往下跌，不接飞刀`);
+    line = tx(lang, `${names} is still sliding`, `${names}还在往下跌`);
   }
   return { ups, downs, changes, line, market: market ?? null };
 }

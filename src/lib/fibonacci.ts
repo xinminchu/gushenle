@@ -56,9 +56,9 @@ export const FIB_COMBOS: Record<FibComboId, FibCombo> = {
     nameEn: 'Recommended',
     ratios: [1.272, 1.618, 0.618, 0.786],
     kind: 'mixed',
-    desc: '调参收敛：上方 1.272/1.618 拦追高，下方 0.618/0.786 拦割肉，近3月窗口',
+    desc: '调参收敛：上方 1.272/1.618 看涨幅目标，下方 0.618/0.786 看回调位置，近3月窗口',
     descEn:
-      'Tuned: 1.272/1.618 above to stop chasing, 0.618/0.786 below to stop panic-selling, 3-month window',
+      'Tuned: 1.272/1.618 above as rise targets, 0.618/0.786 below as pullback levels, 3-month window',
   },
   classic: {
     id: 'classic',
@@ -86,9 +86,9 @@ export const FIB_COMBOS: Record<FibComboId, FibCombo> = {
     nameEn: 'Where it may fall to',
     ratios: [0.618, 0.786],
     kind: 'retrace',
-    desc: '往下看：跌到这两条线附近最容易撑住（回测触及后守住约59%/68%），割肉前先看一眼',
+    desc: '往下看：跌到这两条线附近最容易撑住（回测触及后守住约59%/68%）',
     descEn:
-      'Look down: these lines hold most often (~59%/68% in backtests) — check before panic-selling',
+      'Look down: these lines hold most often (~59%/68% in backtests)',
   },
   extension: {
     id: 'extension',
@@ -96,9 +96,9 @@ export const FIB_COMBOS: Record<FibComboId, FibCombo> = {
     nameEn: 'Where it may rise to',
     ratios: [1.272, 1.618, 2.0, 2.618],
     kind: 'extension',
-    desc: '往上看：涨破波段高点后看这里，冲到1.272附近约78%会歇一歇（回测），追高前先看一眼',
+    desc: '往上看：涨破波段高点后看这里，冲到1.272附近约78%会歇一歇（回测）',
     descEn:
-      'Look up: after breaking the swing high, watch here — ~78% pause near 1.272 (backtested). Check before chasing',
+      'Look up: after breaking the swing high, watch here — ~78% pause near 1.272 (backtested)',
   },
 };
 
@@ -132,12 +132,12 @@ export function fibComboDesc(id: FibComboId, uptrend: boolean, lang: Lang = 'zh'
   if (!uptrend) {
     if (id === 'deep')
       return tx(lang,
-        'Look down: targets below the swing low (bearish) — check before selling',
-        '往下看：跌破波段低点后看这里（空头下行目标），割肉前先看一眼');
+        'Look down: targets below the swing low (bearish)',
+        '往下看：跌破波段低点后看这里（空头下行目标）');
     if (id === 'extension')
       return tx(lang,
-        'Look up: bounces often stall near these two lines (~59%/68% held in backtests) — check before chasing',
-        '往上看：反弹到这两条线附近容易遇到阻力（回测触及后守住约59%/68%），追高前先看一眼');
+        'Look up: bounces often stall near these two lines (~59%/68% held in backtests)',
+        '往上看：反弹到这两条线附近容易遇到阻力（回测触及后守住约59%/68%）');
     if (id === 'smart')
       return tx(lang,
         'Tuned: 1.272/1.618 below as breakdown targets, 0.618/0.786 above as bounce resistance, 3-month window',
@@ -351,11 +351,11 @@ export function fibPlainAdvice(input: FibPlainAdviceInput): string[] | null {
     lines.push(tx(lang, `Price ${fmt(price)} — no reference lines above or below.`, `现价 ${fmt(price)}，上下都没有参考线了。`));
   } else if (!up) {
     lines.push(
-      tx(lang, `Price ${fmt(price)} is above every reference line — the easiest place to chase.`, `现价 ${fmt(price)} 已经站在所有参考线之上——上面没有线，是最容易追高的位置。`),
+      tx(lang, `Price ${fmt(price)} is above every reference line.`, `现价 ${fmt(price)} 已经站在所有参考线之上。`),
     );
   } else if (!dn) {
     lines.push(
-      tx(lang, `Price ${fmt(price)} has broken below every reference line — no support to watch. Don't catch it.`, `现价 ${fmt(price)} 已经跌破所有参考线——下面没有支撑可看，别伸手接。`),
+      tx(lang, `Price ${fmt(price)} has broken below every reference line.`, `现价 ${fmt(price)} 已经跌破所有参考线。`),
     );
   } else {
     const swingGain =
@@ -369,82 +369,37 @@ export function fibPlainAdvice(input: FibPlainAdviceInput): string[] | null {
     );
   }
 
-  // 第二句：怎么办（按持仓）
-  // NEAR：只有离线不到约 0.3% 才算"已到"（today-4：之前 2% 会把"离压力位还有 1.5%"
-  // 写成"已经涨到压力位了"，跟事实打架）。"接飞刀"只留给跌破支撑还在跌，
-  // 追高场景一律说"追高容易站岗"。
+  // 第二句：状态补充（只说位置与持仓盈亏事实，买卖自己定）
   const NEAR = 0.3; // 贴近阈值 %
   if (has) {
     if (!up) {
-      lines.push(
-        tx(lang, pnl >= 0
-            ? `You're ${pnlTxt} with no lines above — don't add. Trim a little, bank it.`
-            : `You're ${pnlTxt} — use the height to lighten up before it fades.`, pnl >= 0
-            ? `你${pnlTxt}，上面没线了，别再加仓——分批走一点，落袋为安。`
-            : `你还${pnlTxt}，趁高把仓位降一降，别等回落。`),
-      );
+      lines.push(tx(lang, `You're ${pnlTxt}, with no reference lines above.`, `你${pnlTxt}，上方没有参考线了。`));
     } else if (distUp! <= NEAR) {
-      lines.push(
-        tx(lang, pnl >= 0
-            ? `Touching the ${name(up)} — stop chasing. You're ${pnlTxt}; trim a little.`
-            : `Bounced to the ${name(up)} and you're ${pnlTxt} — a window to trim losses. Sell in batches; don't wait for it to fall back.`, pnl >= 0
-            ? `摸到${name(up)}了，别再追了——你${pnlTxt}，分批走一点。`
-            : `反弹到${name(up)}，你还${pnlTxt}——这是减亏窗口，分批走，别等跌回去。`),
-      );
+      lines.push(tx(lang, `At the ${name(up)}; you're ${pnlTxt}.`, `现价贴近${name(up)}，你${pnlTxt}。`));
     } else if (dn && distDn! <= NEAR) {
-      lines.push(
-        tx(lang, pnl >= 0
-            ? `Near the ${name(dn)} — hold steady, wait for it to stabilize.`
-            : `Near the ${name(dn)} and you're ${pnlTxt} — selling at the floor hurts most. Hold for stabilization.`, pnl >= 0
-            ? `跌到${name(dn)}附近了，拿住等它站稳再说。`
-            : `跌到${name(dn)}附近，你${pnlTxt}——割在地板上最亏，拿住等企稳。`),
-      );
-    } else if (pnl >= 15) {
-      lines.push(
-        tx(lang, `${r1(distUp!)}% below the ${name(up)} — ${pnlTxt} cushion, you can hold; trim near ${fmt(up.price)}.`, `离${name(up)}还有 ${r1(distUp!)}%，${pnlTxt}垫着，拿得住；到 ${fmt(up.price)} 一带再分批。`),
-      );
-    } else if (pnl >= 0) {
-      lines.push(
-        tx(lang, `${pnlTxt}, ${r1(distUp!)}% below the ${name(up)} — keep holding; adding can wait.`, `${pnlTxt}，离${name(up)}还有 ${r1(distUp!)}%，继续拿，加仓可以缓一缓。`),
-      );
+      lines.push(tx(lang, `Near the ${name(dn)}; you're ${pnlTxt}.`, `现价贴近${name(dn)}，你${pnlTxt}。`));
     } else {
-      lines.push(
-        tx(lang, `${pnlTxt}, ${r1(distUp!)}% below the ${name(up)} — hold for the bounce; near ${fmt(up.price)} is your window to trim losses.`, `还${pnlTxt}，离${name(up)}还有 ${r1(distUp!)}%，拿着等反弹，到 ${fmt(up.price)} 一带是减亏机会。`),
-      );
+      lines.push(tx(lang, `You're ${pnlTxt}, ${r1(distUp!)}% below the ${name(up)}.`, `你${pnlTxt}，离${name(up)}还有 ${r1(distUp!)}%。`));
     }
   } else {
     if (!up) {
-      lines.push(
-        tx(lang, `Above every reference line — chasing here easily leaves you holding the top. Stay put.`, `已经涨过所有参考线了，现在追容易站岗，按兵不动。`),
-      );
+      lines.push(tx(lang, `Above every reference line.`, `现价已在所有参考线之上。`));
     } else if (distUp! <= NEAR) {
-      lines.push(
-        tx(lang, dn
-            ? `Already at the ${name(up)} — chasing here easily leaves you holding the top. Wait for a pullback toward the ${name(dn)} near ${fmt(dn.price)}.`
-            : `Already at the ${name(up)} — chasing here easily leaves you holding the top. Stay put.`, dn
-            ? `已经涨到${name(up)}了，现在追容易站岗；按兵不动，等回调到${name(dn)} ${fmt(dn.price)} 一带再看。`
-            : `已经涨到${name(up)}了，现在追容易站岗，按兵不动。`),
-      );
+      lines.push(tx(lang, `Already at the ${name(up)}.`, `现价已贴近${name(up)}。`));
     } else if (dn && distDn! <= NEAR) {
-      lines.push(
-        tx(lang, `Near the ${name(dn)} — don't rush to buy the dip. Wait 2–3 days for it to stabilize.`, `跌到${name(dn)}附近，别急着抄底，等它站稳 2-3 天再动手。`),
-      );
+      lines.push(tx(lang, `Near the ${name(dn)}.`, `现价贴近${name(dn)}。`));
     } else if (dn) {
-      lines.push(
-        tx(lang, `In between — stay put. If you must act, wait for a pullback near the ${name(dn)} at ${fmt(dn.price)}, or a strong break above the ${name(up)} at ${fmt(up.price)}.`, `不上不下，按兵不动；真要动手，等回调到${name(dn)} ${fmt(dn.price)}附近，或者放量站上${name(up)} ${fmt(up.price)} 再说。`),
-      );
+      lines.push(tx(lang, `Between the ${name(dn)} at ${fmt(dn.price)} and the ${name(up)} at ${fmt(up.price)}.`, `现价在${name(dn)} ${fmt(dn.price)} 与${name(up)} ${fmt(up.price)} 之间。`));
     } else {
-      lines.push(
-        tx(lang, `Stay put. If you must act, wait for a strong break above the ${name(up)} at ${fmt(up.price)}.`, `按兵不动；真要动手，等放量站上${name(up)} ${fmt(up.price)} 再说。`),
-      );
+      lines.push(tx(lang, `${r1(distUp!)}% below the ${name(up)} at ${fmt(up.price)}.`, `离${name(up)} ${fmt(up.price)} 还有 ${r1(distUp!)}%。`));
     }
   }
   return lines;
 }
 
 /**
- * 诊断卡联动：现价贴近（≤1.5%）某条参考线时，给一句行为纠偏提示。
- * 口径：拦追高 / 拦割肉，不预测。
+ * 诊断卡联动：现价贴近（≤1.5%）某条参考线时，给一句位置描述。
+ * 口径：只说状态和事实，不预测，买卖自己定。
  */
 export function fibAdviceHint(
   swing: FibSwing,
@@ -462,13 +417,13 @@ export function fibAdviceHint(
     case 'support':
       // "割肉不急"是持有者话术：没持仓就不说
       return holding
-        ? tx(lang, `📐 Price near ${at} — dips tend to hold here, no need to panic-sell`, `📐 现价贴近${at}——跌到这儿容易稳住，割肉不急`)
+        ? tx(lang, `📐 Price near ${at} — dips have tended to hold here`, `📐 现价贴近${at}——跌到这儿历史上容易稳住`)
         : tx(lang, `📐 Price near ${at} — dips tend to hold here`, `📐 现价贴近${at}——跌到这儿容易稳住`);
     case 'resistance':
-      return tx(lang, `📐 Price near ${at} — bounces often stall here, chasing is risky`, `📐 现价贴近${at}——反弹到这儿容易遇阻，追高要慎`);
+      return tx(lang, `📐 Price near ${at} — bounces have often stalled here`, `📐 现价贴近${at}——反弹到这儿历史上容易遇阻`);
     case 'target-up':
-      return tx(lang, `📐 Price near ${at} — chasing up here is risky, let it rest`, `📐 现价接近${at}——涨到这儿追高要慎，让子弹歇会儿`);
+      return tx(lang, `📐 Price near ${at}`, `📐 现价接近${at}`);
     case 'target-down':
-      return tx(lang, `📐 Price near ${at} — don't rush to buy the dip, wait for it to stabilize`, `📐 现价接近${at}——跌到这儿别急着抄底，等它站稳再说`);
+      return tx(lang, `📐 Price near ${at}`, `📐 现价接近${at}`);
   }
 }

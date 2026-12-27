@@ -88,7 +88,7 @@ export async function GET(req: NextRequest) {
       })),
     rule: en
       ? 'Four states verified separately: overheated/strong-near-top/still-sliding (don\u2019t-chase semantics) count as hits when next-day gain < +0.5%; oversold (bounce-bet semantics) counts when next-day gain > -0.5%. Middle scores are not signals. Baseline = natural hit rate across all trading days in the same period.'
-      : '四状态分别验证：涨太猛了/高位稳着涨/还在往下跌（别追、别抄底语义）次日涨幅<+0.5%算命中；跌过头了（赌反弹语义）次日涨幅>-0.5%算命中；中间分数不记信号。基线为同期全部交易日的天然命中率。',
+      : '四状态分别统计：涨太猛了/高位稳着涨/还在往下跌之后次日涨幅<+0.5%的比例；跌过头了之后次日涨幅>-0.5%的比例；中间分数不计。基线为同期全部交易日的天然比率。',
     computedAt: new Date().toISOString(),
   };
   // 缓存存原文（简体），每次响应时再转繁体，保证只转一次

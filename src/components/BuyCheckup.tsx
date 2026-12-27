@@ -126,7 +126,7 @@ export default function BuyCheckup({
       checks.push({
         icon: 'bad',
         title: tx(lang, 'Rhythm running too hot', '律动过热'),
-        detail: tx(lang, `Rhythm ${score} — ${statusLabel(statusKey, 'en')}. Chasing here means buying the top; wait for it to cool`, `律动 ${score} 分，${statusLabel(statusKey, 'zh')}——现在买是追高，等它冷静冷静`),
+        detail: tx(lang, `Rhythm ${score} — ${statusLabel(statusKey, 'en')}. Near 3-month highs and still fast`, `律动 ${score} 分，${statusLabel(statusKey, 'zh')}——位置在近 3 个月高位，速度还没慢下来`),
       });
       break;
     case 'hotStrong':
@@ -134,7 +134,7 @@ export default function BuyCheckup({
       checks.push({
         icon: 'warn',
         title: tx(lang, 'Rhythm warm', '律动偏热'),
-        detail: tx(lang, `Rhythm ${score} — ${statusLabel(statusKey, 'en')}. The trend is OK but the level is high; chasing is risky`, `律动 ${score} 分，${statusLabel(statusKey, 'zh')}——趋势还行，但位置偏高，追高有风险`),
+        detail: tx(lang, `Rhythm ${score} — ${statusLabel(statusKey, 'en')}. The trend is still strong and the level is high`, `律动 ${score} 分，${statusLabel(statusKey, 'zh')}——趋势还强，位置偏高`),
       });
       break;
     case undefined:
@@ -148,7 +148,7 @@ export default function BuyCheckup({
       checks.push({
         icon: 'ok',
         title: tx(lang, 'Rhythm not hot', '律动不热'),
-        detail: tx(lang, `Rhythm ${score} — ${statusLabel(statusKey, 'en')}, not in the chasing danger zone`, `律动 ${score} 分，${statusLabel(statusKey, 'zh')}，没到追高的危险区`),
+        detail: tx(lang, `Rhythm ${score} — ${statusLabel(statusKey, 'en')}, below the overheated zone`, `律动 ${score} 分，${statusLabel(statusKey, 'zh')}，还没到过热区`),
       });
   }
 
