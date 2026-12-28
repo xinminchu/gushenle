@@ -2509,6 +2509,28 @@ const BATCH_2026_12_18: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_28: MorningBriefing = {
+  date: '2026-12-28',
+  overnight: [
+    { text: '特朗普称美军袭击了古巴首都哈瓦那的军事目标，并称古巴领导人「知道它要来」、已准备好谈判。', source: 'Reuters', url: 'https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/' },
+    { text: '特朗普周日表示将让限制中国获取先进 AI 芯片的法案在无其签字下成为法律；该法案上周获国会无反对通过。', source: 'Reuters', url: 'https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/' },
+    { text: '上周四（平安夜提前收盘）美股三大指数收高，圣诞周录得上涨。', source: 'Reuters', url: 'https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/' },
+  ],
+  premarket: [
+    { text: '盘前期货走低：美东 05:22 道指期货约 -0.28%、标普 500 期货约 -0.45%、纳指 100 期货约 -0.91%。', source: 'Reuters 盘前', url: 'https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/' },
+    { text: '半导体股盘前普跌：Micron 跌约 3.4%，Intel 跌约 2.8%，Nvidia 跌约 2.7%；Alphabet 跌约 1.6%，Meta 跌约 1.2%。', source: 'Reuters 盘前报价', url: 'https://www.reuters.com/business/us-stock-futures-fall-cuba-strikes-looming-chip-curbs-sap-risk-appetite-2026-12-28/' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30（中部 07:30）公布 11 月商品贸易与批发、零售库存初值；美东 10:30（中部 09:30）公布达拉斯联储 12 月制造业指数。', source: 'Census Bureau / 达拉斯联储日历', url: 'https://fred.stlouisfed.org/releases/calendar' },
+    { text: '今日财政部拍卖：美东 11:30 拍卖 690 亿美元 2 年期国债，美东 13:00 拍卖 700 亿美元 5 年期国债。', source: 'TreasuryDirect 日程', url: 'https://houndcreekresearch.com/desk/read/week-ahead-2026-12-28' },
+    { text: '本周无标普 500 成分股安排发布财报；周三美东 14:00 公布 12 月 FOMC 会议纪要。', source: '财报日历 / 美联储日程', url: 'https://houndcreekresearch.com/desk/read/week-ahead-2026-12-28' },
+  ],
+  sentiment: [
+    { text: 'QQQ 上一交易日（2026-12-24）收 680.84 美元（+0.53%），站上 50 日线（672.84 美元），低于 200 日线（688.55 美元）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 上一交易日（2026-12-24）收 14.82，跌 5.48%。', source: 'Cboe', url: 'https://www.cboe.com/tradable-products/vix/' },
+  ],
+};
+
 const BATCH_2026_12_24: MorningBriefing = {
   date: '2026-12-24',
   overnight: [
@@ -2599,6 +2621,7 @@ const BATCH_2026_12_21: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_28,
   BATCH_2026_12_24,
   BATCH_2026_12_23,
   BATCH_2026_12_22,
