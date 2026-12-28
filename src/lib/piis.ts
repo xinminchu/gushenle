@@ -22,6 +22,63 @@ export interface PiisWeek {
 
 export const PIIS_WEEKS: PiisWeek[] = [
   {
+    id: '2026-12-28',
+    rangeZh: '12/21–12/28',
+    rangeEn: '12/21–12/28',
+    formulaZh: '非芯片板块的广度与贸易休战延长的确定性 ＞ 资本成本 + 融资风险 + 估值要求',
+    formulaEn: 'Breadth outside the chip trade, plus a longer trade truce > cost of capital + financing risk + valuation demands',
+    points: [
+      {
+        tag: '宏观',
+        tagEn: 'Macro',
+        zh: '圣诞周只有四个交易日（周四提前收盘、周五休市）：标普 500 +1.78% 收 7,430.93 点，纳指 +1.20% 收 25,187.15 点，道指 +1.95% 收 50,539.15 点，罗素 2000 +0.53% 收 2,701.40 点，连续第二周上涨；标普周二跌 0.42% 是全周唯一跌日，周四 11 个板块与道指 30 只成分股全涨，收盘为 11 月 13 日以来最高、距 10 月 6 日纪录高点 4.96%，但成交量只有约 104 亿股，远低于此前 20 日约 186 亿股的均量。',
+        en: 'In a four-session Christmas week (early close Thursday, markets shut Friday), the S&P 500 rose 1.78% to 7,430.93, the Nasdaq 1.20% to 25,187.15, the Dow 1.95% to 50,539.15 and the Russell 2000 0.53% to 2,701.40 — a second straight weekly gain — with Tuesday’s 0.42% dip the S&P’s only down day, all 11 sectors and all 30 Dow stocks higher on Thursday, and the close the highest since November 13 and 4.96% below the October 6 record, on volume of about 10.4 billion shares against a 20-day average near 18.6 billion.',
+      },
+      {
+        tag: '利率',
+        tagEn: 'Rates',
+        zh: '10 年期美债收益率（财政部票面曲线）由 4.98% 升至 5.04%（+6bp），四个交易日全在 5% 上方，周四收盘为周内高点；12 月 23 日公布的 11 月 PCE 环比 +0.1%、同比 +3.8%，核心 PCE 环比 +0.2%、同比 +3.4%（三年新高），同日三季度 GDP 三估维持年化 +4.3%，初请失业金维持 18.1 万；CME FedWatch 显示 1 月再加 25bp 的概率约 85%（上周约 83%），到 3 月累计加息 50bp 的概率约 62%（上周约 59%）。',
+        en: 'The 10-year Treasury yield (Treasury par curve) rose from 4.98% to 5.04% (+6bp), closing above 5% in all four sessions with Thursday’s close the week’s high; November PCE, released December 23, rose 0.1% on the month and 3.8% from a year earlier, with core PCE up 0.2% and 3.4% — a three-year high — while the third estimate of third-quarter GDP held at a 4.3% annual rate and jobless claims held at 181,000; CME FedWatch put the odds of another 25bp hike in January near 85%, up from about 83% a week earlier, and of 50bp cumulatively by March near 62%, up from about 59%.',
+      },
+      {
+        tag: '大盘',
+        tagEn: 'Market',
+        zh: 'VIX 由 17.39 跌至 14.82（全周 −14.8%），周四单日 −5.5%，为 9 月 22 日以来最低收盘。',
+        en: 'The VIX fell from 17.39 to 14.82 on the week (−14.8%), down 5.5% on Thursday alone to its lowest close since September 22.',
+      },
+      {
+        tag: '轮动',
+        tagEn: 'Rotation',
+        zh: 'LSEG Lipper 口径（截至 12 月 23 日当周）：全球股票基金净流入 $543.9 亿（11 月 18 日以来最多），美股基金 +$344.5 亿、大盘股基金 +$561.9 亿（6 月 24 日以来最多），小盘股基金却流出 $71.5 亿，行业基金流出 $93.6 亿（科技基金 −$52.2 亿），全球债券基金流出 $73.4 亿（连续第七周），货币基金流出 $465.3 亿；板块上通信服务 +3.54%、能源 +3.38% 领涨，11 个板块 9 个上涨，只有科技 −0.42% 与必需消费 −0.15% 下跌。',
+        en: 'LSEG Lipper counted $54.39B into global equity funds in the week to December 23 — the most since November 18 — with $34.45B into U.S. equity funds and $56.19B into large-cap funds, the most since June 24, while small-cap funds lost $7.15B, sector funds shed $9.36B (technology alone $5.22B), global bond funds lost $7.34B for a seventh straight week and money market funds shed $46.53B; communication services led the sectors at +3.54% and energy added 3.38%, with nine of eleven sectors higher and only technology (−0.42%) and staples (−0.15%) down.',
+      },
+      {
+        tag: 'AI 硬件',
+        tagEn: 'AI HW',
+        zh: '费半 −4.43% 收 9,743.25 点（Nasdaq 官方序列），与大盘反向：众议院周一以 331 比 0 通过收紧对华先进芯片出口的法案（参议院此前一致同意，最高一档芯片对华许可被禁、下一档须提前 15 天通知国会），周二费半单日 −4.57%；英伟达全周 +0.43% 收 $141.83（周二 −4.60% 收 $134.93，同日标普全球将其信用评级由 AA 下调至 AA−、展望负面；周三 +4.36% 收回大半）；周三美中贸易休战延长六个月至 2027 年 7 月 10 日。',
+        en: 'The SOX fell 4.43% to 9,743.25 (Nasdaq official series), moving against the broad market after the House passed a bill tightening advanced-chip exports to China by 331–0 on Monday — the Senate had already approved it by unanimous consent, with licenses for the top tier of chips to China barred and the next tier requiring 15 days’ notice to Congress — and the index dropped 4.57% on Tuesday alone; Nvidia still ended the week up 0.43% at $141.83, after falling 4.60% Tuesday to $134.93, the day S&P Global cut its credit rating from AA to AA− with a negative outlook, then rebounding 4.36% on Wednesday; that same Wednesday, the U.S.–China trade truce was extended six months, to July 10, 2027.',
+      },
+      {
+        tag: 'AI 金融',
+        tagEn: 'AI Finance',
+        zh: 'AI 的钱在板块之间换了位置：Alphabet 全周 +3.69% 收 $292.91，市场对其低成本 Gemini Helium 模型的反响推高通信服务板块至全周第一，而科技行业基金同周流出 $52.2 亿，芯片权重最高的科技板块成为唯二收跌的板块之一。',
+        en: 'AI money changed seats within the market: Alphabet rose 3.69% on the week to $292.91 as the reception for its lower-cost Gemini Helium model lifted communication services to the top of the sector table, while technology sector funds lost $5.22B and the chip-heavy technology sector finished as one of only two sectors down on the week.',
+      },
+      {
+        tag: '消费',
+        tagEn: 'Consumer',
+        zh: '11 月个人收入 +0.3%、支出 +0.4%（实际支出 +0.3%，储蓄率 4.2%），但 12 月消费者信心指数跌 10.2 点至 92.2、预期指数 73.8，11 月新屋销售 −11.1% 至年化 56.2 万套（同比 −25.8%），耐用品订单 −1.6%；财报清淡的一周里，Paychex 营收 +4.4% 至 $16.26 亿、调整后每股收益 $1.30 并上调全年指引下限，KB Home 营收 −9% 至 $15.4 亿、每股收益 $1.07（去年同期 $1.55）、住房毛利率由 17.0% 降至 14.1%。',
+        en: 'November personal income rose 0.3% and spending 0.4% (real spending +0.3%, saving rate 4.2%), yet December consumer confidence fell 10.2 points to 92.2 with the expectations index at 73.8, November new-home sales dropped 11.1% to a 562,000 annual rate — 25.8% below a year earlier — and durable-goods orders fell 1.6%; in a thin earnings week, Paychex grew revenue 4.4% to $1.626B with adjusted EPS of $1.30 and raised the low end of its full-year outlook, while KB Home’s revenue fell 9% to $1.54B with EPS of $1.07 against $1.55 a year earlier and housing gross margin down to 14.1% from 17.0%.',
+      },
+      {
+        tag: '能源',
+        tagEn: 'Energy',
+        zh: '布伦特 2 月合约全周 +0.9% 收 $90.80（周二收 $93.90 为 12 月 2 日以来最高，周三在特朗普称无立即对伊朗动武计划后单日 −3.5%），WTI 2 月合约 −0.4% 收 $80.93；美国原油库存一周增加 83 万桶至 4.233 亿桶。',
+        en: 'February Brent rose 0.9% on the week to settle at $90.80 — after closing Tuesday at $93.90, its highest since December 2, then falling 3.5% Wednesday when President Trump said there was no immediate plan for U.S. action against Iran — while February WTI slipped 0.4% to $80.93, and U.S. crude stocks rose 830,000 barrels to 423.3 million in the week to December 18.',
+      },
+    ],
+  },
+  {
     id: '2026-12-21',
     rangeZh: '12/14–12/21',
     rangeEn: '12/14–12/21',
