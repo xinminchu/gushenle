@@ -2509,6 +2509,28 @@ const BATCH_2026_12_18: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_29: MorningBriefing = {
+  date: '2026-12-29',
+  overnight: [
+    { text: '周一美股小幅收跌：标普 500 跌 0.16% 收 7,418.97 点，纳指跌 0.38% 收 25,090.63 点，道指跌 0.11% 收 50,481.92 点。', source: '收盘复盘（多源一致）', url: 'https://premarketdaily.com/2026/12/29/treasuries-fall-while-nasdaq-futures-edge-higher-after-u-s-strike-on-cuba/' },
+    { text: '古巴周一宣布与美国断绝外交关系，此前美军袭击哈瓦那军事目标；欧洲股市周二早盘小涨。', source: 'Reuters', url: 'https://www.reuters.com/markets/europe/european-shares-climb-cuba-does-not-retaliate-us-strikes-2026-12-29/' },
+    { text: '10 年期美债收益率周二升破 5%，为 12 月 4 日以来首次。', source: 'Reuters', url: 'https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/' },
+  ],
+  premarket: [
+    { text: '盘前期货走低：美东 05:45 道指期货约 -0.21%、标普 500 期货约 -0.12%、纳指 100 期货约 -0.23%。', source: 'Reuters 盘前', url: 'https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/' },
+    { text: '芯片股盘前走低：Intel 跌约 1.1%，AMD 与 Broadcom 各跌约 0.6%，Nvidia 基本持平。', source: 'Reuters 盘前报价', url: 'https://www.reuters.com/business/us-stock-futures-slip-ai-trade-cuba-jitters-persist-yields-jump-2026-12-29/' },
+  ],
+  calendar: [
+    { text: '今日美东 09:00（中部 08:00）公布 10 月 S&P Case-Shiller 与 FHFA 房价指数，美东 10:30（中部 09:30）公布达拉斯联储服务业指数。', source: 'TipRanks 经济日历', url: 'https://www.tipranks.com/news/sp-case-shiller-home-prices-treasury-auction-and-api-oil-data-lead-tuesdays-u-s-economic-calendar' },
+    { text: '今日美东 13:00（中部 12:00）财政部拍卖 440 亿美元 7 年期国债；今日无重要财报安排。', source: 'TipRanks 经济日历 / 财报日历', url: 'https://www.tipranks.com/news/sp-case-shiller-home-prices-treasury-auction-and-api-oil-data-lead-tuesdays-u-s-economic-calendar' },
+    { text: '明日美东 14:00（中部 13:00）公布 12 月 FOMC 会议纪要。', source: '美联储日程（多源一致）', url: 'https://www.marketwatch.com/livecoverage/stock-market-today-dow-sp500-nasdaq-mixed-cautious-tech-rally-bond-yiields-jump/card/housing-data-on-tap-as-fed-minutes-loom-dotYutIQYdM4BVYMlkYf' },
+  ],
+  sentiment: [
+    { text: 'QQQ 上一交易日（2026-12-28）收 678.67 美元（-0.32%），站上 50 日线（671.86 美元），低于 200 日线（688.96 美元）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 上一交易日（2026-12-28）收 15.43，涨 4.12%。', source: 'Cboe（多源一致）', url: 'https://premarketdaily.com/2026/12/29/treasuries-fall-while-nasdaq-futures-edge-higher-after-u-s-strike-on-cuba/' },
+  ],
+};
+
 const BATCH_2026_12_28: MorningBriefing = {
   date: '2026-12-28',
   overnight: [
@@ -2621,6 +2643,7 @@ const BATCH_2026_12_21: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_29,
   BATCH_2026_12_28,
   BATCH_2026_12_24,
   BATCH_2026_12_23,
