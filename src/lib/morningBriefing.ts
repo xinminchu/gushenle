@@ -2509,6 +2509,28 @@ const BATCH_2026_12_18: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_30: MorningBriefing = {
+  date: '2026-12-30',
+  overnight: [
+    { text: '周二美股连续第二天收跌：标普 500 跌 0.34% 收 7,393.40 点，纳指跌 0.61% 收 24,936.33 点，道指跌 0.05% 收 50,455.94 点。', source: '收盘复盘（多源一致）', url: 'https://portfolio-terminal.com/markets/stock-market-close/december-29-2026' },
+    { text: 'Alphabet 旗下 Google 周二表示，一名黑客窃取了其两个 Gemini AI 模型的代码；专家称这是硅谷大型科技公司首次披露 AI 技术被窃。', source: 'Reuters', url: 'https://ktwb.com/2026/12/30/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap/' },
+    { text: '10 年期美债收益率周二收于约 5.06%，仍在 5% 上方。', source: '市场日结汇总（多源一致）', url: 'https://digest.quantmarketsresearch.com/markets-daily-digest-2026-12-29/' },
+  ],
+  premarket: [
+    { text: '盘前期货小幅走高：美东 07:19 道指期货约 +0.08%、标普 500 期货约 +0.13%、纳指 100 期货约 +0.49%。', source: 'Reuters 盘前', url: 'https://ktwb.com/2026/12/30/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap/' },
+    { text: '芯片股盘前回升：Broadcom 涨约 1.2%，AMD 与 Intel 各涨约 1%，Nvidia 涨约 0.4%；网络安全股 CrowdStrike、Palo Alto Networks 与 Fortinet 各涨超 3%。', source: 'Reuters 盘前报价', url: 'https://ktwb.com/2026/12/30/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap/' },
+  ],
+  calendar: [
+    { text: '今日美东 09:45（中部 08:45）公布 12 月芝加哥 PMI，美东 10:30（中部 09:30）公布 EIA 周度原油库存。', source: '经济日历（多源一致）', url: 'https://beta.alertsify.com/blog/daily-briefing-2026-12-30' },
+    { text: '今日美东 14:00（中部 13:00）公布 12 月 FOMC 会议纪要，该次会议将联邦基金利率目标区间上调 25 个基点至 4.00%–4.25%。', source: '美联储日程 / Reuters', url: 'https://ktwb.com/2026/12/30/wall-st-futures-subdued-as-ai-jitters-persist-fed-minutes-on-tap/' },
+    { text: '今日无标普 500 成分股安排发布财报；明日美东 08:30 公布上周初请失业金人数，周五（2027-01-01）元旦美股休市。', source: '财报日历 / 交易所日历', url: 'https://quant500.com/earnings-this-week' },
+  ],
+  sentiment: [
+    { text: 'QQQ 上一交易日（2026-12-29）收 674.72 美元（-0.58%），站上 50 日线（671.15 美元），低于 200 日线（689.36 美元）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 上一交易日（2026-12-29）收 15.55，涨 0.78%。', source: 'Cboe（多源一致）', url: 'https://deanfi.com/insights/marketpulse/2026-12-29/' },
+  ],
+};
+
 const BATCH_2026_12_29: MorningBriefing = {
   date: '2026-12-29',
   overnight: [
@@ -2643,6 +2665,7 @@ const BATCH_2026_12_21: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_30,
   BATCH_2026_12_29,
   BATCH_2026_12_28,
   BATCH_2026_12_24,
