@@ -3343,7 +3343,67 @@ const BATCH_2026_12_25: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-30 批次（水位线 2026-12-25）----------------
+   9 源全抓成功（HTTP 200，源间随机停 5–15 秒，无 429/5xx）。
+   水位线之后、且 12/28 与 12/29 两期未评估过的新条目 9 条：
+   阳光财经 1、视野环球财经 1、NaNa说美股 1、Selina聊美股 1、
+   Money or Life 1、Kova YouTube 1、老王不只三分钟 3；
+   Kova Substack（最新 12/26，已在前两期评估）、投资TALK君
+   （最新 12/8）无新条目。入库 2 条观点。
+   未入库：阳光财经 1 条（机构交叉推荐 8 只股未点名，简介为会员
+   与券商推广）；视野环球财经 1 条（散户行为统计与养老金再平衡
+   为事实陈述，无标的与明确倾向）；NaNa说美股 1 条（「它俩」
+   未点名，简介为推广）；Kova YouTube 1 条（直播标题只有日期
+   与新年问候，简介只有链接）；老王不只三分钟 3 条（基本面
+   提问、台积电法说提问、台股股王股后话题，均未给本人明确
+   结论与期限）。 */
+const BATCH_2026_12_30: SymbolViewGroup[] = [
+  {
+    symbol: 'OKTA',
+    label: '身份认证',
+    views: [
+      {
+        id: 'okta-selina-3',
+        blogger: 'Selina聊美股',
+        stance: 'bullish',
+        horizon: 'long',
+        kind: 'view',
+        headline: '银行安全事件频发，OKTA 逆势走强仍是她的主线名单',
+        reason:
+          '她在 12 月 29 日直播里把多家银行接连披露的网络安全事件与 OKTA 的相对强势摆在一起看：智能体在企业里用得越多，谁能访问什么、能执行什么就越要先管住，身份核验、权限划分与数据保护因此成为绕不开的一环，OKTA 是她点名拆解上涨逻辑的标的，并与 CRWD、PANW、NET 做同赛道比较。',
+        caveat:
+          '这是 12 月 23、24 日同一判断的延续，新增的只是银行安全事件这一背景；简介仍未给出 OKTA 的估值、价位、付费订单证据或判断失效信号。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/29（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=-sR08XCyvVA',
+      },
+    ],
+  },
+  {
+    symbol: 'HIMS',
+    label: 'Hims & Hers',
+    views: [
+      {
+        id: 'hims-mol-1',
+        blogger: 'Money or Life',
+        stance: 'cautious',
+        horizon: 'short',
+        kind: 'view',
+        headline: '股价复苏还要等，眼下不急着看反转',
+        reason:
+          '他在 12 月 30 日新视频的标题里直接给出节奏判断：HIMS 的股价要恢复元气还需要更多时间，短期还看不到复苏完成。',
+        caveat:
+          '仅凭标题提炼：简介为频道介绍，没有给出拖慢复苏的具体原因、观察指标或判断失效条件；「需要更多时间」是节奏判断，不等于长期看空。据标题提炼，未看正片。',
+        source: 'Money or Life',
+        published: '12/30',
+        note: '原片：https://www.youtube.com/watch?v=SlTRUpSF7H8',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-30', groups: BATCH_2026_12_30 },
   { date: '2026-12-25', groups: BATCH_2026_12_25 },
   { date: '2026-12-24', groups: BATCH_2026_12_24 },
   { date: '2026-12-23', groups: BATCH_2026_12_23 },
