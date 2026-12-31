@@ -3402,7 +3402,47 @@ const BATCH_2026_12_30: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2026-12-31 批次（水位线 2026-12-30）----------------
+   9 源全抓成功（HTTP 200，源间随机停 5–15 秒，无 429/5xx）。
+   水位线之后未评估的新条目 10 条：Kova Substack 1、阳光财经 1、
+   视野环球财经 1、NaNa说美股 1、Selina聊美股 3、Kova YouTube 1、
+   老王不只三分钟 2；投资TALK君（最新 12/8）、Money or Life
+   （最新 12/30，已入库）无新条目。入库 1 条已披露持仓变化。
+   未入库：Kova Substack 1 条（付费墙后才列重点关注股票，免费
+   预览未点名标的）；阳光财经 1 条（卖股筹钱买 1 只 ETF 未点名，
+   简介为推广）；视野环球财经 1 条（标题只说网络安全价格高、
+   并列 PANW/CRWD/FTNT，无逐只理由与明确期限）；NaNa说美股
+   1 条（大盘是否见底为提问，未点名标的）；Selina聊美股另 2 条
+   （打印机瓶颈两只股未点名；网络安全短片未点名标的）；
+   Kova YouTube 1 条（直播标题只有日期，简介只有链接）；
+   老王不只三分钟 2 条（EP.453 未点名标的；0056 高配息为提问式
+   短片，未给明确结论与期限）。 */
+const BATCH_2026_12_31: SymbolViewGroup[] = [
+  {
+    symbol: 'OKTA',
+    label: '身份认证',
+    views: [
+      {
+        id: 'okta-selina-pos-1',
+        blogger: 'Selina聊美股',
+        stance: 'neutral',
+        horizon: 'short',
+        kind: 'position',
+        headline: '已披露：OKTA 止盈，账户清仓',
+        reason:
+          '她在 12 月 30 日直播标题与简介里披露，网络安全这一轮操作抓住 CRWD、NET 与 OKTA 的主要涨幅、板块获利超过四成，随后对 OKTA 止盈并把账户清仓；同时提醒大盘面临技术面回调风险，年内最后一个交易日能否撑住仍是问号。',
+        caveat:
+          '这是 12 月 23、24、29 日看好网络安全主线之后的持仓变化，不等于她长期看空 OKTA；止盈价位、清仓后是否回补、回调判断的失效信号，标题与简介都没有给出。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/30（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=jxikMBDlI84',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2026-12-31', groups: BATCH_2026_12_31 },
   { date: '2026-12-30', groups: BATCH_2026_12_30 },
   { date: '2026-12-25', groups: BATCH_2026_12_25 },
   { date: '2026-12-24', groups: BATCH_2026_12_24 },
