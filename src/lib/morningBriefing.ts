@@ -2509,6 +2509,28 @@ const BATCH_2026_12_18: MorningBriefing = {
   ],
 };
 
+const BATCH_2026_12_31: MorningBriefing = {
+  date: '2026-12-31',
+  overnight: [
+    { text: '周三美股连续第三天收跌：标普 500 跌 0.84% 收 7,331.44 点，纳指跌 0.83% 收 24,729.82 点，道指跌 0.98% 收 49,962.51 点，为 12 月 22 日以来首次收于 50,000 点下方。', source: '收盘复盘（多源一致）', url: 'https://terraworldnews.com/en/news/2026/12/31/wallstreet' },
+    { text: '美联储周三公布 12 月 8–9 日会议纪要：该次会议加息 25 个基点至 4.00%–4.25%，几乎所有与会者认为后续进一步加息可能适宜。', source: 'FOMC 会议纪要（多源一致）', url: 'https://www.investingtrading.com/news/stocks-fall-third-day-fed-minutes-rate-hikes-dow-below-50000-december-30-2026' },
+    { text: '进入 2026 年最后一个交易日，标普 500 年内涨约 7.1%，纳指涨约 6.4%，道指涨约 4.0%（截至周三收盘）。', source: 'AP 年内汇总', url: 'https://terraworldnews.com/en/news/2026/12/31/wallstreet' },
+  ],
+  premarket: [
+    { text: '盘前期货走低：美东 04:52 道指期货约 -0.5%、标普 500 期货约 -0.4%、纳指期货约 -0.4%。', source: 'Dow Jones Newswires 盘前', url: 'https://www.morningstar.com/news/dow-jones/202612311162/stock-futures-and-treasurys-weaken-as-oil-prices-climb-on-last-day-of-2026' },
+    { text: '油价盘前走高，报道称与伊朗相关局势有关；具体原因以官方消息为准。', source: 'Dow Jones Newswires 盘前', url: 'https://www.morningstar.com/news/dow-jones/202612311162/stock-futures-and-treasurys-weaken-as-oil-prices-climb-on-last-day-of-2026' },
+  ],
+  calendar: [
+    { text: '今日美东 08:30（中部 07:30）公布上周初请失业金人数，市场预期约 19.0 万，前值 18.1 万。', source: '经济日历（多源一致）', url: 'https://seekingalpha.com/news/4687419-thursdays-economic-calendar' },
+    { text: '今日为 2026 年最后一个交易日：股票全天交易（美东 09:30–16:00），债市按 SIFMA 建议美东 14:00（中部 13:00）提前收市。', source: 'NYSE / SIFMA 日历', url: 'https://www.morningstar.com/news/marketwatch/202612312/is-the-stock-market-open-on-new-years-eve-and-new-years-day' },
+    { text: '明日周五（2027-01-01）元旦，股票与债市均休市。', source: 'NYSE / SIFMA 日历', url: 'https://www.morningstar.com/news/marketwatch/202612312/is-the-stock-market-open-on-new-years-eve-and-new-years-day' },
+  ],
+  sentiment: [
+    { text: 'QQQ 上一交易日（2026-12-30）收 669.63 美元（-0.75%），低于 50 日线（670.18 美元）与 200 日线（689.71 美元）。', source: '站内生产 API / Nasdaq 日线' },
+    { text: 'VIX 上一交易日（2026-12-30）收 16.82，涨 8.17%。', source: 'Cboe（多源一致）', url: 'https://www.cboe.com/tradable-products/vix/' },
+  ],
+};
+
 const BATCH_2026_12_30: MorningBriefing = {
   date: '2026-12-30',
   overnight: [
@@ -2665,6 +2687,7 @@ const BATCH_2026_12_21: MorningBriefing = {
 
 /** 最新一期在前；往期只读回看。 */
 export const MORNING_BRIEFING_HISTORY: MorningBriefing[] = [
+  BATCH_2026_12_31,
   BATCH_2026_12_30,
   BATCH_2026_12_29,
   BATCH_2026_12_28,
