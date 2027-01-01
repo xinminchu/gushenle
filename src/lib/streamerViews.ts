@@ -3441,7 +3441,46 @@ const BATCH_2026_12_31: SymbolViewGroup[] = [
   },
 ];
 
+/* ---------------- 2027-01-01 批次（水位线 2026-12-31）----------------
+   9 源全抓成功（HTTP 200，源间随机停 5–15 秒，无 429/5xx）。
+   水位线之后（约 24 小时）新条目 6 条：阳光财经 1、NaNa说美股 1、
+   Selina聊美股 1、投资TALK君 1、Money or Life 1、老王不只三分钟 1；
+   Kova Substack（最新 12/30）、视野环球财经（最新 12/30）、
+   Kova YouTube（最新 12/30）无新条目。入库 1 条观点。
+   未入库：阳光财经 1 条（年终总结，简介为会员推广，未点名标的）；
+   NaNa说美股 1 条（标题只有情绪安抚，未点名标的）；Selina聊美股
+   同场另提 OKTA 止盈（12/31 批次已记，不重复）、ANT 进入调整
+   （非可交易标的代码）、MU 是否跌过头与尾盘抄底均为提问；
+   投资TALK君 1 条（年终总结，简介为空，只有话题标签）；
+   Money or Life 1 条（年终总结上集，简介为频道介绍，未点名标的）；
+   老王不只三分钟 1 条（杠铃策略 ETF 配置为提问式短片，
+   未点名具体 ETF、无明确结论与期限）。 */
+const BATCH_2027_01_01: SymbolViewGroup[] = [
+  {
+    symbol: 'NVDA',
+    label: 'AI芯片',
+    views: [
+      {
+        id: 'nvda-selina-7',
+        blogger: 'Selina聊美股',
+        stance: 'bearish',
+        horizon: 'short',
+        kind: 'view',
+        headline: 'NVDA 技术面走坏，短期先偏空看',
+        reason:
+          '她在 12 月 31 日直播里把 NVDA 列为技术面破位的代表，同时提醒 AI 硬件接下来要面对更严的监管法案；同场背景是年末最后一个交易日资金避险、她前一天已空仓保住利润。',
+        caveat:
+          '简介没有给出破位的具体价位、止跌确认信号或放弃偏空的触发条件；她对尾盘是否抄底、抄底哪只硬件都只抛问题未点名，不等于已给出抄底结论。据标题与简介提炼，未看正片。',
+        source: 'Selina聊美股',
+        published: '12/31（美股直播）',
+        note: '原片：https://www.youtube.com/watch?v=ZUdPzA6_qIM',
+      },
+    ],
+  },
+];
+
 export const STREAMER_VIEW_HISTORY: DailyBatch[] = [
+  { date: '2027-01-01', groups: BATCH_2027_01_01 },
   { date: '2026-12-31', groups: BATCH_2026_12_31 },
   { date: '2026-12-30', groups: BATCH_2026_12_30 },
   { date: '2026-12-25', groups: BATCH_2026_12_25 },
